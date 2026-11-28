@@ -1,12 +1,12 @@
 /* Воронка «Подиум». Все настройки — в CONFIG, остальное трогать не нужно. */
 const CONFIG = {
-  // Адрес обработчика заявок (Google Apps Script → Telegram-бот). Пусто = заявки уходят в WhatsApp.
+  // Адрес обработчика заявок (Google Apps Script → Telegram-бот). Пусто = заявка открывается письмом на почту.
   formUrl: '',
   // Ссылка на Telegram-бота или личный Telegram, например 'https://t.me/podium_zayavki_bot'. Пусто = кнопка скрыта.
   tg: 'https://t.me/podium_zayavki_bot',
   // Номер счётчика Яндекс Метрики (только цифры). Пусто = счётчик не подключён.
   metrika: '114746719',
-  wa: '79242444359'
+  mail: 'info@podium-pro.ru'
 };
 
 (() => {
@@ -47,7 +47,7 @@ const CONFIG = {
     (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) }; m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a) })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
     ym(+CONFIG.metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   }
-  $$('a[href*="wa.me"]').forEach(a => a.addEventListener('click', () => goal('whatsapp')));
+  $$('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => goal('email')));
   $$('a[href^="tel:"]').forEach(a => a.addEventListener('click', () => goal('call')));
   $$('[data-tg]').forEach(a => a.addEventListener('click', () => goal('telegram')));
 
@@ -55,7 +55,8 @@ const CONFIG = {
   const f = $('#lead-form');
   if (!f) return;
   const err = $('.err', f), btn = $('button', f);
-  const waText = d => 'Здравствуйте! Заявка с сайта «Подиум».\nИмя: ' + d.name + '\nКонтакт: ' + d.contact + '\nНужно: ' + d.need + (d.msg ? '\nЗадача: ' + d.msg : '');
+  const mailText = d => 'Здравствуйте! Заявка с сайта «Подиум».\nИмя: ' + d.name + '\nКонтакт: ' + d.contact + '\nНужно: ' + d.need + (d.msg ? '\nЗадача: ' + d.msg : '');
+  const mailHref = d => 'mailto:' + CONFIG.mail + '?subject=' + encodeURIComponent('Заявка с сайта «Подиум»') + '&body=' + encodeURIComponent(mailText(d));
   f.addEventListener('submit', async e => {
     e.preventDefault();
     err.classList.remove('on');
@@ -69,7 +70,9 @@ const CONFIG = {
     btn.disabled = true; btn.textContent = 'Отправляем…';
     const fin = () => { f.closest('.lbox').classList.add('sent'); goal('zayavka'); };
     if (!CONFIG.formUrl) {
-      window.open('https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent(waText(d)), '_blank');
+      location.href = mailHref(d);
+      const dn = $('.done', f.closest('.lbox'));
+      if (dn) dn.innerHTML = '<b>Почти готово.</b><p>Открылось письмо с заявкой — нажмите «Отправить». Если почта не открылась, напишите на <a href="mailto:' + CONFIG.mail + '">' + CONFIG.mail + '</a> или позвоните: <a href="tel:+79242444359">+7 924 244-43-59</a>.</p>';
       fin(); return;
     }
     try {
@@ -77,7 +80,7 @@ const CONFIG = {
       fin();
     } catch (x) {
       btn.disabled = false; btn.textContent = 'Отправить заявку';
-      err.innerHTML = 'Не получилось отправить. <a href="https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent(waText(d)) + '" target="_blank" rel="noopener">Отправьте заявку в WhatsApp</a> или позвоните: <a href="tel:+79242444359">+7 924 244-43-59</a>.';
+      err.innerHTML = 'Не получилось отправить. <a href="' + mailHref(d) + '">Отправьте заявку на почту</a> или позвоните: <a href="tel:+79242444359">+7 924 244-43-59</a>.';
       err.classList.add('on');
     }
   });
