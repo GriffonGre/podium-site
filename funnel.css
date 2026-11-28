@@ -88,3 +88,14 @@ html.lock,html.lock body{overflow:hidden}
 .fcol{display:grid;gap:14px;align-content:start;max-width:320px}
 .fcol .fme{justify-content:center;width:100%;box-sizing:border-box}
 @media (max-width:900px){.fcol{max-width:280px}}
+/* совместный проект с Finessim */
+#finessim{scroll-margin-top:80px}
+.finbox{padding:36px;border-radius:24px;border:1px solid #33466E;background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(43,92,230,.22),transparent 65%),var(--card)}
+.finbox .sec-h p{color:#C9D0DA;max-width:64ch}
+.fincards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 24px}
+.fincards div{display:grid;gap:6px;align-content:start;padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.fincards b{font:800 17px/1.2 var(--tight)}
+.fincards span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.finbox .cta{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.finbox{padding:22px 18px;border-radius:20px}.fincards{grid-template-columns:1fr}}
+@media (max-width:1280px) and (min-width:1101px){.mnav .dd>a{padding:10px 8px;font-size:12px}}
