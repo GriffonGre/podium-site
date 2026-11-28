@@ -84,3 +84,7 @@ html.lock,html.lock body{overflow:hidden}
 /* — подвал — */
 .fl{display:flex;flex-wrap:wrap;gap:6px 18px}
 .fl a{color:#C9D0DA}
+/* кнопка под фото основателя */
+.fcol{display:grid;gap:14px;align-content:start;max-width:320px}
+.fcol .fme{justify-content:center;width:100%;box-sizing:border-box}
+@media (max-width:900px){.fcol{max-width:280px}}
