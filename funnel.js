@@ -3,7 +3,7 @@ const CONFIG = {
   // Адрес обработчика заявок (Google Apps Script → Telegram-бот). Пусто = заявки уходят в WhatsApp.
   formUrl: '',
   // Ссылка на Telegram-бота или личный Telegram, например 'https://t.me/podium_zayavki_bot'. Пусто = кнопка скрыта.
-  tg: '',
+  tg: 'https://t.me/podium_zayavki_bot',
   // Номер счётчика Яндекс Метрики (только цифры). Пусто = счётчик не подключён.
   metrika: '114746719',
   wa: '79242444359'
@@ -14,9 +14,14 @@ const CONFIG = {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // Telegram-кнопки: показываем, только когда есть ссылка
+  // ?start=… подсказывает боту, с какой страницы пришёл человек
+  const PAGE_START = { 'smm.html': 'leads', 'video.html': 'leads', 'crm.html': 'crm', 'obuchenie.html': 'edu', 'export.html': 'auto', 'zapusk.html': 'start', 'club.html': 'club' };
+  const page = location.pathname.split('/').pop();
   $$('[data-tg]').forEach(a => {
-    if (CONFIG.tg) { a.href = CONFIG.tg; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
-    else a.hidden = true;
+    if (CONFIG.tg) {
+      const st = a.dataset.start === 'founder' ? '' : (PAGE_START[page] || '');
+      a.href = CONFIG.tg + (st ? '?start=' + st : ''); a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
+    } else a.hidden = true;
   });
 
   // Меню
