@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /privacy.html
+
+Host: https://podium-pro.ru
+Sitemap: https://podium-pro.ru/sitemap.xml

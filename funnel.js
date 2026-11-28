@@ -1,0 +1,79 @@
+/* Воронка «Подиум». Все настройки — в CONFIG, остальное трогать не нужно. */
+const CONFIG = {
+  // Адрес обработчика заявок (Google Apps Script → Telegram-бот). Пусто = заявки уходят в WhatsApp.
+  formUrl: '',
+  // Ссылка на Telegram-бота или личный Telegram, например 'https://t.me/podium_zayavki_bot'. Пусто = кнопка скрыта.
+  tg: '',
+  // Номер счётчика Яндекс Метрики (только цифры). Пусто = счётчик не подключён.
+  metrika: '114746719',
+  wa: '79242444359'
+};
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Telegram-кнопки: показываем, только когда есть ссылка
+  $$('[data-tg]').forEach(a => {
+    if (CONFIG.tg) { a.href = CONFIG.tg; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+    else a.hidden = true;
+  });
+
+  // Меню
+  const ovl = $('#menu'), bur = $('.burger');
+  const openM = o => { if (!ovl) return; ovl.hidden = !o; document.documentElement.classList.toggle('lock', o); bur && bur.setAttribute('aria-expanded', o); };
+  bur && bur.addEventListener('click', () => openM(true));
+  ovl && ovl.addEventListener('click', e => { if (e.target.closest('.ovl-x') || e.target.closest('a')) openM(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openM(false); });
+
+  // Кнопки, которые ведут к форме, подставляют услугу
+  const sel = $('#lf-need');
+  $$('a[href="#zayavka"][data-need]').forEach(a => a.addEventListener('click', () => { if (sel) sel.value = a.dataset.need; }));
+
+  // Липкая кнопка прячется, когда форма на экране
+  const bar = $('.sbar'), box = $('#zayavka');
+  if (bar && box && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('hide', e.isIntersecting)), { threshold: .15 }).observe(box);
+  }
+
+  // Метрика
+  const goal = n => { try { CONFIG.metrika && window.ym && ym(+CONFIG.metrika, 'reachGoal', n); } catch (e) {} };
+  if (CONFIG.metrika && !window.ym) {
+    (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) }; m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a) })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    ym(+CONFIG.metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  }
+  $$('a[href*="wa.me"]').forEach(a => a.addEventListener('click', () => goal('whatsapp')));
+  $$('a[href^="tel:"]').forEach(a => a.addEventListener('click', () => goal('call')));
+  $$('[data-tg]').forEach(a => a.addEventListener('click', () => goal('telegram')));
+
+  // Форма
+  const f = $('#lead-form');
+  if (!f) return;
+  const err = $('.err', f), btn = $('button', f);
+  const waText = d => 'Здравствуйте! Заявка с сайта «Подиум».\nИмя: ' + d.name + '\nКонтакт: ' + d.contact + '\nНужно: ' + d.need + (d.msg ? '\nЗадача: ' + d.msg : '');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.classList.remove('on');
+    const d = Object.fromEntries(new FormData(f).entries());
+    if (d.website) return; // ловушка для ботов
+    let ok = true;
+    ['name', 'contact'].forEach(k => { const el = f.elements[k]; const bad = !String(d[k] || '').trim(); el.classList.toggle('bad', bad); if (bad) ok = false; });
+    const ag = f.elements.agree; if (!ag.checked) { ok = false; ag.parentElement.style.color = '#FF8A6B'; } else ag.parentElement.style.color = '';
+    if (!ok) { err.textContent = 'Заполните имя, контакт и отметьте согласие.'; err.classList.add('on'); return; }
+    d.page = document.title; d.url = location.href;
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    const fin = () => { f.closest('.lbox').classList.add('sent'); goal('zayavka'); };
+    if (!CONFIG.formUrl) {
+      window.open('https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent(waText(d)), '_blank');
+      fin(); return;
+    }
+    try {
+      await fetch(CONFIG.formUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+      fin();
+    } catch (x) {
+      btn.disabled = false; btn.textContent = 'Отправить заявку';
+      err.innerHTML = 'Не получилось отправить. <a href="https://wa.me/' + CONFIG.wa + '?text=' + encodeURIComponent(waText(d)) + '" target="_blank" rel="noopener">Отправьте заявку в WhatsApp</a> или позвоните: <a href="tel:+79242444359">+7 924 244-43-59</a>.';
+      err.classList.add('on');
+    }
+  });
+})();
