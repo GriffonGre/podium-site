@@ -72,7 +72,7 @@ const CONFIG = {
     if (!CONFIG.formUrl) {
       location.href = mailHref(d);
       const dn = $('.done', f.closest('.lbox'));
-      if (dn) dn.innerHTML = '<b>Почти готово.</b><p>Открылось письмо с заявкой — нажмите «Отправить». Если почта не открылась, напишите на <a href="mailto:' + CONFIG.mail + '">' + CONFIG.mail + '</a> или позвоните: <a href="tel:+79242444359">+7 924 244-43-59</a>.</p>';
+      if (dn) dn.innerHTML = '<b>Почти готово.</b><p>Открылось письмо с заявкой — нажмите «Отправить». Если почта не открылась, напишите на <a href="mailto:' + CONFIG.mail + '">' + CONFIG.mail + '</a> или позвоните: <a href="tel:+79242544359">+7 924 254-43-59</a>.</p>';
       fin(); return;
     }
     try {
@@ -80,7 +80,7 @@ const CONFIG = {
       fin();
     } catch (x) {
       btn.disabled = false; btn.textContent = 'Отправить заявку';
-      err.innerHTML = 'Не получилось отправить. <a href="' + mailHref(d) + '">Отправьте заявку на почту</a> или позвоните: <a href="tel:+79242444359">+7 924 244-43-59</a>.';
+      err.innerHTML = 'Не получилось отправить. <a href="' + mailHref(d) + '">Отправьте заявку на почту</a> или позвоните: <a href="tel:+79242544359">+7 924 254-43-59</a>.';
       err.classList.add('on');
     }
   });
