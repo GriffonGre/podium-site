@@ -1,6 +1,6 @@
 /* Десктоп-версия «ночной шоурум»: только экраны от 1000px, мобильная версия не меняется */
 @media (min-width:1000px){
-  .in{max-width:1240px}
+  .in{max-width:1240px;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
   .hd .btn,.hdr-r .btn{white-space:nowrap}
   header{background:rgba(10,12,16,.72);backdrop-filter:blur(14px) saturate(140%)}
   .subnav{background:transparent;position:relative;z-index:2}
@@ -14,7 +14,7 @@
       linear-gradient(90deg,#0a0c10 0%,rgba(10,12,16,.96) 30%,rgba(10,12,16,.55) 48%,rgba(10,12,16,0) 66%),
       linear-gradient(0deg,var(--bg) 0%,rgba(16,19,24,0) 22%),
       linear-gradient(180deg,rgba(10,12,16,.7) 0%,rgba(10,12,16,0) 20%),
-      url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=2400&q=75&auto=format&fit=crop") 78% 72%/auto 118% no-repeat,#07090c}
+      url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=2400&q=75&auto=format&fit=crop") calc(100% + 60px) 70%/auto 96% no-repeat,#07090c}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(40% 30% at 70% 96%,rgba(150,175,255,.18),transparent 70%)}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
@@ -37,8 +37,8 @@
   .hero .stage .bl{left:56%}.hero .stage .br{right:6%}
 
   /* стеклянная карточка справа */
-  .hcard{display:block;justify-self:end;align-self:end;margin-bottom:6px;width:300px;padding:20px 22px;border-radius:18px;
-    background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);
+  .hcard{display:block;justify-self:end;align-self:start;margin-top:8px;width:300px;padding:20px 22px;border-radius:18px;
+    background:linear-gradient(160deg,rgba(22,27,36,.78),rgba(12,15,20,.6));border:1px solid rgba(255,255,255,.12);
     backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);animation:hfloat 7s ease-in-out infinite}
   .hcard .t{font:600 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#8FA6E8;margin-bottom:14px}
   .hcard ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:h}
@@ -81,6 +81,7 @@
   .hot blockquote{padding:32px 34px}
   .rules{gap:0 40px}
   .rules div{padding:26px 0}
+  .rules i{font:400 30px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(140,165,240,.75);margin-bottom:6px}
   .vs>div{padding:34px}
   .finbox{padding:48px;border-radius:28px}
   .steps{gap:20px}
