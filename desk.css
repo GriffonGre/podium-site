@@ -101,3 +101,22 @@
 .hcard,.scrollhint{display:none}
 @media (min-width:1000px){.hcard{display:block}.scrollhint{display:block}}
 @media (min-width:1000px) and (prefers-reduced-motion:reduce){.hero .in>div:first-child>*,.hcard,.scrollhint::after{animation:none!important}}
+
+/* Меню: одна строка шапки, подменю раскрывается при наведении */
+.mnav .ddm a{display:grid;gap:2px}
+.mnav .ddm a b{font:700 14px/1.25 var(--tight);color:var(--fg)}
+.mnav .ddm a small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.mnav .dd.has>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .2s}
+.mnav .dd.has:hover>a::after{transform:rotate(225deg) translate(-2px,-2px)}
+.mnav .ddm{min-width:280px;padding:8px;top:calc(100% + 6px)}
+.mnav .ddm::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.mnav .dd:hover .ddm,.mnav .dd:focus-within .ddm{animation:ddin .18s ease-out}
+@keyframes ddin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (min-width:1101px){
+  .subnav{display:none}
+  .mnav{gap:2px}
+  .mnav .dd>a{padding:10px 12px;font-size:12.5px;letter-spacing:.05em}
+  .hd{gap:24px}
+  .hd .mnav{margin-right:auto;margin-left:12px}
+}
+.mnav .ddm a.on{box-shadow:none;padding-bottom:10px}
