@@ -1,7 +1,7 @@
 /* Воронка «Подиум». Все настройки — в CONFIG, остальное трогать не нужно. */
 const CONFIG = {
   // Адрес обработчика заявок (Google Apps Script → Telegram-бот). Пусто = заявка открывается письмом на почту.
-  formUrl: '',
+  formUrl: 'https://script.google.com/macros/s/AKfycbwwk29MuyQZOSvDw4pj5IDbBm2vvx0MHbb2FomEgCmhLEFwEoXTiOoPhowOixy3gOvF/exec',
   // Ссылка на Telegram-бота или личный Telegram, например 'https://t.me/podium_zayavki_bot'. Пусто = кнопка скрыта.
   tg: 'https://t.me/podium_zayavki_bot',
   // Номер счётчика Яндекс Метрики (только цифры). Пусто = счётчик не подключён.
