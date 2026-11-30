@@ -85,3 +85,8 @@ const CONFIG = {
     }
   });
 })();
+
+/* десктоп: подсветка карточек за курсором */
+(()=>{if(!matchMedia('(min-width:1000px) and (hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.querySelectorAll('.who>div,.tile,.es,.s,.cards2 .c,.fincards>div,.vs>div,.pc,.st').forEach(el=>{el.classList.add('glow');
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})})})();
