@@ -100,3 +100,24 @@ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.styl
 
 /* Портфолио: по клику подгружаем пост Telegram с видео */
 document.addEventListener('click',function(e){var b=e.target.closest('.pf .pv:not(.on)');if(!b)return;var p=b.getAttribute('data-post');if(!p)return;b.classList.add('on');b.innerHTML='<iframe loading="lazy" allow="autoplay; fullscreen" title="Видео" src="https://t.me/'+p+'?embed=1&dark=1"></iframe>';});
+
+/* Квиз: 5 вопросов → советы → заявка с ответами */
+(function(){var z=document.querySelector('.qz');if(!z)return;var qs=[].slice.call(z.querySelectorAll('.qz-q')),r=z.querySelector('.qz-r'),bar=z.querySelector('.qz-bar i'),ans=[];
+var T=[['Откуда клиенты',['сарафан','реклама','соцсети','сайт и поиск','не знаем']],['Скорость ответа',['до 5 мин','до часа','в течение дня','как получится']],['Где заявки',['CRM','таблица','мессенджеры','нигде']],['Ночью и в выходные',['да','иногда','нет']],['Продавцов',['1','2–3','4–10','10+']]];
+function tips(){var t=[];
+if(ans[0]===0||ans[0]===4)t.push('<b>Нет управляемого потока клиентов.</b> Сарафан нельзя масштабировать. Нужен канал, который включается рекламой и видео и считается в деньгах.');
+if(ans[1]>=1)t.push('<b>Медленный ответ.</b> Клиент пишет сразу в несколько компаний и покупает у того, кто ответил первым. Бот и уведомления сокращают ответ до минут.');
+if(ans[2]>=1)t.push('<b>Заявки теряются.</b> Таблицы и мессенджеры не напоминают о клиентах. Все заявки должны падать в одно место с ответственным.');
+if(ans[3]>=1)t.push('<b>Ночью и в выходные никто не отвечает.</b> ИИ-продавец ответит 24/7 и передаст менеджеру готовую заявку.');
+if(ans[4]>=1)t.push('<b>Отдел продаж без единых правил.</b> Скрипты и разбор звонков дают одинаковое качество у каждого менеджера.');
+if(ans[4]===0)t.push('<b>Вы продаёте сами.</b> Автоматизация и бот снимут рутину, чтобы у вас оставалось время на сделки.');
+if(t.length<2)t.push('<b>База держится крепко.</b> Следующий шаг — масштабировать: новый канал, видео и работа с базой клиентов.');
+return t.slice(0,3);}
+function show(i){qs.forEach(function(q,k){q.hidden=k!==i});bar.style.width=(i/qs.length*100)+'%';}
+z.addEventListener('click',function(e){var b=e.target.closest('.qz-o button');if(b){var i=+b.closest('.qz-q').dataset.i;ans[i]=+b.dataset.v;
+ if(i+1<qs.length)show(i+1);else{qs.forEach(function(q){q.hidden=true});bar.style.width='100%';r.querySelector('ul').innerHTML=tips().map(function(x){return'<li>'+x+'</li>'}).join('');r.hidden=false;
+  var sum='Квиз: '+T.map(function(t,k){return t[0]+' — '+t[1][ans[k]]}).join('; ');var m=document.querySelector('#lead-form textarea[name=msg]');if(m&&!m.value)m.value=sum;
+  try{if(window.ym&&CONFIG.metrika)ym(+CONFIG.metrika,'reachGoal','quiz_done')}catch(x){}}
+ return;}
+ if(e.target.closest('.qz-again')){ans=[];r.hidden=true;show(0);}});
+})();
