@@ -19,7 +19,8 @@ const SERVICES = [                                       // кнопки в бо
   ['scripts', '📞 Скрипты продаж под вашу нишу — 1 490 ₽'],
   ['reels', '🎬 30 сценариев роликов — 2 490 ₽'],
   ['leads', 'Больше заявок: реклама, СММ'],
-  ['video', 'Видео, рилсы, нейромультики'],
+  ['video', 'Видео и рилсы'],
+  ['cartoon', '🎞 ИИ-мультик под ваш бизнес'],
   ['it', 'Автоматизация: CRM, чат-боты, ИИ'],
   ['edu', 'Обучение отдела продаж и РОПа'],
   ['auto', 'Авто из Китая, Кореи, Японии'],
@@ -59,7 +60,9 @@ const TXT = {
 /* ---------- вход: и сайт, и Telegram ---------- */
 function doPost(e) {
   try {
-    const body = e && e.postData && e.postData.type === 'application/json' ? JSON.parse(e.postData.contents) : null;
+    const raw = e && e.postData ? String(e.postData.contents || '') : '';
+    const body = e && e.postData && (e.postData.type === 'application/json' || raw.charAt(0) === '{') ? JSON.parse(raw) : null;
+    if (body && body.type === 'webchat') return ContentService.createTextOutput(JSON.stringify(handleWebChat_(body))).setMimeType(ContentService.MimeType.JSON);
     if (body && body.update_id !== undefined) handleUpdate_(body);
     else handleSiteForm_((e && e.parameter) || {});
   } catch (err) { console.error(err); }
@@ -97,6 +100,7 @@ function handleUpdate_(u) {
   if (u.callback_query) {
     const q = u.callback_query, chat = q.message.chat.id, key = q.data || '';
     if (/^(buy|paid|pok|pno|ord|askg|niche)\|/.test(key)) { payCallback_(q, key); return; }
+    if (key === 'cartoon' || key.startsWith('cb|')) { api_('answerCallbackQuery', { callback_query_id: q.id }); cartoonCallback_(q, key); return; }
     if (PRODUCTS[key]) { api_('answerCallbackQuery', { callback_query_id: q.id }); offerProduct_(chat, key); return; }
     if (key.startsWith('st|')) {                          // кнопка статуса под заявкой
       if (String(chat) !== String(owner) && String(chat) !== String(group)) return;
@@ -136,6 +140,7 @@ function handleUpdate_(u) {
       if (row) cache.put('row' + chat, String(row), 21600);
     }
     if (parts.includes('pay')) { offerProduct_(chat, parts[parts.indexOf('pay') + 1] || 'express'); return; }
+    if (svc === 'cartoon') { offerCartoon_(chat); return; }     // ?start=cartoon или ?start=site_cartoon
     if (svc) { cache.put('svc' + chat, svc, 21600); askContact_(chat, SERVICE_NAME[svc]); return; }
     send_(chat, TXT.hello, { inline_keyboard: SERVICES.map(([k, t]) => [{ text: t, callback_data: k }]) });
     return;
@@ -165,6 +170,7 @@ function handleUpdate_(u) {
     send_(chat, 'Передал Георгию, ответит здесь же)');
     return;
   }
+  if (m.text && cache.get('cb' + chat) && cartoonStep_(m, { who: who, tg: tg, src: src })) return;
   if (m.text && cache.get('q' + chat) && orderStep_(m, { who: who, tg: tg, src: src })) return;
   if (m.text && prop_('ANTHROPIC_KEY') && aiChat_(m, { who: who, tg: tg, svc: svc, src: src, row: row })) return;
   if (m.text) {
@@ -674,6 +680,57 @@ function aiChat_(m, ctx) {
   return true;
 }
 
+/* ---------- ИИ-продавец в окошке на сайте (funnel.js → type: 'webchat') ---------- */
+function handleWebChat_(b) {
+  const sid = String(b.sid || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 40), text = String(b.text || '').trim().slice(0, 1000);
+  if (!sid || !text) return { reply: '' };
+  const cache = CacheService.getScriptCache(), bot = 'https://t.me/podium_zayavki_bot?start=site';
+  const n = Number(cache.get('ain') || 0), nc = Number(cache.get('aiw' + sid) || 0);
+  if (n > 200 || nc > 30) return { reply: 'Давайте продолжим в Telegram, там ответим быстрее.', link: bot };
+  cache.put('ain', String(n + 1), 3600); cache.put('aiw' + sid, String(nc + 1), 21600);
+  const hist = JSON.parse(cache.get('hw' + sid) || '[]'), isLead = !!cache.get('leadw' + sid);
+  const info = 'Канал: окошко чата на сайте podium-pro.ru, страница ' + String(b.page || '/').slice(0, 80) +
+    '. Данных из Telegram нет: чтобы передать заявку, попроси имя и телефон или ник в Telegram. Отвечай коротко, до 4 предложений.' +
+    (isLead ? ' ЗАЯВКА УЖЕ ПЕРЕДАНА — метку [LEAD] больше не ставь.' : '');
+  hist.push({ role: 'user', content: text });
+  while (hist.length > 16) hist.shift();
+  while (hist.length && hist[0].role !== 'user') hist.shift();
+  let out = '';
+  try {
+    const r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-api-key': prop_('ANTHROPIC_KEY'), 'anthropic-version': '2023-06-01' },
+      payload: JSON.stringify({ model: prop_('AI_MODEL') || 'claude-haiku-5-5', max_tokens: 500, system: SALES_PROMPT + '\n\n' + info, messages: hist })
+    });
+    const j = JSON.parse(r.getContentText());
+    out = (j.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n').trim();
+    if (!out) console.error(r.getContentText());
+  } catch (err) { console.error(err); }
+  if (!out) return { reply: 'Сейчас не получается ответить здесь. Напишите нам в Telegram, ответим лично.', link: bot };
+  const leadM = out.match(/\[LEAD\]\s*(\{[\s\S]*?\})/), manager = /\[MANAGER\]/.test(out);
+  const wantPay = /\[PAY\]/.test(out), buy = (out.match(/\[BUY:(scripts|reels)\]/) || [])[1];
+  const clean = out.replace(/\[LEAD\]\s*\{[\s\S]*?\}/g, '').replace(/\[MANAGER\]|\[PAY\]|\[BUY:\w+\]/g, '').trim();
+  hist.push({ role: 'assistant', content: clean || '…' });
+  cache.put('hw' + sid, JSON.stringify(hist).slice(-90000), 21600);
+  const dialog = hist.slice(-10).map(x => (x.role === 'user' ? 'Клиент: ' : 'Бот: ') + String(x.content).slice(0, 300)).join('\n').slice(0, 2500);
+  const phone = phoneIn_(text), tgNick = (text.match(/@[A-Za-z0-9_]{4,}/) || [])[0] || '';
+  if (!isLead && (leadM || phone || tgNick)) {
+    let L = {};
+    try { L = leadM ? JSON.parse(leadM[1]) : {}; } catch (e) { L = {}; }
+    const temp = Number(L.temp) || 0;
+    newLead_({ title: (temp >= 4 ? '🔥🔥 Горячая заявка' : '🔥 Заявка') + ' с сайта (ИИ-чат)', src: 'site', name: L.name || 'Посетитель сайта',
+      contact: L.contact || phone || tgNick, tg: tgNick, need: L.service || '',
+      msg: [L.business && 'Бизнес: ' + L.business, L.city && 'Город: ' + L.city, L.task && 'Задача: ' + L.task,
+        L.when && 'Созвон: ' + L.when, temp && 'Горячесть: ' + temp + '/5'].filter(Boolean).join('\n') + '\n\nДиалог:\n' + dialog,
+      page: String(b.page || '').slice(0, 120) });
+    cache.put('leadw' + sid, '1', 21600);
+  } else if (manager) {
+    notifyOwner_('🙋 Посетитель сайта просит человека\n\nКлиент: ' + text + '\nБот: ' + clean.slice(0, 800) + '\n\nДиалог:\n' + dialog);
+  }
+  const link = wantPay ? bot + '_pay_express' : buy ? bot + '_pay_' + buy : '';
+  return { reply: clean.slice(0, 2000), link: link };
+}
+
 function transcript_(chat) {
   const h = JSON.parse(CacheService.getScriptCache().get('h' + chat) || '[]');
   return h.slice(-10).map(x => (x.role === 'user' ? 'Клиент: ' : 'Бот: ') + String(x.content).slice(0, 300)).join('\n').slice(0, 2500);
@@ -824,4 +881,94 @@ function testAI() {
 function setupPdf() {
   const miss = Object.keys(PDF_IDS).filter(n => { try { DriveApp.getFileById(PDF_IDS[n]).getName(); return false; } catch (e) { return true; } });
   send_(prop_('CHAT_ID'), miss.length ? '⚠️ Не найдены PDF: ' + miss.join(', ') : '✅ Цифровые продукты подключены: 10 PDF на месте, бот выдаёт их после оплаты.');
+}
+
+/* ---------- ИИ-мультик под бизнес: только приём заявок (бриф), производство и цена — после разговора с Георгием ---------- */
+// Ссылка для сайта и постов: t.me/podium_zayavki_bot?start=cartoon (с источником: ?start=site_cartoon, ?start=ig_cartoon)
+const CARTOON = {
+  text: '🎞 ИИ-мультик под ваш бизнес\n\n' +
+    'Короткий продающий мультфильм 15–60 секунд: герой, сюжет, озвучка и призыв к действию. ' +
+    'Для Reels, Shorts, VK Клипов, сайта и рекламы. Без съёмок, актёров и студии.\n\n' +
+    'Ответьте на 6 коротких вопросов — Георгий предложит идею сюжета, сроки и стоимость.\n\n' +
+    'Посмотрите примеры стилей кнопкой ниже 👇',
+  examples: [
+    ['Coca-Cola: рождественская реклама, сделана ИИ', 'https://www.youtube.com/watch?v=Yy6fByUmPuE'],
+    ['Toys"R"Us: бренд-фильм на нейросети Sora', 'https://www.youtube.com/watch?v=F_WfIzYGlg4'],
+    ['Мультсериал для бренда детской обуви', 'https://www.youtube.com/watch?v=hpB8ZggD91k'],
+    ['Реклама кофейни без камеры и актёров', 'https://www.youtube.com/shorts/qZQFhO9A3WA'],
+    ['2D-мультик-объяснялка для B2B-услуги', 'https://www.youtube.com/watch?v=9dqYkI1SAK4']
+  ],
+  styles: [['stick', 'Человечки-стикмены, просто и с юмором'], ['2d', '2D-мультик-объяснялка'],
+    ['3d', '3D-персонажи, как в кино'], ['any', 'Не знаю, предложите']],
+  ask: [
+    ['biz', 'Чем занимается ваша компания и в каком городе?'],
+    ['goal', 'Что зритель должен сделать после мультика? (позвонить, написать, прийти, купить…)'],
+    ['where', 'Где будете показывать? (Reels / Shorts / VK Клипы, сайт, реклама, экран в офисе)'],
+    ['style', 'Какой стиль ближе? Выберите кнопкой или напишите своими словами.'],
+    ['brand', 'Есть герой, талисман, логотип, фирменные цвета или слоган? Пришлите ссылку или опишите. Если нет — «нет».'],
+    ['contact', 'И последнее: ваше имя и телефон или Telegram для связи?']
+  ]
+};
+function offerCartoon_(chat) {
+  send_(chat, CARTOON.text, { inline_keyboard: [
+    [{ text: '▶️ Примеры стилей', callback_data: 'cb|ex' }],
+    [{ text: '📝 Заполнить бриф (2 минуты)', callback_data: 'cb|go' }],
+    [{ text: '💬 Вопрос Георгию', callback_data: 'cb|ask' }]
+  ] });
+}
+function cartoonAsk_(chat, i) {
+  const q = CARTOON.ask[i];
+  if (q[0] === 'style') send_(chat, q[1], { inline_keyboard: CARTOON.styles.map(([k, t]) => [{ text: t, callback_data: 'cb|st|' + k }]) });
+  else send_(chat, q[1], i === 0 ? { remove_keyboard: true } : null);
+}
+function cartoonCallback_(q, key) {
+  const chat = q.message.chat.id, cache = CacheService.getScriptCache();
+  if (key === 'cartoon') { offerCartoon_(chat); return; }
+  if (key === 'cb|ask') {                                // вопрос Георгию — без ИИ, сразу человеку
+    cache.put('ask' + chat, '1', 21600);
+    send_(chat, 'Напишите вопрос — Георгий ответит здесь же в рабочее время Владивостока.');
+    return;
+  }
+  if (key === 'cb|ex') {
+    send_(chat, 'Примеры стилей с YouTube (это не наши работы, а ориентиры — какой подход вам ближе):\n\n' +
+      CARTOON.examples.map(([t, u], i) => (i + 1) + '. ' + t + '\n' + u).join('\n\n'),
+      { inline_keyboard: [[{ text: '📝 Заполнить бриф', callback_data: 'cb|go' }]] });
+    return;
+  }
+  if (key === 'cb|go') {
+    cache.put('cb' + chat, JSON.stringify({ i: 0, a: {} }), 86400);
+    send_(chat, 'Отлично) 6 коротких вопросов.');
+    cartoonAsk_(chat, 0);
+    return;
+  }
+  if (key.startsWith('cb|st|')) {                         // стиль выбран кнопкой
+    const st = JSON.parse(cache.get('cb' + chat) || 'null');
+    if (!st || CARTOON.ask[st.i][0] !== 'style') return;
+    const f = q.from || {};
+    const style = (CARTOON.styles.find(([k]) => k === key.slice(6)) || [0, '—'])[1];
+    cartoonStep_({ chat: { id: chat }, text: style }, {
+      who: [f.first_name, f.last_name].filter(Boolean).join(' '), tg: f.username ? '@' + f.username : '',
+      src: cache.get('src' + chat) || 'tg' });
+  }
+}
+function cartoonStep_(m, ctx) {
+  const chat = m.chat.id, cache = CacheService.getScriptCache();
+  const st = JSON.parse(cache.get('cb' + chat) || 'null');
+  if (!st) return false;
+  st.a[CARTOON.ask[st.i][0]] = String(m.text).slice(0, 500);
+  st.i++;
+  if (st.i < CARTOON.ask.length) {
+    cache.put('cb' + chat, JSON.stringify(st), 86400);
+    cartoonAsk_(chat, st.i);
+    return true;
+  }
+  cache.remove('cb' + chat);
+  const ans = CARTOON.ask.map(([k, qq]) => qq.replace(/[?:].*$/, '') + ': ' + (st.a[k] || '—')).join('\n');
+  newLead_({ title: '🎞 Заявка на ИИ-мультик', src: ctx.src, name: ctx.who, contact: phoneIn_(st.a.contact) || ctx.tg || st.a.contact || 'через бота',
+    tg: ctx.tg, need: 'ИИ-мультик под бизнес', msg: ans, id: chat, row: Number(cache.get('row' + chat) || 0) });
+  cache.remove('row' + chat);
+  cache.put('lead' + chat, '1', 21600);
+  send_(chat, 'Спасибо, бриф у нас! Георгий посмотрит и в рабочее время Владивостока пришлёт сюда идею сюжета, сроки и стоимость.\n\n' +
+    'Пока ждёте — наш канал: https://t.me/podium_vl');
+  return true;
 }
