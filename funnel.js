@@ -15,12 +15,19 @@ const CONFIG = {
 
   // Telegram-кнопки: показываем, только когда есть ссылка
   // ?start=… подсказывает боту, с какой страницы пришёл человек
-  const PAGE_START = { 'smm.html': 'leads', 'video.html': 'leads', 'crm.html': 'crm', 'obuchenie.html': 'edu', 'export.html': 'auto', 'zapusk.html': 'start', 'club.html': 'club' };
+  const PAGE_START = { 'smm.html': 'leads', 'video.html': 'video', 'crm.html': 'it', 'obuchenie.html': 'edu', 'export.html': 'auto', 'zapusk.html': 'start', 'club.html': 'club' };
   const page = location.pathname.split('/').pop();
+  // Источник посетителя (?src=ig или utm_source=instagram) запоминаем на визит: он уходит в форму и в бота
+  const SRC = { ig: 'ig', instagram: 'ig', th: 'th', threads: 'th', wa: 'wa', whatsapp: 'wa', vl: 'vl', telegram: 'vl', tg: 'vl', vk: 'vk', vkontakte: 'vk', dzen: 'dzen', yt: 'yt', youtube: 'yt', max: 'max' };
+  try {
+    const q = new URLSearchParams(location.search), raw = (q.get('src') || q.get('utm_source') || '').toLowerCase();
+    if (SRC[raw]) sessionStorage.setItem('pd_src', SRC[raw]);
+  } catch (x) {}
+  const src = (() => { try { return sessionStorage.getItem('pd_src') || ''; } catch (x) { return ''; } })();
   $$('[data-tg]').forEach(a => {
     if (CONFIG.tg) {
-      const st = a.dataset.start === 'founder' ? '' : (PAGE_START[page] || '');
-      a.href = CONFIG.tg + (st ? '?start=' + st : ''); a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
+      const svc = a.dataset.start === 'founder' ? '' : (PAGE_START[page] || '');
+      a.href = CONFIG.tg + '?start=' + [src || 'site', svc].filter(Boolean).join('_'); a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
     } else a.hidden = true;
   });
 
@@ -66,7 +73,7 @@ const CONFIG = {
     ['name', 'contact'].forEach(k => { const el = f.elements[k]; const bad = !String(d[k] || '').trim(); el.classList.toggle('bad', bad); if (bad) ok = false; });
     const ag = f.elements.agree; if (!ag.checked) { ok = false; ag.parentElement.style.color = '#FF8A6B'; } else ag.parentElement.style.color = '';
     if (!ok) { err.textContent = 'Заполните имя, контакт и отметьте согласие.'; err.classList.add('on'); return; }
-    d.page = document.title; d.url = location.href;
+    d.page = document.title; d.url = location.href; d.src = src || 'site';
     btn.disabled = true; btn.textContent = 'Отправляем…';
     const fin = () => { f.closest('.lbox').classList.add('sent'); goal('zayavka'); };
     if (!CONFIG.formUrl) {
