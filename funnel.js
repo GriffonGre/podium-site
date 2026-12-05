@@ -90,3 +90,6 @@ const CONFIG = {
 (()=>{if(!matchMedia('(min-width:1000px) and (hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 document.querySelectorAll('.who>div,.tile,.es,.s,.cards2 .c,.fincards>div,.vs>div,.pc,.st').forEach(el=>{el.classList.add('glow');
 el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})})})();
+
+/* Портфолио: по клику подгружаем пост Telegram с видео */
+document.addEventListener('click',function(e){var b=e.target.closest('.pf .pv:not(.on)');if(!b)return;var p=b.getAttribute('data-post');if(!p)return;b.classList.add('on');b.innerHTML='<iframe loading="lazy" allow="autoplay; fullscreen" title="Видео" src="https://t.me/'+p+'?embed=1&dark=1"></iframe>';});
