@@ -121,3 +121,18 @@ z.addEventListener('click',function(e){var b=e.target.closest('.qz-o button');if
  return;}
  if(e.target.closest('.qz-again')){ans=[];r.hidden=true;show(0);}});
 })();
+
+/* ИИ-продавец в окошке сайта: тот же ИИ, что в боте; заявки падают в таблицу и Telegram команды */
+(function(){if(!CONFIG.formUrl||document.querySelector('.aiw'))return;
+var sid;try{sid=sessionStorage.getItem('pd_sid')}catch(x){}if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('pd_sid',sid)}catch(x){}}
+var btn=document.createElement('button');btn.className='aiw-b';btn.type='button';btn.innerHTML='<i></i>Спросить ИИ-продавца';
+var w=document.createElement('div');w.className='aiw';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-label','Чат с ИИ-продавцом');
+w.innerHTML='<div class="aiw-h"><div><b>ИИ-продавец «Подиума»</b><small>Отвечает 24/7 · передаст заявку команде</small></div><button class="aiw-x" type="button" aria-label="Закрыть">×</button></div><div class="aiw-m"></div><form class="aiw-f"><input maxlength="1000" placeholder="Напишите вопрос…" aria-label="Сообщение"><button type="submit">→</button></form><div class="aiw-n">Это ИИ. Отправляя сообщение, вы соглашаетесь с <a href="privacy.html" target="_blank" style="color:inherit">политикой</a>.</div>';
+document.body.append(btn,w);var m=w.querySelector('.aiw-m'),f=w.querySelector('form'),inp=f.querySelector('input'),busy=false;
+function add(c,t,link){var p=document.createElement('p');p.className=c;p.textContent=t;if(link){var a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='\nОткрыть в Telegram →';p.append(a)}m.append(p);m.scrollTop=m.scrollHeight;return p}
+btn.onclick=function(){w.hidden=false;btn.hidden=true;if(!m.children.length)add('a','Здравствуйте! Я помогу разобраться с маркетингом, видео и автоматизацией для вашего бизнеса. Расскажите, чем вы занимаетесь?');inp.focus();try{if(window.ym&&CONFIG.metrika)ym(+CONFIG.metrika,'reachGoal','ai_open')}catch(x){}};
+w.querySelector('.aiw-x').onclick=function(){w.hidden=true;btn.hidden=false};
+f.onsubmit=function(e){e.preventDefault();var t=inp.value.trim();if(!t||busy)return;busy=true;inp.value='';add('u',t);var wait=add('a t','Печатает…');
+fetch(CONFIG.formUrl,{method:'POST',body:JSON.stringify({type:'webchat',sid:sid,text:t,page:location.pathname})}).then(function(r){return r.json()}).then(function(j){wait.remove();add('a',j.reply||'Напишите нам в Telegram, ответим лично.',j.link||(!j.reply?CONFIG.tg+'?start=site':''))})
+.catch(function(){wait.remove();add('a','Не получилось ответить здесь. Напишите нам в Telegram, ответим лично.',CONFIG.tg+'?start=site')}).then(function(){busy=false})};
+})();

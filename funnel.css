@@ -130,3 +130,23 @@ html.lock,html.lock body{overflow:hidden}
 .qz-r li b{color:#F2F4F7}
 .qz-again{margin-top:16px;background:none;border:0;color:#9AA3B2;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 @media(max-width:640px){.qz{padding:22px 16px}.qz-o{grid-template-columns:1fr}}
+
+/* ИИ-продавец: окошко чата */
+.aiw-b{position:fixed;right:18px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:99px;border:1px solid rgba(127,160,255,.35);background:#1A2233;color:#F2F4F7;font:700 14px/1 var(--tight,inherit);font-family:inherit;cursor:pointer;box-shadow:0 12px 34px -10px rgba(43,92,230,.7)}
+.aiw-b i{width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.aiw{position:fixed;right:18px;bottom:22px;z-index:61;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 110px));display:flex;flex-direction:column;border-radius:20px;border:1px solid #2f3846;background:#121720;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);overflow:hidden}
+.aiw[hidden],.aiw-b[hidden]{display:none}
+.aiw-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #232a35;background:#151b26}
+.aiw-h b{font:800 15px/1.2 var(--tight,inherit)}.aiw-h small{display:block;color:#9AA3B2;font-size:12px;margin-top:3px}
+.aiw-x{background:none;border:0;color:#9AA3B2;font-size:20px;cursor:pointer}
+.aiw-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.aiw-m p{margin:0;max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.aiw-m .u{align-self:flex-end;background:#2B5CE6;color:#fff;border-bottom-right-radius:4px}
+.aiw-m .a{align-self:flex-start;background:#1E2530;color:#E3E7ED;border-bottom-left-radius:4px}
+.aiw-m .a a{color:#7FA0FF}
+.aiw-m .t{opacity:.6}
+.aiw-f{display:flex;gap:8px;padding:10px;border-top:1px solid #232a35}
+.aiw-f input{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid #2f3846;background:#0f131a;color:#F2F4F7;font:inherit;font-size:14px}
+.aiw-f button{padding:0 14px;border-radius:12px;border:0;background:#2B5CE6;color:#fff;font-weight:700;cursor:pointer}
+.aiw-n{font-size:11px;color:#6b7482;padding:0 12px 10px;text-align:center}
+@media(max-width:900px){.aiw-b{bottom:84px;right:12px;padding:11px 14px}.aiw{right:12px;bottom:12px}}
