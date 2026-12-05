@@ -15,9 +15,11 @@
 /* ---------- справочники ---------- */
 const SERVICES = [                                       // кнопки в боте
   ['razbor', 'Бесплатный разбор за 15 минут'],
+  ['review', '👀 Живой разбор объявления — 500 ₽'],
   ['express', '🔎 Где я теряю заявки — 5 000 ₽'],
   ['scripts', '📞 Скрипты продаж под вашу нишу — 1 490 ₽'],
   ['reels', '🎬 30 сценариев роликов — 2 490 ₽'],
+  ['web', '🌐 Сайт, который продаёт — от 30 000 ₽'],
   ['leads', 'Больше заявок: реклама, СММ'],
   ['video', 'Видео и рилсы'],
   ['cartoon', '🎞 ИИ-мультик под ваш бизнес'],
@@ -100,6 +102,7 @@ function handleUpdate_(u) {
   if (u.callback_query) {
     const q = u.callback_query, chat = q.message.chat.id, key = q.data || '';
     if (/^(buy|paid|pok|pno|ord|askg|niche)\|/.test(key)) { payCallback_(q, key); return; }
+    if (key === 'web' || key === 'webgo') { api_('answerCallbackQuery', { callback_query_id: q.id }); webCallback_(chat, key); return; }
     if (key === 'cartoon' || key.startsWith('cb|')) { api_('answerCallbackQuery', { callback_query_id: q.id }); cartoonCallback_(q, key); return; }
     if (PRODUCTS[key]) { api_('answerCallbackQuery', { callback_query_id: q.id }); offerProduct_(chat, key); return; }
     if (key.startsWith('st|')) {                          // кнопка статуса под заявкой
@@ -141,6 +144,8 @@ function handleUpdate_(u) {
     }
     if (parts.includes('pay')) { offerProduct_(chat, parts[parts.indexOf('pay') + 1] || 'express'); return; }
     if (svc === 'cartoon') { offerCartoon_(chat); return; }     // ?start=cartoon или ?start=site_cartoon
+    if (svc === 'web') { webCallback_(chat, 'web'); return; }   // ?start=web
+    if (PRODUCTS[svc]) { offerProduct_(chat, svc); return; }    // ?start=review, ?start=scripts …
     if (svc) { cache.put('svc' + chat, svc, 21600); askContact_(chat, SERVICE_NAME[svc]); return; }
     send_(chat, TXT.hello, { inline_keyboard: SERVICES.map(([k, t]) => [{ text: t, callback_data: k }]) });
     return;
@@ -168,6 +173,15 @@ function handleUpdate_(u) {
     notifyOwner_('💬 Вопрос Георгию\n\nКто: ' + who + (tg ? ' (' + tg + ')' : '') + '\n\n' + m.text.slice(0, 2000) +
       '\n\nID клиента: ' + chat + '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.');
     send_(chat, 'Передал Георгию, ответит здесь же)');
+    return;
+  }
+  if (m.text && cache.get('web' + chat)) {               // «Сайт, который продаёт»: ответ на вопрос → заявка 4/5
+    cache.remove('web' + chat); cache.remove('asked' + chat);
+    newLead_({ title: '🔥🔥 Заявка: сайт от 30 000 ₽ (горячесть 4/5)', src: src, name: who, contact: phoneIn_(m.text) || tg || 'через бота', tg: tg,
+      need: SERVICE_NAME.web, msg: m.text.slice(0, 2000) + '\nГорячесть: 4/5', id: chat, row: row });
+    cache.put('lead' + chat, '1', 21600); cache.remove('row' + chat);
+    send_(chat, 'Записал 🙌 Георгий свяжется с вами сегодня. Если удобнее по телефону — нажмите кнопку ниже 👇', {
+      keyboard: [[{ text: '📞 Отправить номер', request_contact: true }]], resize_keyboard: true, one_time_keyboard: true });
     return;
   }
   if (m.text && cache.get('cb' + chat) && cartoonStep_(m, { who: who, tg: tg, src: src })) return;
@@ -241,9 +255,9 @@ function replyToClient_(m) {
   const src = (m.reply_to_message.text || '');
   const id = (src.match(/ID клиента: (-?\d+)/) || [])[1];
   if (!id || !m.reply_to_message.from || !m.reply_to_message.from.is_bot) return false;
-  const text = m.text || m.caption;
-  if (!text) return false;
-  const r = JSON.parse(api_('sendMessage', { chat_id: id, text: text.slice(0, 4000), disable_web_page_preview: true }).getContentText());
+  const r = JSON.parse((m.text ? api_('sendMessage', { chat_id: id, text: m.text.slice(0, 4000), disable_web_page_preview: true })
+    : api_('copyMessage', { chat_id: id, from_chat_id: m.chat.id, message_id: m.message_id })).getContentText());   // голосовое, фото, файл
+  if (r.ok) reviewDone_(id);
   const p = { chat_id: m.chat.id, text: r.ok ? '✅ Отправлено клиенту' : '⚠️ Не доставлено: клиент остановил бота', reply_to_message_id: m.message_id };
   if (m.message_thread_id) p.message_thread_id = m.message_thread_id;
   api_('sendMessage', p);
@@ -284,6 +298,7 @@ function phoneIn_(t) { const x = String(t).match(/(\+?\d[\d\s()\-]{8,}\d)/); ret
 
 /* ---------- напоминания и сводка ---------- */
 function remindNew() {                                   // триггер раз в 15 минут
+  try { reviewTick_(); } catch (e) { console.error(e); }
   const sh = sheet_();
   if (!sh || sh.getLastRow() < 2) return;
   const h = Number(Utilities.formatDate(new Date(), TZ, 'H'));
@@ -362,6 +377,17 @@ const PRODUCTS = {
       ['lpr', 'И последний: ваше имя, должность и телефон для связи?']
     ]
   },
+  review: {
+    title: 'Живой разбор объявления', price: 500, live: true,
+    text: 'Привет! 👋 Пришлите ссылку на ваше объявление, профиль или сайт — Авито, Яндекс Карты, 2ГИС, VK, Telegram, сайт.\n' +
+      'Живой человек из команды «Подиума» посмотрит его глазами вашего клиента и скажет честно:\n' +
+      '✅ что цепляет\n❌ что отталкивает и почему не пишут\n✍️ как переписать заголовок и первые строки\n' +
+      '⏱ Ответ — в течение 2–3 часов, а часто моментально 🚀\n‼️ Важно: разбор делает человек, не нейросеть.\n\nСтоимость — 500 ₽.',
+    btn: 'Хочу разбор 🔥', qbtn: 'Есть вопрос 💬', intro: '',
+    ask: [['link', 'Скиньте ссылку или текст объявления 👇'], ['what', 'Что продаёте и кому? Одной фразой 🙂']],
+    paid: 'Супер, оплата пришла 🙌 Уже передал вашему разборщику. Ответ — в течение 2–3 часов, часто быстрее ⚡ Разбор придёт прямо сюда.',
+    invoice: 'Живой разбор вашего объявления. Ответ в течение 2–3 часов.'
+  },
   scripts: {
     title: 'Скрипты продаж под вашу нишу', price: 1490, digital: 'Скрипты_продаж_',
     text: '📞 Скрипты продаж под вашу нишу — 1 490 ₽\n\nГотовые скрипты для вашего отдела продаж:\n' +
@@ -417,14 +443,15 @@ function product_(key) {
 function offerProduct_(chat, key) {
   const p = product_(key);
   send_(chat, p.text, { inline_keyboard: [
-    [{ text: p.digital ? '✅ Купить' : '✅ Заказать', callback_data: 'ord|' + p.key }],
-    [{ text: '💬 Вопрос Георгию', callback_data: 'askg|' + p.key }]
+    [{ text: p.btn || (p.digital ? '✅ Купить' : '✅ Заказать'), callback_data: 'ord|' + p.key }],
+    [{ text: p.qbtn || '💬 Вопрос Георгию', callback_data: 'askg|' + p.key }]
   ] });
 }
 function startOrder_(chat, key) {
   const p = product_(key), cache = CacheService.getScriptCache();
   cache.put('q' + chat, JSON.stringify({ key: p.key, i: 0, a: {} }), 86400);
-  send_(chat, 'Отлично) Пять коротких вопросов, чтобы проверка была точной.\n\n' + p.ask[0][1], { remove_keyboard: true });
+  const intro = p.intro !== undefined ? p.intro : 'Отлично) Пять коротких вопросов, чтобы проверка была точной.\n\n';
+  send_(chat, intro + p.ask[0][1], { remove_keyboard: true });
 }
 function orderStep_(m, ctx) {
   const chat = m.chat.id, cache = CacheService.getScriptCache();
@@ -450,14 +477,14 @@ function orderStep_(m, ctx) {
   cache.remove('row' + chat);
   if (r) cache.put('prow' + chat, String(r), 172800);
   cache.put('lead' + chat, '1', 21600);
-  notifyOwner_('🛒 Заказ экспресс-разбора, ждём оплату\n\nИсточник: ' + srcName_(ctx.src) + '\nКто: ' + ctx.who + (ctx.tg ? ' (' + ctx.tg + ')' : '') + '\n\n' + ans +
+  notifyOwner_('🛒 Заказ: ' + p.title + ' — ' + p.price.toLocaleString('ru-RU') + ' ₽, ждём оплату\n\nИсточник: ' + srcName_(ctx.src) + '\nКто: ' + ctx.who + (ctx.tg ? ' (' + ctx.tg + ')' : '') + '\n\n' + ans +
     '\n\nID клиента: ' + chat + '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.' + (r ? '\n№ ' + r : ''));
   payStep_(chat, p, ctx.src);
   return true;
 }
 function payStep_(chat, p, src) {
   if (prop_('PAY_PROVIDER_TOKEN')) {
-    const inv = { chat_id: chat, title: p.title.slice(0, 32), description: p.digital ? 'PDF придёт сюда сразу после оплаты.' : 'Тайный покупатель: звонок, мессенджер, сайт. Через 2 рабочих дня — записи, 3 потери и план.',
+    const inv = { chat_id: chat, title: p.title.slice(0, 32), description: p.invoice || (p.digital ? 'PDF придёт сюда сразу после оплаты.' : 'Тайный покупатель: звонок, мессенджер, сайт. Через 2 рабочих дня — записи, 3 потери и план.'),
       payload: p.key + '|' + chat, provider_token: prop_('PAY_PROVIDER_TOKEN'), currency: 'RUB',
       prices: [{ label: p.title.slice(0, 32), amount: p.price * 100 }], need_email: true, send_email_to_provider: true };
     if (prop_('PAY_PROVIDER_DATA')) inv.provider_data = prop_('PAY_PROVIDER_DATA');                // данные чека для ЮKassa
@@ -543,6 +570,7 @@ function payCallback_(q, key) {
   const ok = kind === 'pok', pp = product_(c || 'express');
   if (ok) PropertiesService.getScriptProperties().setProperty('PAID_' + a + '_' + pp.key, now_());
   if (ok && pp.digital) askNiche_(a, pp);
+  else if (ok && pp.live) reviewPaid_(a, Number(b));
   else {
     if (ok) notifyOwner_('🔥 Оплачен экспресс-разбор (горячесть 5/5)\n\nID клиента: ' + a + (CacheService.getScriptCache().get('ord' + a) ? '\n\n' + CacheService.getScriptCache().get('ord' + a) : ''));
     send_(a, ok ? '✅ Оплата получена. В течение 2 рабочих дней проверим, как отвечают вашим клиентам, и согласуем созвон. Чек пришлём сюда.'
@@ -559,6 +587,7 @@ function paidAuto_(m) {                                  // оплата чер�
   const who = [m.from.first_name, m.from.last_name].filter(Boolean).join(' ');
   PropertiesService.getScriptProperties().setProperty('PAID_' + chat + '_' + p.key, now_());
   if (p.digital) askNiche_(chat, p);
+  else if (p.live) reviewPaid_(chat, Number(CacheService.getScriptCache().get('prow' + chat) || 0));
   else send_(chat, '✅ Оплата получена. В течение 2 рабочих дней проверим, как отвечают вашим клиентам, и согласуем созвон.');
   const cc = CacheService.getScriptCache(), prow = Number(cc.get('prow' + chat) || 0);
   if (prow) { updateRow_(prow, { 'Статус': '💰 Оплачено', 'Комментарий': 'Оплачено через Telegram, платёж ' + sp.provider_payment_charge_id }); }
@@ -571,6 +600,71 @@ function paidAuto_(m) {                                  // оплата чер�
 function payNotify_(title, chat, p, src) {
   notifyOwner_(title + '\n\n' + p.title + ' — ' + p.price + ' ₽\nИсточник: ' + srcName_(src) + '\n\nID клиента: ' + chat +
     '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.');
+}
+
+/* ---------- «Живой разбор объявления» 500 ₽: срок, напоминание исполнителю, апсейлы ---------- */
+// REV_<chat> = «оплачено_мс|строка|напомнено» — разбор ждёт; REVFU_<chat> = «отправлено_мс|этап» — апсейлы через 2 и 7 дней
+function reviewPaid_(chat, row) {
+  const sp = PropertiesService.getScriptProperties(), cc = CacheService.getScriptCache();
+  sp.setProperty('REV_' + chat, Date.now() + '|' + (row || 0) + '|');
+  send_(chat, PRODUCTS.review.paid);
+  const due = Utilities.formatDate(new Date(Date.now() + 3 * 3600 * 1000), TZ, 'HH:mm');
+  notifyOwner_('👀 Новый разбор 500 ₽ — срок до ' + due + ' (Влд)\n\n' + (cc.get('ord' + chat) || '') +
+    '\n\nШаблон ответа:\nПривет! 👋 Посмотрел(а) ваше объявление глазами покупателя:\n✅ Цепляет: …\n❌ Мешает: …\n✍️ Заголовок лучше так: «…»\n' +
+    '✍️ Первые строки: «…»\n📸 Фото: …\nЕсли что-то непонятно — пишите, отвечу 🙂' +
+    '\n\nID клиента: ' + chat + '\n↩️ Ответьте на это сообщение текстом или голосовым — бот перешлёт клиенту.' + (row ? '\n№ ' + row : ''));
+  if (row) updateRow_(row, { 'Статус': '💰 Оплачено', 'Комментарий': 'Разбор: срок до ' + due });
+}
+function reviewDone_(chat) {
+  const sp = PropertiesService.getScriptProperties(), v = sp.getProperty('REV_' + chat);
+  if (!v) return;
+  sp.deleteProperty('REV_' + chat);
+  sp.setProperty('REVFU_' + chat, Date.now() + '|0');
+  const row = Number(v.split('|')[1]);
+  if (row) updateRow_(row, { 'Статус': STATUSES.deal, 'Комментарий': 'Разбор отправлен ' + now_() });
+}
+function reviewTick_() {
+  const sp = PropertiesService.getScriptProperties(), all = sp.getProperties(), t = Date.now();
+  const h = Number(Utilities.formatDate(new Date(), TZ, 'H')), day = h >= 9 && h < 21;
+  Object.keys(all).forEach(k => {
+    if (k.startsWith('REV_')) {
+      const [paid, row, rem] = all[k].split('|');
+      if (!rem && t - Number(paid) > 2 * 3600 * 1000) {
+        notifyOwner_('⏰ Разбор 500 ₽ ещё не отправлен, оплачен ' + Utilities.formatDate(new Date(Number(paid)), TZ, 'HH:mm') +
+          ', срок — 3 часа.\n\nID клиента: ' + k.slice(4) + '\n↩️ Ответьте на это сообщение — бот перешлёт клиенту.' + (Number(row) ? '\n№ ' + row : ''));
+        sp.setProperty(k, paid + '|' + row + '|1');
+      }
+    }
+    if (k.startsWith('REVFU_') && day) {
+      const [sent, stage] = all[k].split('|'), chat = k.slice(6), d = 24 * 3600 * 1000;
+      if (stage === '0' && t - Number(sent) > 2 * d) {
+        send_(chat, 'Как разбор, пригодился? 😊 Если хотите, чтобы на заявки отвечали быстрее и продавали лучше — есть скрипты продаж под вашу нишу за 1 490 ₽ 📞 ' +
+          'или 30 сценариев роликов за 2 490 ₽ 🎬', { inline_keyboard: [[{ text: '📞 Скрипты — 1 490 ₽', callback_data: 'scripts' }],
+            [{ text: '🎬 Сценарии — 2 490 ₽', callback_data: 'reels' }]] });
+        sp.setProperty(k, sent + '|1');
+      } else if (stage === '1' && t - Number(sent) > 7 * d) {
+        send_(chat, 'А хотите узнать, где ваша компания теряет заявки? 🔎 Мы обратимся к вам как клиент — звонок, мессенджер, сайт — и покажем записи + план на неделю. ' +
+          '5 000 ₽, засчитываем в работы. /pay');
+        sp.deleteProperty(k);
+      }
+    }
+  });
+}
+
+/* ---------- «Сайт, который продаёт» — от 30 000 ₽: заявка с горячестью 4 ---------- */
+function webCallback_(chat, key) {
+  const cache = CacheService.getScriptCache();
+  cache.put('svc' + chat, 'web', 21600);
+  if (key === 'web') {
+    send_(chat, 'Сделаем сайт, который не просто «висит», а приводит заявки 💸\n' +
+      '🎯 понятная воронка: от первого экрана до заявки\n✨ анимации, которые держат внимание\n' +
+      '🔗 интеграции: заявки сразу в Telegram, CRM, Яндекс Метрика\n📱 идеально на телефоне\n\n' +
+      'Цена — от 30 000 ₽. Точную назовём после короткого созвона 🙂', { inline_keyboard: [
+        [{ text: 'Обсудить сайт 🚀', callback_data: 'webgo' }], [{ text: 'Посмотреть пример 👀', url: 'https://podium-pro.ru' }]] });
+    return;
+  }
+  cache.put('web' + chat, '1', 21600);
+  send_(chat, 'Класс! 🙌 Расскажите в двух словах, что продаёте и есть ли сейчас сайт? Георгий свяжется с вами сегодня.');
 }
 
 /* ---------- ИИ-продавец в боте (Claude API, ключ ANTHROPIC_KEY) ---------- */
@@ -610,7 +704,12 @@ const SALES_PROMPT =
   'Если клиент готов заказать или просит ссылку на оплату — добавь отдельной строкой метку [PAY], бот сам задаст 5 вопросов для проверки и пришлёт оплату.\n' +
   'Есть и готовые PDF под нишу (авто, стройка, мебель, базы отдыха, онлайн-школы), выдаются сразу после оплаты: «Скрипты продаж» — 1 490 ₽ ' +
   '(звонки, первое сообщение, возражения, дожим) и «30 сценариев роликов» — 2 490 ₽ (крючки, структура, съёмка на телефон). ' +
-  'Предлагай их тем, кто хочет сделать сам и недорого. Если клиент готов купить — метка [BUY:scripts] или [BUY:reels].\n\n' +
+  'Предлагай их тем, кто хочет сделать сам и недорого. Если клиент готов купить — метка [BUY:scripts] или [BUY:reels].\n' +
+  'Самый простой вход — «Живой разбор объявления» за 500 ₽: клиент присылает ссылку на объявление, профиль или сайт (Авито, Яндекс Карты, 2ГИС, VK, Telegram, сайт), ' +
+  'человек из команды смотрит глазами покупателя и пишет, что цепляет, что мешает и как переписать заголовок и первые строки. Ответ в течение 2–3 часов, часто сразу. ' +
+  'Разбор делает живой человек: никогда не называй его нейросетевым или автоматическим. Предлагай тем, у кого «смотрят, но не пишут». Готов заказать — метка [BUY:review].\n' +
+  'Сайт, который продаёт — от 30 000 ₽ (воронка от первого экрана до заявки, анимации, заявки сразу в Telegram и CRM, Метрика, отлично на телефоне; пример — podium-pro.ru). ' +
+  'Точную цену называем после короткого созвона. Интерес к сайту — это заявка с горячестью не ниже 4.\n\n' +
   'ПРАВИЛА\n' +
   '- Не называй имён, фамилий и должностей сотрудников, партнёров и компаний, где работала команда. Не выдумывай кейсы, отзывы, цифры, сроки, гарантии результата.\n' +
   '- Серые схемы (растаможка за наличные, занижение стоимости, подставные лица) — вежливый отказ: работаем только официально.\n' +
@@ -653,7 +752,7 @@ function aiChat_(m, ctx) {
   if (!out) return false;                                // ИИ недоступен — работаем по-старому
   const leadM = out.match(/\[LEAD\]\s*(\{[\s\S]*?\})/);
   const manager = /\[MANAGER\]/.test(out);
-  const wantPay = /\[PAY\]/.test(out), buy = (out.match(/\[BUY:(scripts|reels)\]/) || [])[1];
+  const wantPay = /\[PAY\]/.test(out), buy = (out.match(/\[BUY:(scripts|reels|review)\]/) || [])[1];
   const clean = out.replace(/\[LEAD\]\s*\{[\s\S]*?\}/g, '').replace(/\[MANAGER\]|\[PAY\]|\[BUY:\w+\]/g, '').trim();
   hist.push({ role: 'assistant', content: clean || '…' });
   cache.put('h' + chat, JSON.stringify(hist).slice(-90000), 21600);
@@ -708,7 +807,7 @@ function handleWebChat_(b) {
   } catch (err) { console.error(err); }
   if (!out) return { reply: 'Сейчас не получается ответить здесь. Напишите нам в Telegram, ответим лично.', link: bot };
   const leadM = out.match(/\[LEAD\]\s*(\{[\s\S]*?\})/), manager = /\[MANAGER\]/.test(out);
-  const wantPay = /\[PAY\]/.test(out), buy = (out.match(/\[BUY:(scripts|reels)\]/) || [])[1];
+  const wantPay = /\[PAY\]/.test(out), buy = (out.match(/\[BUY:(scripts|reels|review)\]/) || [])[1];
   const clean = out.replace(/\[LEAD\]\s*\{[\s\S]*?\}/g, '').replace(/\[MANAGER\]|\[PAY\]|\[BUY:\w+\]/g, '').trim();
   hist.push({ role: 'assistant', content: clean || '…' });
   cache.put('hw' + sid, JSON.stringify(hist).slice(-90000), 21600);
