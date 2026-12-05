@@ -15,6 +15,7 @@
 /* ---------- справочники ---------- */
 const SERVICES = [                                       // кнопки в боте
   ['razbor', 'Бесплатный разбор за 15 минут'],
+  ['express', '🔎 Где я теряю заявки — 5 000 ₽'],
   ['leads', 'Больше заявок: реклама, СММ'],
   ['video', 'Видео, рилсы, нейромультики'],
   ['it', 'Автоматизация: CRM, чат-боты, ИИ'],
@@ -87,8 +88,14 @@ function handleUpdate_(u) {
   cache.put('u' + u.update_id, '1', 21600);
   const owner = prop_('CHAT_ID'), group = prop_('GROUP_CHAT_ID');
 
+  if (u.pre_checkout_query) {                            // Telegram Payments: подтверждаем за 10 секунд
+    api_('answerPreCheckoutQuery', { pre_checkout_query_id: u.pre_checkout_query.id, ok: true });
+    return;
+  }
   if (u.callback_query) {
     const q = u.callback_query, chat = q.message.chat.id, key = q.data || '';
+    if (/^(buy|paid|pok|pno|ord|askg)\|/.test(key)) { payCallback_(q, key); return; }
+    if (key === 'express') { api_('answerCallbackQuery', { callback_query_id: q.id }); offerProduct_(chat, 'express'); return; }
     if (key.startsWith('st|')) {                          // кнопка статуса под заявкой
       if (String(chat) !== String(owner) && String(chat) !== String(group)) return;
       setStatus_(q, key);
@@ -101,6 +108,7 @@ function handleUpdate_(u) {
   }
   const m = u.message;
   if (!m || !m.chat) return;
+  if (m.successful_payment) { paidAuto_(m); return; }
   const isTeam = String(m.chat.id) === String(owner) || String(m.chat.id) === String(group);
   if (isTeam && m.reply_to_message && replyToClient_(m)) return;     // ответ клиенту через бота
   if (String(m.chat.id) === String(group)) { handleGroup_(m); return; }
@@ -111,6 +119,10 @@ function handleUpdate_(u) {
   const who = [m.from.first_name, m.from.last_name].filter(Boolean).join(' ');
   const tg = m.from.username ? '@' + m.from.username : '';
 
+  if (m.text && /^\/(pay|oplata)/.test(m.text)) {
+    if (cache.get('ord' + chat)) payStep_(chat, product_('express'), cache.get('src' + chat) || 'tg'); else offerProduct_(chat, 'express');
+    return;
+  }
   if (m.text && m.text.startsWith('/start')) {
     // параметр: ig | ig_video | video | src-svc и т. п.
     const parts = (m.text.split(' ')[1] || '').toLowerCase().split(/[_-]/).filter(Boolean);
@@ -121,6 +133,7 @@ function handleUpdate_(u) {
       const row = logRow_({ src: src, name: who, tg: tg, need: SERVICE_NAME[svc] || '', status: OPENED, id: chat });
       if (row) cache.put('row' + chat, String(row), 21600);
     }
+    if (parts.includes('pay')) { offerProduct_(chat, parts[parts.indexOf('pay') + 1] || 'express'); return; }
     if (svc) { cache.put('svc' + chat, svc, 21600); askContact_(chat, SERVICE_NAME[svc]); return; }
     send_(chat, TXT.hello, { inline_keyboard: SERVICES.map(([k, t]) => [{ text: t, callback_data: k }]) });
     return;
@@ -143,6 +156,14 @@ function handleUpdate_(u) {
     send_(chat, TXT.thanks, { remove_keyboard: true });
     return;
   }
+  if (m.text && cache.get('ask' + chat)) {               // вопрос Георгию — без ИИ, сразу человеку
+    cache.remove('ask' + chat);
+    notifyOwner_('💬 Вопрос Георгию\n\nКто: ' + who + (tg ? ' (' + tg + ')' : '') + '\n\n' + m.text.slice(0, 2000) +
+      '\n\nID клиента: ' + chat + '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.');
+    send_(chat, 'Передал Георгию, ответит здесь же)');
+    return;
+  }
+  if (m.text && cache.get('q' + chat) && orderStep_(m, { who: who, tg: tg, src: src })) return;
   if (m.text && prop_('ANTHROPIC_KEY') && aiChat_(m, { who: who, tg: tg, svc: svc, src: src, row: row })) return;
   if (m.text) {
     const asked = cache.get('asked' + chat);
@@ -267,6 +288,14 @@ function remindNew() {                                   // триггер ра�
     list.push('№ ' + (i + 2) + ' · ' + r[C['Источник'] - 1] + ' · ' + r[C['Имя'] - 1] + ' · ' + r[C['Контакт'] - 1]);
     sh.getRange(i + 2, C['Напомнено']).setValue(now_());
   });
+  data.forEach((r, i) => {                               // одно напоминание клиенту, если не оплатил за 24 часа
+    if (r[C['Статус'] - 1] !== '⏳ Ждёт оплаты' || r[C['Напомнено'] - 1] || !r[C['ID клиента'] - 1]) return;
+    const t = parseDate_(r[0]);
+    if (!t || Date.now() - t < 24 * 3600 * 1000) return;
+    send_(r[C['ID клиента'] - 1], 'Здравствуйте! Напоминаю про экспресс-разбор «Где вы теряете заявки») Если остались вопросы — напишите сюда, отвечу. ' +
+      'Оплатить можно командой /pay.');
+    sh.getRange(i + 2, C['Напомнено']).setValue(now_());
+  });
   if (list.length) notifyOwner_('⏰ Заявки ждут больше 30 минут, никто не взял:\n\n' + list.join('\n') +
     '\n\nНажмите «Беру» под заявкой. Таблица: ' + sheetUrl_());
 }
@@ -293,6 +322,158 @@ function parseDate_(v) {
   return x ? Date.parse(x[3] + '-' + x[2] + '-' + x[1] + 'T' + x[4] + ':' + x[5] + ':00+10:00') : 0;
 }
 function sheetUrl_() { return prop_('SHEET_ID') ? 'https://docs.google.com/spreadsheets/d/' + prop_('SHEET_ID') : '—'; }
+
+/* ---------- оплата в боте ---------- */
+// Способ выбирается сам по свойствам скрипта:
+//  PAY_PROVIDER_TOKEN — токен платёжного провайдера (ЮKassa) из BotFather → оплата картой прямо в Telegram, подтверждение автоматически;
+//  PAY_LINK — ссылка на оплату (СБП/банк ИП) → кнопка «Оплатить» + «Я оплатил», подтверждаете вы кнопкой;
+//  ничего — бот обещает прислать счёт и зовёт вас.
+const PRODUCTS = {
+  express: {
+    title: 'Экспресс-разбор «Где вы теряете заявки»', price: 5000,
+    text: '🔎 Экспресс-разбор «Где вы теряете заявки» — 5 000 ₽\n\n' +
+      '— обращаемся к вам как обычный клиент: звонок, мессенджер, сайт;\n' +
+      '— замеряем, как быстро и что отвечают, доходит ли до цены и следующего шага;\n' +
+      '— через 2 рабочих дня созвон на час: записи, 3 главные потери и план, что исправить за неделю;\n' +
+      '— 5 000 ₽ засчитываем в работы, если решите продолжить с нами.',
+    ask: [
+      ['company', 'Как называется компания?'],
+      ['site', 'Сайт или соцсеть, куда приходят клиенты? (ссылка)'],
+      ['phone', 'Телефон компании, на который будем звонить как клиент?'],
+      ['when', 'Когда удобно созвониться по итогам? (день и время по Владивостоку)'],
+      ['lpr', 'И последний: ваше имя, должность и телефон для связи?']
+    ]
+  }
+};
+function product_(key) {
+  const p = PRODUCTS[key] || PRODUCTS.express;
+  const o = prop_('PAY_PRICE_' + (PRODUCTS[key] ? key : 'express').toUpperCase());       // цену можно поменять свойством
+  return Object.assign({ key: PRODUCTS[key] ? key : 'express' }, p, o ? { price: Number(o) } : {});
+}
+function offerProduct_(chat, key) {
+  const p = product_(key);
+  send_(chat, p.text, { inline_keyboard: [
+    [{ text: '✅ Заказать', callback_data: 'ord|' + p.key }],
+    [{ text: '💬 Вопрос Георгию', callback_data: 'askg|' + p.key }]
+  ] });
+}
+function startOrder_(chat, key) {
+  const p = product_(key), cache = CacheService.getScriptCache();
+  cache.put('q' + chat, JSON.stringify({ key: p.key, i: 0, a: {} }), 86400);
+  send_(chat, 'Отлично) Пять коротких вопросов, чтобы проверка была точной.\n\n' + p.ask[0][1], { remove_keyboard: true });
+}
+function orderStep_(m, ctx) {
+  const chat = m.chat.id, cache = CacheService.getScriptCache();
+  const st = JSON.parse(cache.get('q' + chat) || 'null');
+  if (!st) return false;
+  const p = product_(st.key);
+  st.a[p.ask[st.i][0]] = m.text.slice(0, 300);
+  st.i++;
+  if (st.i < p.ask.length) {
+    cache.put('q' + chat, JSON.stringify(st), 86400);
+    send_(chat, p.ask[st.i][1]);
+    return true;
+  }
+  cache.remove('q' + chat);
+  const ans = p.ask.map(([k, qq]) => qq.replace(/\?.*$/, '') + ': ' + (st.a[k] || '—')).join('\n');
+  cache.put('ord' + chat, ans.slice(0, 2000), 172800);
+  const row = Number(cache.get('row' + chat) || 0);
+  const L = { src: ctx.src, name: ctx.who, contact: phoneIn_(st.a.lpr) || ctx.tg || 'через бота', tg: ctx.tg, need: p.title, msg: ans,
+    status: '⏳ Ждёт оплаты', id: chat };
+  let r = row;
+  if (row) updateRow_(row, { 'Имя': L.name, 'Контакт': L.contact, 'Нужно': L.need, 'Сообщение': L.msg, 'Статус': L.status, 'Дата (Владивосток)': now_() });
+  else r = logRow_(L);
+  cache.remove('row' + chat);
+  if (r) cache.put('prow' + chat, String(r), 172800);
+  cache.put('lead' + chat, '1', 21600);
+  notifyOwner_('🛒 Заказ экспресс-разбора, ждём оплату\n\nИсточник: ' + srcName_(ctx.src) + '\nКто: ' + ctx.who + (ctx.tg ? ' (' + ctx.tg + ')' : '') + '\n\n' + ans +
+    '\n\nID клиента: ' + chat + '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.' + (r ? '\n№ ' + r : ''));
+  payStep_(chat, p, ctx.src);
+  return true;
+}
+function payStep_(chat, p, src) {
+  if (prop_('PAY_PROVIDER_TOKEN')) {
+    const inv = { chat_id: chat, title: p.title.slice(0, 32), description: 'Тайный покупатель: звонок, мессенджер, сайт. Через 2 рабочих дня — записи, 3 потери и план.',
+      payload: p.key + '|' + chat, provider_token: prop_('PAY_PROVIDER_TOKEN'), currency: 'RUB',
+      prices: [{ label: 'Экспресс-разбор', amount: p.price * 100 }], need_email: true, send_email_to_provider: true };
+    if (prop_('PAY_PROVIDER_DATA')) inv.provider_data = prop_('PAY_PROVIDER_DATA');                // данные чека для ЮKassa
+    const r = JSON.parse(api_('sendInvoice', inv).getContentText());
+    if (r.ok) { send_(chat, 'Спасибо! Оплатить можно прямо здесь, кнопкой выше 👆'); return; }
+    console.error(JSON.stringify(r));
+  }
+  if (prop_('PAY_LINK')) {
+    send_(chat, 'Спасибо, всё записал) Осталась оплата — 5 000 ₽ по ссылке ниже (СБП или картой). После оплаты нажмите «Я оплатил».', { inline_keyboard: [
+      [{ text: '💳 Оплатить ' + p.price.toLocaleString('ru-RU') + ' ₽', url: prop_('PAY_LINK') }],
+      [{ text: '✅ Я оплатил', callback_data: 'paid|' + p.key }]
+    ] });
+    return;
+  }
+  send_(chat, 'Спасибо, всё записал) Счёт на оплату пришлём сюда в рабочее время Владивостока. Если удобнее счёт на юрлицо — напишите реквизиты.');
+}
+function payCallback_(q, key) {
+  const [kind, a, b] = key.split('|'), chat = q.message.chat.id;
+  const who = [q.from.first_name, q.from.last_name].filter(Boolean).join(' ') + (q.from.username ? ' (@' + q.from.username + ')' : '');
+  const src = CacheService.getScriptCache().get('src' + chat) || 'tg';
+  if (kind === 'ord') { api_('answerCallbackQuery', { callback_query_id: q.id }); startOrder_(chat, a); return; }
+  if (kind === 'askg') {
+    api_('answerCallbackQuery', { callback_query_id: q.id });
+    CacheService.getScriptCache().put('ask' + chat, '1', 21600);
+    send_(chat, 'Напишите вопрос — Георгий ответит здесь же в рабочее время Владивостока.');
+    notifyOwner_('💬 Вопрос по экспресс-разбору\n\nКто: ' + who + '\nИсточник: ' + srcName_(src) + '\nКлиент сейчас напишет вопрос.\n\nID клиента: ' + chat +
+      '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.');
+    return;
+  }
+  if (kind === 'buy' || kind === 'paid') {
+    const p = product_(a);
+    api_('answerCallbackQuery', { callback_query_id: q.id, text: kind === 'paid' ? 'Проверяем оплату' : 'Передал' });
+    if (kind === 'buy') {
+      send_(chat, 'Принято! Счёт пришлём сюда же в рабочее время Владивостока. Если удобнее по почте — напишите адрес.');
+      newLead_({ title: '📄 Просят счёт: ' + p.title + ' — ' + p.price + ' ₽', src: src, name: who, contact: q.from.username ? '@' + q.from.username : 'через бота',
+        need: p.title, msg: 'Нужно выставить счёт на ' + p.price + ' ₽', id: chat, row: Number(CacheService.getScriptCache().get('row' + chat) || 0) });
+      return;
+    }
+    send_(chat, 'Спасибо! Проверяем поступление, обычно это несколько минут в рабочее время. Как только увидим оплату — напишем)');
+    const c2 = CacheService.getScriptCache();
+    let row = Number(c2.get('prow' + chat) || 0);
+    if (row) updateRow_(row, { 'Статус': '⏳ Проверить оплату' });
+    else row = logRow_({ src: src, name: who, tg: q.from.username ? '@' + q.from.username : '', need: p.title, msg: 'Клиент нажал «Я оплатил» на ' + p.price + ' ₽',
+      status: '⏳ Проверить оплату', id: chat });
+    notifyOwner_('💰 Клиент говорит, что оплатил\n\n' + p.title + ' — ' + p.price + ' ₽\nКто: ' + who + '\nИсточник: ' + srcName_(src) +
+      (c2.get('ord' + chat) ? '\n\n' + c2.get('ord' + chat) : '') +
+      '\n\nПроверьте поступление в банке и нажмите кнопку.\n\nID клиента: ' + chat + (row ? '\n№ ' + row : ''),
+      { inline_keyboard: [[{ text: '✅ Оплата пришла', callback_data: 'pok|' + chat + '|' + (row || 0) },
+        { text: '❌ Не пришла', callback_data: 'pno|' + chat + '|' + (row || 0) }]] });
+    return;
+  }
+  // pok / pno — жмёт команда
+  const owner = prop_('CHAT_ID'), group = prop_('GROUP_CHAT_ID');
+  if (String(chat) !== String(owner) && String(chat) !== String(group)) return;
+  const ok = kind === 'pok';
+  if (ok) notifyOwner_('🔥 Оплачен экспресс-разбор (горячесть 5/5)\n\nID клиента: ' + a + (CacheService.getScriptCache().get('ord' + a) ? '\n\n' + CacheService.getScriptCache().get('ord' + a) : ''));
+  send_(a, ok ? '✅ Оплата получена. В течение 2 рабочих дней проверим, как отвечают вашим клиентам, и согласуем созвон. Чек пришлём сюда.'
+    : 'Пока не видим оплату( Проверьте, пожалуйста, прошёл ли платёж, или напишите сюда — разберёмся.');
+  if (Number(b)) updateRow_(Number(b), { 'Статус': ok ? '💰 Оплачено' : '⏳ Проверить оплату', 'Комментарий': ok ? 'Оплата подтверждена' : 'Оплата не найдена' });
+  api_('answerCallbackQuery', { callback_query_id: q.id, text: ok ? 'Клиенту отправлено подтверждение' : 'Клиенту написали' });
+  api_('editMessageText', { chat_id: chat, message_id: q.message.message_id, text: (q.message.text || '') + '\n\n— ' + (ok ? '✅ Оплата подтверждена' : '❌ Оплата не найдена') +
+    ' (' + q.from.first_name + ', ' + Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm') + ')', reply_markup: ok ? { inline_keyboard: [] } : q.message.reply_markup });
+}
+function paidAuto_(m) {                                  // оплата через Telegram Payments прошла
+  const sp = m.successful_payment, chat = m.chat.id, key = String(sp.invoice_payload || '').split('|')[0];
+  const p = product_(key), oi = sp.order_info || {};
+  const who = [m.from.first_name, m.from.last_name].filter(Boolean).join(' ');
+  send_(chat, '✅ Оплата получена. В течение 2 рабочих дней проверим, как отвечают вашим клиентам, и согласуем созвон.');
+  const cc = CacheService.getScriptCache(), prow = Number(cc.get('prow' + chat) || 0);
+  if (prow) { updateRow_(prow, { 'Статус': '💰 Оплачено', 'Комментарий': 'Оплачено через Telegram, платёж ' + sp.provider_payment_charge_id }); }
+  const row = prow || logRow_({ src: CacheService.getScriptCache().get('src' + chat) || 'tg', name: oi.name || who, contact: oi.phone_number || '',
+    tg: m.from.username ? '@' + m.from.username : '', need: p.title, msg: 'Оплачено ' + (sp.total_amount / 100) + ' ₽ через Telegram' + (oi.email ? ', почта ' + oi.email : '') +
+    '\nПлатёж: ' + sp.provider_payment_charge_id, status: '💰 Оплачено', id: chat });
+  notifyOwner_('🔥 Оплачен экспресс-разбор: ' + (sp.total_amount / 100) + ' ₽ (горячесть 5/5)\n\n' + (cc.get('ord' + chat) ? cc.get('ord' + chat) + '\n\n' : '') + 'Кто: ' + (oi.name || who) + (m.from.username ? ' (@' + m.from.username + ')' : '') +
+    '\nТелефон: ' + (oi.phone_number || '—') + '\nПочта: ' + (oi.email || '—') + '\n\nID клиента: ' + chat + '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.' + (row ? '\n№ ' + row : ''));
+}
+function payNotify_(title, chat, p, src) {
+  notifyOwner_(title + '\n\n' + p.title + ' — ' + p.price + ' ₽\nИсточник: ' + srcName_(src) + '\n\nID клиента: ' + chat +
+    '\n↩️ Ответьте на это сообщение — бот перешлёт ответ клиенту.');
+}
 
 /* ---------- ИИ-продавец в боте (Claude API, ключ ANTHROPIC_KEY) ---------- */
 // Отвечает клиенту на вопросы, выясняет задачу и контакт, ведёт к бесплатному разбору.
@@ -325,6 +506,10 @@ const SALES_PROMPT =
   '- Можно лёгкую самоиронию и юмор, но без панибратства, мата и шуток над клиентом.\n' +
   '- Если клиент прямо спрашивает, бот ли ты или живой человек, — честно скажи, что ты помощник «Подиума» и отвечаешь сразу, ' +
   'а основатель лично подключится на созвоне или прямо здесь, если нужно. Не притворяйся конкретным человеком и не называй себя по имени.\n\n' +
+  'ПЛАТНЫЙ ВХОД. Есть один недорогой продукт — экспресс-разбор «Где вы теряете заявки» за 5 000 ₽: обращаемся к компании как тайный покупатель (звонок, мессенджер, сайт), ' +
+  'через 2 рабочих дня созвон на час: записи, 3 главные потери и план, что исправить за неделю. 5 000 ₽ засчитываются в работы, если клиент продолжит с нами. Предлагай его, когда клиент хочет конкретики и результата, ' +
+  'а не просто созвона, или сомневается в большом проекте. Бесплатный разбор за 15 минут — это созвон, экспресс-разбор — глубокая проверка с отчётом. ' +
+  'Если клиент готов заказать или просит ссылку на оплату — добавь отдельной строкой метку [PAY], бот сам задаст 5 вопросов для проверки и пришлёт оплату.\n\n' +
   'ПРАВИЛА\n' +
   '- Не называй имён, фамилий и должностей сотрудников, партнёров и компаний, где работала команда. Не выдумывай кейсы, отзывы, цифры, сроки, гарантии результата.\n' +
   '- Серые схемы (растаможка за наличные, занижение стоимости, подставные лица) — вежливый отказ: работаем только официально.\n' +
@@ -367,10 +552,12 @@ function aiChat_(m, ctx) {
   if (!out) return false;                                // ИИ недоступен — работаем по-старому
   const leadM = out.match(/\[LEAD\]\s*(\{[\s\S]*?\})/);
   const manager = /\[MANAGER\]/.test(out);
-  const clean = out.replace(/\[LEAD\]\s*\{[\s\S]*?\}/g, '').replace(/\[MANAGER\]/g, '').trim();
+  const wantPay = /\[PAY\]/.test(out);
+  const clean = out.replace(/\[LEAD\]\s*\{[\s\S]*?\}/g, '').replace(/\[MANAGER\]|\[PAY\]/g, '').trim();
   hist.push({ role: 'assistant', content: clean || '…' });
   cache.put('h' + chat, JSON.stringify(hist).slice(-90000), 21600);
   if (clean) send_(chat, clean.slice(0, 4000));
+  if (wantPay) startOrder_(chat, 'express');
   const phone = phoneIn_(m.text);
   if (!isLead && (leadM || phone)) {
     let L = {};
@@ -477,7 +664,7 @@ function setupSheet() {
   sh.setFrozenRows(1);
   const w = [130, 120, 140, 150, 120, 200, 300, 200, 120, 120, 120, 200, 110, 120];
   w.forEach((px, i) => sh.setColumnWidth(i + 1, px));
-  const rule = SpreadsheetApp.newDataValidation().requireValueInList([NEW, OPENED].concat(Object.values(STATUSES)), true).build();
+  const rule = SpreadsheetApp.newDataValidation().requireValueInList([NEW, OPENED, '⏳ Ждёт оплаты', '⏳ Проверить оплату', '💰 Оплачено'].concat(Object.values(STATUSES)), true).build();
   sh.getRange(2, C['Статус'], 1000, 1).setDataValidation(rule);
   ScriptApp.getProjectTriggers().forEach(t => {
     if (['remindNew', 'dailyDigest'].includes(t.getHandlerFunction())) ScriptApp.deleteTrigger(t);
