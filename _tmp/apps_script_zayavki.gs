@@ -260,15 +260,16 @@ function logRow_(L) {
   try {
     lock.waitLock(10000);
     sh.appendRow([now_(), srcName_(L.src), L.name || '', L.contact || '', L.tg || '', L.need || '', L.msg || '',
-      L.page || '', L.status || NEW, '', '', '', L.id ? String(L.id) : '', '']);
+      L.page || '', L.status || NEW, '', '', '', L.id ? String(L.id) : '', ''].map(safe_));
     return sh.getLastRow();
   } catch (e) { console.error(e); return 0; } finally { lock.releaseLock(); }
 }
 function updateRow_(row, obj) {
   const sh = sheet_();
   if (!sh || !row) return;
-  Object.keys(obj).forEach(k => { if (C[k] && obj[k] !== undefined) sh.getRange(row, C[k]).setValue(obj[k]); });
+  Object.keys(obj).forEach(k => { if (C[k] && obj[k] !== undefined) sh.getRange(row, C[k]).setValue(safe_(obj[k])); });
 }
+function safe_(v) { v = String(v); return /^[=+\-@]/.test(v) ? "'" + v : v; }   // «+7…» не превращается в формулу
 function now_() { return Utilities.formatDate(new Date(), TZ, 'dd.MM.yyyy HH:mm'); }
 function srcName_(s) { return SOURCES[s] || (s === 'tg' ? 'Telegram' : s || 'Telegram'); }
 function phoneIn_(t) { const x = String(t).match(/(\+?\d[\d\s()\-]{8,}\d)/); return x ? x[1] : ''; }
@@ -662,6 +663,7 @@ function setupSheet() {
   sh.setName('Заявки');
   sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#111111').setFontColor('#ffffff');
   sh.setFrozenRows(1);
+  sh.getRange(2, 1, 1000, HEAD.length).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP).setVerticalAlignment('top');
   const w = [130, 120, 140, 150, 120, 200, 300, 200, 120, 120, 120, 200, 110, 120];
   w.forEach((px, i) => sh.setColumnWidth(i + 1, px));
   const rule = SpreadsheetApp.newDataValidation().requireValueInList([NEW, OPENED, '⏳ Ждёт оплаты', '⏳ Проверить оплату', '💰 Оплачено'].concat(Object.values(STATUSES)), true).build();
@@ -711,4 +713,14 @@ function updateBotTexts() {
 /** Проверка: тестовая заявка (пишется в таблицу и приходит с кнопками). */
 function test() {
   handleSiteForm_({ name: 'Тест', contact: '+7 900 000-00-00', need: 'Проверка', msg: 'Тестовая заявка', page: 'Проверка', url: 'https://podium-pro.ru/', src: 'ig' });
+}
+
+/** Проверка ИИ-продавца: владелец получает ответ ИИ так, как его увидит клиент, и тестовую заявку. */
+function testAI() {
+  const me = Number(prop_('CHAT_ID'));
+  const t = 'Здравствуйте! У нас автосалон во Владивостоке, заявки с Авито теряются. Сколько стоит экспресс-разбор? Мой телефон +7 900 000-00-00, звоните завтра после 11';
+  send_(me, '🧪 Тест ИИ-продавца. Клиент пишет: «' + t + '». Ниже ответ бота:');
+  CacheService.getScriptCache().remove('lead' + me); CacheService.getScriptCache().remove('h' + me);
+  aiChat_({ chat: { id: me }, text: t }, { who: 'ТЕСТ ИИ', tg: '', svc: 'не выбрано', src: 'ig', row: 0 });
+  CacheService.getScriptCache().remove('lead' + me); CacheService.getScriptCache().remove('h' + me);
 }
