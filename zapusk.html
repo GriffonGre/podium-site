@@ -11,15 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700;800;900&display=swap">
 <style>
 /* Layout: одностраничник «сцена» — графит, платиновые заголовки, синие кнопки в мессенджеры; блоки идут в порядке приоритета услуг */
 :root{
   --bg:#101318; --bg2:#151A21; --card:#1A1F27; --line:#29303B;
-  --plat:#E3E7ED; --fg:#F2F4F7; --muted:#9AA3B2; --blue:#2B5CE6; --blue2:#4C78F0;
-  --display:"Dela Gothic One","Inter Tight",Impact,sans-serif;
-  --tight:"Inter Tight","Inter",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --plat:#E3E7ED; --fg:#F2F4F7; --muted:#9AA3B2; --blue:#2B5CE6; --blue2:#7B9CF7;
+  --display:"Dela Gothic One","Onest",Impact,sans-serif;
+  --tight:"Onest",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -30,11 +30,11 @@ a{color:inherit;text-decoration:none}
 .k{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
 h1,h2,h3{margin:0;text-wrap:balance}
 h2{font:400 clamp(28px,4.4vw,44px)/1.02 var(--display);letter-spacing:-.01em}
-.plat{background:linear-gradient(180deg,#fff 0%,#D9DEE6 55%,#8E97A6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plat{color:var(--plat)}
 .btn{display:inline-flex;align-items:center;gap:10px;font:800 14px/1 var(--tight);letter-spacing:.03em;text-transform:uppercase;padding:16px 22px;border-radius:12px;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:2px solid var(--plat);outline-offset:3px}
-.b1{background:var(--blue);color:#fff}.b1:hover{background:var(--blue2)}
+.b1{background:var(--blue);color:#fff}.b1:hover{background:#2B5CE6}
 .b2{border:1.5px solid var(--line);color:var(--fg)}.b2:hover{border-color:var(--plat)}
 .btn svg{width:18px;height:18px;flex:none}
 /* header */
@@ -77,7 +77,7 @@ section{padding-block:88px}
 .strip p span{color:var(--muted);font-weight:600}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:st}
-.st{border-top:2px solid var(--blue);padding-top:18px;display:grid;gap:8px}
+.st{padding-top:18px;display:grid;gap:8px}
 .st b{font:800 18px/1.25 var(--tight)}
 .st p{margin:0;color:var(--muted);font-size:15px}
 /* founder */
@@ -155,17 +155,17 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pa
 .stage .br{right:0;transform:rotate(14deg);animation:swingR 8s ease-in-out infinite}
 @keyframes swingL{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-6deg)}}
 @keyframes swingR{0%,100%{transform:rotate(16deg)}50%{transform:rotate(7deg)}}
-.stage .floor{position:absolute;left:-10%;right:-10%;bottom:2%;height:34%;background:radial-gradient(50% 60% at 50% 30%,rgba(76,120,240,.45),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 22px);transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(60% 80% at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(60% 80% at 50% 40%,#000,transparent 75%)}
+.stage .floor{position:absolute;left:-10%;right:-10%;bottom:2%;height:34%;background:radial-gradient(50% 60% at 50% 30%,rgba(76,120,240,.45),transparent 70%) 0 1px,transparent 1px 34px) 0 1px,transparent 1px 22px);transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(60% 80% at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(60% 80% at 50% 40%,#000,transparent 75%)}
 .stage .mk{position:relative;width:62%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(120,150,255,.18))}
 .stage .mk svg{width:100%;display:block;filter:none}
 .stage .shine{animation:shine 4.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes shine{0%,55%{transform:translateX(-140px)}85%,100%{transform:translateX(160px)}}
-.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
-.ticker .tr{display:inline-flex;gap:0;padding-block:16px;animation:tick 38s linear infinite}
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.ticker .tr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;padding-block:16px;animation:none}.ticker span:last-child::after{display:none}
 .ticker span{font:400 18px/1 var(--display);color:var(--plat);padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
 .ticker span::after{content:"";width:8px;height:8px;background:var(--blue2);border-radius:2px;transform:rotate(45deg)}
-@keyframes tick{to{transform:translateX(-50%)}}
+
 .mock{margin-top:30px;background:#0E1218;border:1px solid #33466E;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);max-width:100%}
 .mock .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .mock .bar i{width:9px;height:9px;border-radius:50%;background:#2A313C}
@@ -183,7 +183,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pa
 .toast{display:flex;align-items:center;gap:10px;background:#16203A;border:1px solid #33466E;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop 6s ease-in-out infinite}
 .toast b{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.15);flex:none}
 @keyframes pop{0%,10%{transform:translateY(6px);opacity:.6}20%,90%{transform:none;opacity:1}100%{opacity:.6}}
-.h-sweep{background:linear-gradient(100deg,#8E97A6 0%,#fff 20%,#D9DEE6 35%,#8E97A6 50%,#fff 70%,#8E97A6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 8s linear infinite}
+.h-sweep{color:var(--fg)}
 @keyframes sweep{to{background-position:-250% 0}}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:var(--card)}
@@ -245,15 +245,15 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pa
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 /* polish v11 */
 .rail{overflow:hidden;padding-block:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.rt{display:flex;gap:14px;width:max-content;animation:railgo 70s linear infinite}
-@keyframes railgo{to{transform:translateX(-50%)}}
+.rt{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;animation:none}
+
 .car{width:360px;aspect-ratio:3/2;border-radius:18px;background:#1A1F27 center/cover no-repeat;border:1px solid var(--line);flex:none}
-h2{background:linear-gradient(180deg,#fff 0%,#C9D1DD 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2{color:var(--fg)}
 .sec-h .k{color:var(--blue2)}
 a[class*="btn"]{transition:transform .2s,box-shadow .2s}
-a[class*="btn"]:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(76,120,240,.6)}
+a[class*="btn"]:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .who>div,.svc>*,.st,.q,blockquote{transition:transform .25s,border-color .25s,box-shadow .25s}
-.who>div:hover,.svc>*:hover,.st:hover{transform:translateY(-3px);border-color:rgba(76,120,240,.55);box-shadow:0 18px 40px -20px rgba(43,92,230,.55)}
+.who>div:hover,.svc>*:hover,.st:hover{transform:translateY(-3px);border-color:rgba(76,120,240,.55);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
 @media (max-width:900px){.car{width:250px}}
@@ -271,7 +271,7 @@ main>section:not(.hero):not(.phero),main>.band{content-visibility:auto;contain-i
 .tile b{font:800 20px/1.15 var(--tight)}
 .tile span{color:var(--muted);font-size:14.5px;line-height:1.5}
 .tile i{position:absolute;left:24px;bottom:20px;font-style:normal;font:800 18px/1 var(--tight);color:var(--blue2);transition:transform .25s}
-.tile:hover{transform:translateY(-3px);border-color:rgba(76,120,240,.6);box-shadow:0 18px 40px -20px rgba(43,92,230,.6)}
+.tile:hover{transform:translateY(-3px);border-color:rgba(76,120,240,.6);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .tile:hover i{transform:translateX(6px)}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:0;padding:18px 16px 44px}.tile.wide{grid-column:1/-1}.tile b{font-size:17px}.tile span{font-size:13.5px}.tile i{left:16px;bottom:16px}}
 /* subpages */
@@ -290,14 +290,14 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 .phero{padding-block:72px 24px;background:radial-gradient(ellipse 60% 80% at 85% 0%,rgba(43,92,230,.22),transparent 70%)}
 .phero .k{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--blue2);margin-bottom:14px}
 .phero h1{font:400 clamp(34px,6vw,64px)/1 var(--display);margin:0 0 18px;max-width:18ch}
-.phero p{max-width:60ch;color:#C9D0DA;margin:0 0 24px;font-size:17px}
+.phero p{max-width:60ch;color:#E6EAF0;margin:0 0 24px;font-size:17px}
 .phero .cta{display:flex;gap:10px;flex-wrap:wrap}
 .more{display:inline-flex;gap:6px;margin-top:14px;font:700 13px/1 var(--tight);text-transform:uppercase;letter-spacing:.05em;color:var(--blue2)}
 .srv a.s{display:block;color:inherit}
 .srv a.s:hover{border-color:rgba(76,120,240,.55)}
 .cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cards2 .c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.cards2 .c h3{font:800 22px/1.15 var(--tight);margin:0 0 12px}
+.cards2 .c h3,.cards2 .c h2{font:800 22px/1.15 var(--tight);margin:0 0 12px}
 .cards2 .c ul{margin:0;padding-left:18px;color:#C9D0DA}
 .cards2 .c li{margin-bottom:6px}
 @media (max-width:900px){.cards2{grid-template-columns:minmax(0,1fr)}.phero{padding-block:44px 8px}}
@@ -318,7 +318,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="funnel.css?v=2026120503">
+<link rel="stylesheet" href="funnel.css?v=20261207d">
 <link rel="stylesheet" href="desk.css">
 <!-- Сюда вставить метатеги подтверждения Яндекс Вебмастера и Google Search Console -->
 </head>
@@ -347,7 +347,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
   <div class="cta"><a class="btn b1" href="#zayavka" data-need="Запуск автобизнеса">Оставить заявку</a></div>
 </div></section>
 <section><div class="in">
-  <div class="sec-h"><div class="k">Как помогаем</div><h2>Партнёр от идеи до первых продаж.</h2></div>
+  <div class="sec-h"><h2>Партнёр от идеи до первых продаж.</h2></div>
   <div class="steps">
     <div class="st"><b>Разбор идеи</b><p>Смотрим, с чем вы заходите в автобизнес, и где на старте чаще всего теряют деньги.</p></div>
     <div class="st"><b>Запуск продаж</b><p>Маркетинг, CRM и отдел продаж ставим сразу правильно, а не переделываем потом.</p></div>
@@ -355,9 +355,9 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
   </div>
 </div></section>
 <section class="ask"><div class="in"><div class="askbox"><div><b>Сколько стоит?</b><span>Цена зависит от задачи. Зададим пару вопросов и пришлём расчёт.</span></div><a class="btn b1" href="#zayavka" data-need="Запуск автобизнеса">Получить расчёт</a></div></div></section>
-<section class="pfaq" id="faq"><div class="in"><div class="sec-h"><div class="k">Вопросы</div><h2>Коротко о главном.</h2></div><div class="faq"><details><summary>У меня пока только идея. Поможете?</summary><p>Да. Разберём идею, покажем, где на старте теряют деньги, и останемся рядом до первых продаж.</p></details><details><summary>Что входит в запуск?</summary><p>Маркетинг, CRM и отдел продаж, поставленные сразу правильно. Состав подберём под ваш бизнес.</p></details><details><summary>Сколько стоит?</summary><p>Зависит от задачи. Зададим пару вопросов и пришлём расчёт.</p></details><details><summary>Что будет после заявки?</summary><p>Ответим в Telegram, по почте или по телефону в рабочее время Владивостока, зададим пару вопросов и предложим созвон.</p></details></div></div></section>
+<section class="pfaq" id="faq"><div class="in"><div class="sec-h"><h2>Коротко о главном.</h2></div><div class="faq"><details><summary>У меня пока только идея. Поможете?</summary><p>Да. Разберём идею, покажем, где на старте теряют деньги, и останемся рядом до первых продаж.</p></details><details><summary>Что входит в запуск?</summary><p>Маркетинг, CRM и отдел продаж, поставленные сразу правильно. Состав подберём под ваш бизнес.</p></details><details><summary>Сколько стоит?</summary><p>Зависит от задачи. Зададим пару вопросов и пришлём расчёт.</p></details><details><summary>Что будет после заявки?</summary><p>Ответим в Telegram, по почте или по телефону в рабочее время Владивостока, зададим пару вопросов и предложим созвон.</p></details></div></div></section>
 <section id="zayavka"><div class="in"><div class="lbox">
-  <div class="lcopy"><div class="k">Заявка</div><h2>Открываете автобизнес? Начнём с разговора.</h2><p>Расскажите идею, и мы подскажем, где на старте чаще всего теряют деньги.</p><ul class="trust"><li>Отвечает лично основатель «Подиума», 8+ лет в автоимпорте и продажах</li><li>Первые клиенты получают особые условия</li><li>Отвечаем в рабочее время Владивостока</li></ul></div>
+  <div class="lcopy"><h2>Открываете автобизнес? Начнём с разговора.</h2><p>Расскажите идею, и мы подскажем, где на старте чаще всего теряют деньги.</p><ul class="trust"><li>Отвечает лично основатель «Подиума», 8+ лет в автоимпорте и продажах</li><li>Первые клиенты получают особые условия</li><li>Отвечаем в рабочее время Владивостока</li></ul></div>
   <div>
   <form class="lform" id="lead-form" novalidate>
     <label>Как к вам обращаться<input name="name" autocomplete="name" placeholder="Имя" required></label>
@@ -375,7 +375,6 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 </div></div></section>
 <section id="contact" class="final"><div class="in">
   <div class="box">
-    <div class="k">Контакты</div>
     <h2>Забираем первое место вместе.</h2>
     <p>Оставьте заявку или напишите в удобный мессенджер. Ответим, зададим пару вопросов и предложим созвон.</p>
     <div class="cta">
@@ -389,7 +388,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 </div></section>
 </main>
 
-<footer><div class="in"><span>© 2026 Подиум</span><span class="fl"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener">YouTube</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener">VK</a><a href="https://dzen.ru/podium_pro" target="_blank" rel="noopener">Дзен</a><a href="https://max.ru/join/b-FSJPRtGxHETUlim1dFPm-iB4ddMkXYzPqcHZShN10" target="_blank" rel="noopener">MAX</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow">Instagram*</a><a href="https://www.threads.com/@george_podium" target="_blank" rel="noopener nofollow">Threads*</a><a href="club.html">Клуб</a><a href="https://finessim.ru/" target="_blank" rel="noopener">Finessim</a><a href="privacy.html">Политика конфиденциальности</a></span><small style="display:block;width:100%;margin-top:8px;font-size:11px;opacity:.6">* Instagram и Threads принадлежат компании Meta, которая признана экстремистской организацией и запрещена в РФ.</small></div></footer>
+<footer><div class="in"><span>© 2026 Подиум</span><span class="fl"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener">YouTube</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener">VK</a><a href="https://dzen.ru/podium_pro" target="_blank" rel="noopener">Дзен</a><a href="https://max.ru/join/b-FSJPRtGxHETUlim1dFPm-iB4ddMkXYzPqcHZShN10" target="_blank" rel="noopener">MAX</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow">Instagram*</a><a href="https://www.threads.com/@george_podium" target="_blank" rel="noopener nofollow">Threads*</a><a href="club.html">Клуб</a><a href="https://finessim.ru/" target="_blank" rel="noopener">Finessim</a><a href="privacy.html">Политика конфиденциальности</a></span><small style="display:block;width:100%;margin-top:8px;font-size:11px;color:#8F96A1">* Instagram и Threads принадлежат компании Meta, которая признана экстремистской организацией и запрещена в РФ.</small></div></footer>
 <script>
 (()=>{if(!('IntersectionObserver'in window))return;const els=document.querySelectorAll('section .sec-h, .who>div, .st, #base blockquote, #base .q');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}})})();
 </script>
@@ -397,6 +396,6 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 (()=>{const t0=document.querySelector('.tabs a.on');if(t0){const r=t0.parentElement;r.scrollLeft=t0.offsetLeft-(r.clientWidth-t0.offsetWidth)/2}if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));document.querySelectorAll('.stage,.ticker,.rail,.mock').forEach(el=>io.observe(el));document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden))})();
 </script>
 <div class="sbar"><a class="btn b1" href="#zayavka" data-need="Запуск автобизнеса">Оставить заявку</a><a class="btn b2 sq" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a></div>
-<script src="funnel.js?v=2026120504b" defer></script>
+<script src="funnel.js?v=20261207d" defer></script>
 </body>
 </html>

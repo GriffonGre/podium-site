@@ -28,7 +28,7 @@
   .hero p{font-size:17.5px;line-height:1.65;max-width:44ch;color:#BCC4D0;margin:0 0 34px}
   .hero .cta{gap:12px}
   .hero .cta .btn{padding:18px 26px;border-radius:14px}
-  .hero .cta .b1{background:linear-gradient(180deg,#3A6BF0,#2550D6);box-shadow:0 12px 32px -10px rgba(43,92,230,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+  .hero .cta .b1{background:linear-gradient(180deg,#3A6BF0,#2550D6);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
   .hero .cta .b2{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
   .hero .cta .b2:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
   .hero .duo{order:10;margin:30px 0 0;font-size:12.5px;padding:7px 14px;border-color:rgba(120,150,240,.35);color:#9DB2F2;background:rgba(43,92,230,.08)}
@@ -45,7 +45,7 @@
   .hcard li{display:flex;align-items:center;gap:12px;font:700 15px/1.2 var(--tight);color:var(--fg);counter-increment:h}
   .hcard li::before{content:counter(h);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;
     font:800 12px/1 var(--tight);color:#fff;background:rgba(43,92,230,.35);border:1px solid rgba(120,150,240,.4)}
-  .hcard li:last-child::before{background:var(--blue);box-shadow:0 0 18px rgba(76,120,240,.7)}
+  .hcard li:last-child::before{background:var(--blue)}
   @keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   .scrollhint{display:block;position:absolute;left:50%;bottom:22px;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;z-index:2}
   .scrollhint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--plat);animation:sh 2s ease-in-out infinite}
@@ -61,7 +61,7 @@
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
   .ticker{background:#0c0f14}
-  .ticker span{font-size:16px;color:#AEB6C4}
+  .ticker span{font-size:14px;color:#AEB6C4;padding-inline:9px;gap:18px}
 
   /* — блоки и сетки — */
   section{padding-block:112px}
@@ -85,7 +85,7 @@
   .vs>div{padding:34px}
   .finbox{padding:48px;border-radius:28px}
   .steps{gap:20px}
-  .st{padding:24px 26px;border:1px solid rgba(255,255,255,.07);border-top:2px solid var(--blue);border-radius:4px 4px 18px 18px;background:linear-gradient(180deg,rgba(43,92,230,.08),transparent 70%)}
+  .st{padding:24px 26px;border:1px solid rgba(255,255,255,.07);border-radius:4px 4px 18px 18px;background:linear-gradient(180deg,rgba(43,92,230,.08),transparent 70%)}
   .band{min-height:520px}
   .founder .in{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:72px}
   .photo{box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
