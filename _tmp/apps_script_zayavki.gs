@@ -20,6 +20,7 @@ const SERVICES = [                                       // кнопки в бо
   ['scripts', '📞 Скрипты продаж под вашу нишу — 1 490 ₽'],
   ['reels', '🎬 30 сценариев роликов — 2 490 ₽'],
   ['web', '🌐 Сайт, который продаёт — от 30 000 ₽'],
+  ['startup', '🚀 Стартап не продаётся? Поможем монетизировать'],
   ['leads', 'Больше заявок: реклама, СММ'],
   ['video', 'Видео и рилсы'],
   ['cartoon', '🎞 ИИ-мультик под ваш бизнес'],
@@ -109,7 +110,10 @@ function handleUpdate_(u) {
   if (u.callback_query) {
     const q = u.callback_query, chat = q.message.chat.id, key = q.data || '';
     if (/^(buy|paid|pok|pno|ord|askg|niche)\|/.test(key)) { payCallback_(q, key); return; }
-    if (key === 'web' || key === 'webgo') { api_('answerCallbackQuery', { callback_query_id: q.id }); webCallback_(chat, key); return; }
+    if (key === 'unsub') { api_('answerCallbackQuery', { callback_query_id: q.id, text: 'Готово, больше не пришлём' });
+      PropertiesService.getScriptProperties().setProperty('UNSUB_' + chat, now_()); return; }
+    if (key.startsWith('bc|')) { broadcastCallback_(q, key); return; }
+    if (key === 'web' || key === 'webgo' || key === 'startup' || key === 'startupgo') { api_('answerCallbackQuery', { callback_query_id: q.id }); webCallback_(chat, key); return; }
     if (key === 'cartoon' || key.startsWith('cb|')) { api_('answerCallbackQuery', { callback_query_id: q.id }); cartoonCallback_(q, key); return; }
     if (PRODUCTS[key]) { api_('answerCallbackQuery', { callback_query_id: q.id }); offerProduct_(chat, key); return; }
     if (key.startsWith('st|')) {                          // кнопка статуса под заявкой
@@ -130,6 +134,7 @@ function handleUpdate_(u) {
   if (String(m.chat.id) === String(group)) { handleGroup_(m); return; }
   if (m.chat.type !== 'private') return;
   const chat = m.chat.id;
+  if (String(chat) === String(owner) && /^\/(рассылка|broadcast)/i.test(m.text || '')) { broadcastStart_(chat, (m.text || '').replace(/^\/\S+\s*/, '').trim()); return; }
   if (String(chat) === String(owner) && !(m.text || '').startsWith('/start')) return; // свои сообщения не пересылаем
 
   const who = [m.from.first_name, m.from.last_name].filter(Boolean).join(' ');
@@ -151,7 +156,7 @@ function handleUpdate_(u) {
     }
     if (parts.includes('pay')) { offerProduct_(chat, parts[parts.indexOf('pay') + 1] || 'express'); return; }
     if (svc === 'cartoon') { offerCartoon_(chat); return; }     // ?start=cartoon или ?start=site_cartoon
-    if (svc === 'web') { webCallback_(chat, 'web'); return; }   // ?start=web
+    if (svc === 'web' || svc === 'startup') { webCallback_(chat, svc); return; }   // ?start=web, ?start=site_startup
     if (PRODUCTS[svc]) { offerProduct_(chat, svc); return; }    // ?start=review, ?start=scripts …
     if (svc) { cache.put('svc' + chat, svc, 21600); askContact_(chat, SERVICE_NAME[svc]); return; }
     send_(chat, TXT.hello, { inline_keyboard: SERVICES.map(([k, t]) => [{ text: t, callback_data: k }]) });
@@ -182,10 +187,12 @@ function handleUpdate_(u) {
     send_(chat, 'Передал Георгию, ответит здесь же)');
     return;
   }
-  if (m.text && cache.get('web' + chat)) {               // «Сайт, который продаёт»: ответ на вопрос → заявка 4/5
+  if (m.text && cache.get('web' + chat)) {               // «Сайт» / «Стартап»: ответ на вопрос → заявка 4/5
+    const wk = cache.get('web' + chat) === 'startup' ? 'startup' : 'web';
     cache.remove('web' + chat); cache.remove('asked' + chat);
-    newLead_({ title: '🔥🔥 Заявка: сайт от 30 000 ₽ (горячесть 4/5)', src: src, name: who, contact: phoneIn_(m.text) || tg || 'через бота', tg: tg,
-      need: SERVICE_NAME.web, msg: m.text.slice(0, 2000) + '\nГорячесть: 4/5', id: chat, row: row });
+    newLead_({ title: wk === 'startup' ? '🔥🔥 Заявка: стартап, нужна монетизация (горячесть 4/5)' : '🔥🔥 Заявка: сайт от 30 000 ₽ (горячесть 4/5)',
+      src: src, name: who, contact: phoneIn_(m.text) || tg || 'через бота', tg: tg,
+      need: SERVICE_NAME[wk], msg: m.text.slice(0, 2000) + '\nГорячесть: 4/5', id: chat, row: row });
     cache.put('lead' + chat, '1', 21600); cache.remove('row' + chat);
     send_(chat, 'Записал 🙌 Георгий свяжется с вами сегодня. Если удобнее по телефону — нажмите кнопку ниже 👇', {
       keyboard: [[{ text: '📞 Отправить номер', request_contact: true }]], resize_keyboard: true, one_time_keyboard: true });
@@ -319,6 +326,15 @@ function remindNew() {                                   // триггер ра�
     list.push('№ ' + (i + 2) + ' · ' + r[C['Источник'] - 1] + ' · ' + r[C['Имя'] - 1] + ' · ' + r[C['Контакт'] - 1]);
     sh.getRange(i + 2, C['Напомнено']).setValue(now_());
   });
+  data.forEach((r, i) => {                               // открыл бота и ничего не написал — одно касание через 30 мин
+    if (r[C['Статус'] - 1] !== OPENED || r[C['Напомнено'] - 1] || !r[C['ID клиента'] - 1]) return;
+    if (String(r[C['ID клиента'] - 1]) === String(prop_('CHAT_ID'))) return;
+    const t = parseDate_(r[0]);
+    if (!t || Date.now() - t < 30 * 60 * 1000 || Date.now() - t > 2 * 24 * 3600 * 1000) return;
+    const ok = JSON.parse(send_(r[C['ID клиента'] - 1], 'Здравствуйте) Видел, что вы заглянули к нам. Подскажите, что сейчас важнее: больше заявок, видео, сайт или отдел продаж? ' +
+      'Можно одним словом — подскажу, с чего начать 🙂').getContentText()).ok;
+    sh.getRange(i + 2, C['Напомнено']).setValue(now_() + (ok ? '' : ' (не доставлено)'));
+  });
   data.forEach((r, i) => {                               // через 7 дней после покупки PDF — предложение экспресс-разбора
     if (r[C['Статус'] - 1] !== '💰 Оплачено' || r[C['Напомнено'] - 1] || !r[C['ID клиента'] - 1]) return;
     if (!/Скрипты продаж|30 сценариев/.test(r[C['Нужно'] - 1])) return;
@@ -340,6 +356,8 @@ function remindNew() {                                   // триггер ра�
     '\n\nНажмите «Беру» под заявкой. Таблица: ' + sheetUrl_());
 }
 function dailyDigest() {                                 // триггер каждый день в 9:00 Владивостока
+  if (Utilities.formatDate(new Date(), TZ, 'u') === '1') send_(prop_('CHAT_ID'), '📣 Понедельник — время рассылки по базе (' + broadcastIds_().length +
+    ' человек). Напишите здесь: /рассылка Текст — бот покажет черновик и спросит подтверждение.');
   const sh = sheet_();
   if (!sh || sh.getLastRow() < 2) return;
   const data = sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).getValues();
@@ -473,7 +491,7 @@ function orderStep_(m, ctx) {
     return true;
   }
   cache.remove('q' + chat);
-  const ans = p.ask.map(([k, qq]) => qq.replace(/\?.*$/, '') + ': ' + (st.a[k] || '—')).join('\n');
+  const ans = p.ask.map(([k, qq]) => qq.replace(/[?👇🙂].*$/u, '').trim() + ': ' + (st.a[k] || '—')).join('\n');
   cache.put('ord' + chat, ans.slice(0, 2000), 172800);
   const row = Number(cache.get('row' + chat) || 0);
   const L = { src: ctx.src, name: ctx.who, contact: phoneIn_(st.a.lpr) || ctx.tg || 'через бота', tg: ctx.tg, need: p.title, msg: ans,
@@ -663,6 +681,20 @@ function reviewTick_() {
 /* ---------- «Сайт, который продаёт» — от 30 000 ₽: заявка с горячестью 4 ---------- */
 function webCallback_(chat, key) {
   const cache = CacheService.getScriptCache();
+  if (key === 'startup' || key === 'startupgo') {
+    cache.put('svc' + chat, 'startup', 21600);
+    if (key === 'startup') {
+      send_(chat, 'Сделали стартап, потратили месяцы, деньги и все лимиты нейросетей… а продаж нет? Знакомо)\n\n' +
+        'Продукт сам себя не продаёт. Мы берём маркетинг на себя: находим, кому это реально нужно, упаковываем, ' +
+        'запускаем рекламу, контент и воронку — так, чтобы проект начал приносить деньги 💸\n\n' +
+        'Опыт продаж у команды больше 8 лет. Стоимость считаем после короткого созвона 🙂', { inline_keyboard: [
+          [{ text: 'Обсудить мой проект 🚀', callback_data: 'startupgo' }]] });
+      return;
+    }
+    cache.put('web' + chat, 'startup', 21600);
+    send_(chat, 'Отлично 🙌 Расскажите в двух словах: что за проект, есть ли уже клиенты и сколько готовы вкладывать в продвижение? Георгий свяжется с вами сегодня.');
+    return;
+  }
   cache.put('svc' + chat, 'web', 21600);
   if (key === 'web') {
     send_(chat, 'Сделаем сайт, который не просто «висит», а приводит заявки 💸\n' +
@@ -672,8 +704,40 @@ function webCallback_(chat, key) {
         [{ text: 'Обсудить сайт 🚀', callback_data: 'webgo' }], [{ text: 'Посмотреть пример 👀', url: 'https://podium-pro.ru' }]] });
     return;
   }
-  cache.put('web' + chat, '1', 21600);
+  cache.put('web' + chat, 'web', 21600);
   send_(chat, 'Класс! 🙌 Расскажите в двух словах, что продаёте и есть ли сейчас сайт? Георгий свяжется с вами сегодня.');
+}
+
+/* ---------- рассылка по своей базе (только по команде владельца) ---------- */
+// В личке бота владелец пишет: /рассылка Текст сообщения → бот показывает, сколько получателей, и кнопку «Отправить».
+// Каждое сообщение уходит с кнопкой «Отписаться» (UNSUB_<id> в свойствах). Получатели — все ID клиентов из таблицы.
+function broadcastIds_() {
+  const sh = sheet_(), sp = PropertiesService.getScriptProperties().getProperties(), owner = String(prop_('CHAT_ID'));
+  if (!sh || sh.getLastRow() < 2) return [];
+  const ids = sh.getRange(2, C['ID клиента'], sh.getLastRow() - 1, 1).getValues().map(r => String(r[0]).trim())
+    .filter(x => /^\d+$/.test(x) && Number(x) > 1000000 && x !== owner && !sp['UNSUB_' + x]);
+  return [...new Set(ids)];
+}
+function broadcastStart_(chat, text) {
+  if (!text) { send_(chat, 'Напишите так: /рассылка Текст сообщения'); return; }
+  PropertiesService.getScriptProperties().setProperty('BCAST_TEXT', text.slice(0, 3500));
+  send_(chat, '📣 Черновик рассылки:\n\n' + text.slice(0, 3500) + '\n\nПолучателей: ' + broadcastIds_().length +
+    '. У каждого будет кнопка «Отписаться».', { inline_keyboard: [[{ text: '✅ Отправить всем', callback_data: 'bc|go' }], [{ text: '✖️ Отмена', callback_data: 'bc|no' }]] });
+}
+function broadcastCallback_(q, key) {
+  const chat = q.message.chat.id, sp = PropertiesService.getScriptProperties();
+  api_('answerCallbackQuery', { callback_query_id: q.id });
+  if (String(chat) !== String(prop_('CHAT_ID'))) return;
+  const text = sp.getProperty('BCAST_TEXT');
+  if (key === 'bc|no' || !text) { sp.deleteProperty('BCAST_TEXT'); send_(chat, 'Рассылка отменена.'); return; }
+  sp.deleteProperty('BCAST_TEXT');
+  let ok = 0, fail = 0;
+  broadcastIds_().forEach(id => {
+    const r = JSON.parse(send_(id, text, { inline_keyboard: [[{ text: 'Отписаться', callback_data: 'unsub' }]] }).getContentText());
+    if (r.ok) ok++; else fail++;
+    Utilities.sleep(60);
+  });
+  send_(chat, '📣 Рассылка ушла: доставлено ' + ok + ', не доставлено ' + fail + ' (остановили бота).');
 }
 
 /* ---------- ИИ-продавец в боте (Claude API, ключ ANTHROPIC_KEY) ---------- */
@@ -723,7 +787,9 @@ const SALES_PROMPT =
   'человек из команды смотрит глазами покупателя и пишет, что цепляет, что мешает и как переписать заголовок и первые строки. Ответ в течение 2–3 часов, часто сразу. ' +
   'Разбор делает живой человек: никогда не называй его нейросетевым или автоматическим. Предлагай тем, у кого «смотрят, но не пишут». Готов заказать — метка [BUY:review].\n' +
   'Сайт, который продаёт — от 30 000 ₽ (воронка от первого экрана до заявки, анимации, заявки сразу в Telegram и CRM, Метрика, отлично на телефоне; пример — podium-pro.ru). ' +
-  'Точную цену называем после короткого созвона. Интерес к сайту — это заявка с горячестью не ниже 4.\n\n' +
+  'Точную цену называем после короткого созвона. Интерес к сайту — это заявка с горячестью не ниже 4.\n' +
+  'Стартапы: если человек сделал продукт или стартап, но не может его продать и монетизировать, — это к нам: берём маркетинг на себя ' +
+  '(поиск аудитории, упаковка, реклама, контент, воронка), чтобы проект начал приносить деньги. Цену не называй, только после созвона. Это заявка с горячестью не ниже 4.\n\n' +
   'ПРАВИЛА\n' +
   '- Не называй имён, фамилий и должностей сотрудников, партнёров и компаний, где работала команда. Не выдумывай кейсы, отзывы, цифры, сроки, гарантии результата.\n' +
   '- Серые схемы (растаможка за наличные, занижение стоимости, подставные лица) — вежливый отказ: работаем только официально.\n' +
