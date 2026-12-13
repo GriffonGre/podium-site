@@ -304,10 +304,58 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 .cards2 .c li{margin-bottom:6px}
 @media (max-width:900px){.cards2{grid-template-columns:minmax(0,1fr)}.phero{padding-block:44px 8px}}
 .duo{display:inline-flex;align-items:center;gap:6px;margin:4px 0 14px;padding:6px 12px;border:1px solid var(--blue2);border-radius:999px;color:var(--blue2);font-size:13px;font-weight:600;text-decoration:none}.duo b{color:#fff}.duo:hover{background:rgba(255,255,255,.06)}
+
+/* ===== v13.12: одностраничник ===== */
+.hvid{position:relative;justify-self:end;width:min(300px,100%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03);background:#0c0f14}
+.hvid video{width:100%;height:100%;object-fit:cover;display:block}
+.hvid .snd{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:8px 12px;font:700 12px/1 var(--tight);color:#fff;background:rgba(16,19,24,.7);backdrop-filter:blur(8px);cursor:pointer}
+.hvid .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);display:grid;gap:2px}
+.hvid .cap b{font:800 16px/1.2 var(--tight)}.hvid .cap span{font-size:12.5px;color:#C9D0DA}
+.hero .in{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.hero .in{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.hvid{align-self:center;margin-right:2vw}}
+@media (max-width:999px){.hvid{order:-1;justify-self:start;width:min(190px,50vw)}.hero .in{padding-top:28px}}
+.timer{margin-top:16px;font-size:14px;color:#C9D0DA}.timer b{display:inline-block;margin-left:4px;padding:4px 10px;border-radius:8px;background:rgba(43,92,230,.2);border:1px solid rgba(123,156,247,.4);color:#fff;font:800 14px/1.2 var(--tight);font-variant-numeric:tabular-nums}
+.trust{padding:0}.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-bottom:1px solid var(--line)}
+.trust li{display:grid;gap:2px}.trust b{font:400 22px/1.1 var(--display);color:var(--plat)}.trust span{font-size:13.5px;color:var(--muted);line-height:1.4}
+@media (max-width:760px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust b{font-size:18px}}
+.how{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px dashed #33466E;color:#C9D0DA;font-size:14px;line-height:1.35}
+.how b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--blue);color:#fff;font:800 14px/1 var(--tight)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+.dvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.dv{display:grid;gap:4px;align-content:start}.dv b{font:800 16px/1.25 var(--tight);margin-top:8px}.dv small{color:var(--muted);font-size:13px}
+.dvb{position:relative;aspect-ratio:9/16;max-height:500px;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;background:radial-gradient(120% 80% at 30% 0%,#223259,#151A21);transition:transform .2s,border-color .2s}
+.dvb:hover{transform:translateY(-4px);border-color:#4C78F0}
+.dvb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dvb .pl{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#2B5CE6;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dvb .pl::after{content:"";position:absolute;left:25px;top:19px;border-left:17px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.dvb .du{position:absolute;top:12px;right:12px;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
+.dvb.on{cursor:default}.dvb.on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:760px){.dvs{grid-template-columns:minmax(0,1fr);max-width:340px}}
+.andr{padding-top:0}.andr .in{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center}
+.andr .ap{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;perspective:1100px;background:#E9EBEE;background-image:linear-gradient(rgba(60,70,90,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(60,70,90,.12) 1px,transparent 1px);background-size:34px 34px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.andr .ap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(0deg,#101318 0,#101318 24%,transparent);clip-path:polygon(0 38%,6% 20%,14% 44%,24% 18%,33% 40%,45% 14%,55% 38%,66% 18%,77% 42%,88% 20%,100% 36%,100% 100%,0 100%)}
+.andr .shape{position:absolute;left:50%;top:50%;width:74%;aspect-ratio:1;transform:translate(-50%,-44%);background:#E5322D;clip-path:polygon(50% 0,62% 8%,78% 4%,86% 18%,100% 26%,96% 42%,100% 58%,90% 70%,88% 86%,72% 90%,58% 100%,44% 92%,26% 94%,16% 80%,2% 70%,6% 52%,0 36%,12% 24%,18% 8%,36% 10%)}
+.andr .fig{position:absolute;inset:4% 6% 0;display:grid;place-items:end center;transform-style:preserve-3d;animation:spin 9s ease-in-out infinite}
+.andr .fig img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+@keyframes spin{0%,100%{transform:rotateY(-34deg)}50%{transform:rotateY(34deg)}}
+.andr .at h2{margin:10px 0 8px}.andr .role{color:var(--blue2);font-weight:600;margin:0 0 16px}
+.andr .at p{color:#C9D0DA;max-width:54ch;margin:0 0 16px}
+.andr .facts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;color:#C9D0DA}
+.andr .facts li{padding-left:22px;position:relative}.andr .facts li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+@media (max-width:900px){.andr .in{grid-template-columns:minmax(0,1fr);gap:28px}.andr .ap{max-width:380px}}
+@media (prefers-reduced-motion:reduce){.andr .fig{animation:none}}
+/* cookies + popup */
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:760px;margin:0 auto;display:none;gap:12px 18px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(21,26,33,.97);border:1px solid #33466E;box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:13.5px;color:#C9D0DA}
+.ck.show{display:flex}.ck p{margin:0;flex:1 1 280px}.ck a{color:var(--blue2);text-decoration:underline}.ck .btn{padding:11px 16px;font-size:12px}
+.pop{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:rgba(6,8,12,.72);backdrop-filter:blur(4px)}
+.pop.show{display:grid}.pop .bx{position:relative;width:min(440px,100%);padding:28px 24px 24px;border-radius:22px;background:linear-gradient(180deg,#1C2330,#151A21);border:1px solid #33466E;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pop h3{font:400 26px/1.05 var(--display);margin:0 0 10px}.pop p{margin:0 0 18px;color:#C9D0DA;font-size:15px}.pop .x{position:absolute;top:10px;right:12px;border:0;background:none;color:#9AA3B2;font-size:22px;cursor:pointer}
+.pop .btn{width:100%;justify-content:center;margin-bottom:10px}.pop .sm{font-size:12px;color:#8F96A1;text-align:center;margin:4px 0 0}
 </style>
 
 <!-- Yandex.Metrika counter -->
-<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114746719,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script type="text/javascript">if(localStorage.getItem("pp_ck")!=="no")(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");if(localStorage.getItem("pp_ck")!=="no")ym(114746719,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114746719" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <link rel="canonical" href="https://podium-pro.ru/">
@@ -321,7 +369,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="funnel.css?v=20261213d">
+<link rel="stylesheet" href="funnel.css?v=20261213e">
 <link rel="stylesheet" href="desk.css">
 <!-- Сюда вставить метатеги подтверждения Яндекс Вебмастера и Google Search Console -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://podium-pro.ru/#org","name":"Подиум","url":"https://podium-pro.ru/","logo":"https://podium-pro.ru/og.png","email":"info@podium-pro.ru","telephone":"+7-924-254-43-59","slogan":"Поможем продать ваш продукт","parentOrganization":{"@type":"Organization","name":"Finessim Group","url":"https://finessimgroup.ru/"},"sameAs":["https://finessimgroup.ru/","https://t.me/podium_vl","https://www.youtube.com/@podium_pro","https://vk.com/podium_pro","https://dzen.ru/podium_pro"]},{"@type":"ProfessionalService","name":"Подиум — маркетинговое агентство и IT-отдел","url":"https://podium-pro.ru/","telephone":"+7-924-254-43-59","email":"info@podium-pro.ru","areaServed":["RU"],"address":{"@type":"PostalAddress","addressLocality":"Владивосток","addressCountry":"RU"},"parentOrganization":{"@id":"https://podium-pro.ru/#org"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг для стартапов"}},{"@type":"Offer","price":"1499","priceCurrency":"RUB","itemOffered":{"@type":"Service","name":"Разбор проекта с рекомендациями"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Настройка нейросетей под бизнес"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Плагины, моды и доработки"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг и реклама"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"СММ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Видео, рилсы и нейромультики"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Автоматизация бизнеса: CRM, чат-боты, ИИ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение отдела продаж и РОПа"}}]}}]}</script>
@@ -336,12 +384,12 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 
 <header><div class="in hd">
   <a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a>
-  <nav class="mnav" aria-label="Разделы"><div class="dd"><a href="index.html#razbor">Разборы</a></div><div class="dd"><a href="index.html#uslugi">Маркетинг</a></div><div class="dd"><a href="smm.html">СММ</a></div><div class="dd"><a href="obuchenie.html">Обучение</a></div><div class="dd"><a href="index.html#andrey">Команда</a></div></nav>
+  <nav class="mnav" aria-label="Разделы"><div class="dd"><a href="#razbor">Разборы</a></div><div class="dd"><a href="#uslugi">Маркетинг</a></div><div class="dd"><a href="#smm">СММ</a></div><div class="dd"><a href="#obuchenie">Обучение</a></div><div class="dd"><a href="#andrey">Команда</a></div></nav>
   <div class="hdr-r"><a class="btn b1 hz" href="#zayavka">Оставить заявку</a><button class="burger" type="button" aria-controls="menu" aria-expanded="false"><i><b></b><b></b><b></b></i>Меню</button></div>
 </div></header>
 <div class="ovl" id="menu" hidden><div class="in">
   <div class="ovl-top"><a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a><button class="ovl-x" type="button">Закрыть ✕</button></div>
-  <div class="big"><div class="bt"><a class="bn" href="index.html#razbor">Разборы</a><p class="bs">от 500 ₽: живой человек смотрит ваш бизнес.</p></div><div class="bt"><a class="bn" href="index.html#uslugi">Маркетинг</a><p class="bs">Реклама и воронка, которые приводят покупателей.</p></div><div class="bt"><a class="bn" href="smm.html">СММ</a><p class="bs">Telegram, ВКонтакте и контент, который продаёт.</p></div><div class="bt"><a class="bn" href="obuchenie.html">Обучение</a><p class="bs">Менеджеры и РОП: скрипты, возражения, планы, воронка.</p></div><div class="bt"><a class="bn" href="index.html#andrey">Команда</a><p class="bs">Георгий и Андрей Мироненко.</p></div><div class="bt"><a class="bn" href="#zayavka">Узнать стоимость</a><p class="bs">Посчитаем под вашу задачу и пришлём в личные сообщения.</p></div></div>
+  <div class="big"><div class="bt"><a class="bn" href="#razbor">Разборы</a><p class="bs">от 500 ₽: живой человек смотрит ваш бизнес.</p></div><div class="bt"><a class="bn" href="#uslugi">Маркетинг</a><p class="bs">Реклама и воронка, которые приводят покупателей.</p></div><div class="bt"><a class="bn" href="#smm">СММ</a><p class="bs">Telegram, ВКонтакте и контент, который продаёт.</p></div><div class="bt"><a class="bn" href="#obuchenie">Обучение</a><p class="bs">Менеджеры и РОП: скрипты, возражения, планы, воронка.</p></div><div class="bt"><a class="bn" href="#andrey">Команда</a><p class="bs">Георгий и Андрей Мироненко.</p></div><div class="bt"><a class="bn" href="#zayavka">Узнать стоимость</a><p class="bs">Посчитаем под вашу задачу и пришлём в личные сообщения.</p></div></div>
   <div class="ovl-cta"><a class="btn b1" href="#zayavka">Оставить заявку</a><a class="btn b2" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener">Написать в Telegram</a></div>
   <div class="ovl-foot"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал «Подиум»</a><a href="club.html">Подиум Клуб</a></div>
 </div></div>
@@ -358,16 +406,23 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
       <a class="btn b1" href="#razbor"><span class="p500h" style="color:inherit;font:inherit">Разбор от 500&nbsp;₽</span></a>
       <a class="btn b2" href="#zayavka" data-need="Бесплатный разбор за 15 минут">Бесплатно 15 минут</a>
     </div>
+    <div class="timer" id="tm" aria-live="off">Разбор за 500&nbsp;₽ только до 20 декабря: <b id="tmv">…</b></div>
     <div class="mess">Также на связи: <a href="tel:+79242544359">+7 924 254-43-59</a> <a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a></div>
   </div>
-  <div class="hcard" aria-hidden="true"><div class="t">От продукта до денег</div><ol><li>Разбор</li><li>Маркетинг и СММ</li><li>Обучение продаж</li><li>Первые продажи</li></ol></div>
+  <div class="hvid"><video id="hv" src="brand/andrey_intro.mp4" poster="brand/andrey_poster.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960"></video><button class="snd" id="snd" type="button" aria-label="Включить звук">🔊 Со звуком</button><div class="cap"><b>Андрей Мироненко</b><span>о «Подиуме» · 44 секунды</span></div></div>
   <div class="stage" aria-hidden="true">
     <div class="beam bl"></div><div class="beam br"></div><div class="floor"></div>
     <div class="mk"><svg viewBox="0 0 100 100"><defs><clipPath id="clipone"><use href="#one"/></clipPath><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><use href="#one" fill="url(#pl)"/><g clip-path="url(#clipone)"><rect class="shine" x="0" y="-20" width="28" height="140" fill="url(#sh)" transform="skewX(-18)"/></g></svg></div>
   </div>
 </div><a class="scrollhint" href="#razbor" aria-label="Листать вниз"></a></section>
+<section class="trust" aria-label="Почему нам доверяют"><div class="in"><ul>
+<li><b>8+ лет</b><span>в автоимпорте и продажах у основателя</span></li>
+<li><b>2 компании</b><span>Владивостока, где Георгий руководил продажами</span></li>
+<li><b>Живой человек</b><span>делает разбор, не нейросеть</span></li>
+<li><b>За 2–3 часа</b><span>ответ по быстрому разбору, иногда сразу</span></li></ul></div></section>
 <section id="razbor"><div class="in">
   <div class="sec-h"><h2>Начните с разбора.</h2><p>Живой человек смотрит ваш бизнес и пишет, где теряются деньги и что делать.</p></div>
+    <ol class="how"><li><b>1</b><span>Нажимаете кнопку, откроется бот в Telegram</span></li><li><b>2</b><span>Отвечаете на пару вопросов и оплачиваете</span></li><li><b>3</b><span>Получаете разбор: что поправить, чтобы шли заявки</span></li></ol>
   <div class="fincards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     <div><b><span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span> · Быстрый разбор</b><em class="promo" style="display:block;margin:6px 0 0;font-style:normal;font-size:13px;color:#8FB0FF">Акция до 20 декабря, дальше <s>999&nbsp;₽</s></em><span>Объявление или профиль: что поправить, чтобы писали чаще. Ответ за 2–3 часа.</span><a class="btn b1" style="margin-top:14px" href="https://t.me/podium_zayavki_bot?start=site_review" target="_blank" rel="noopener"><span class="p500" style="color:inherit;font:inherit">Заказать за 500&nbsp;₽</span></a></div>
     <div><b>1&nbsp;499&nbsp;₽ · Оценка проекта</b><span>Смотрим проект целиком и даём рекомендации: что исправить первым, чтобы пошли продажи.</span><a class="btn b1" style="margin-top:14px" href="https://t.me/podium_zayavki_bot?start=site_projectdeep" target="_blank" rel="noopener">Заказать за 1&nbsp;499&nbsp;₽</a></div>
@@ -378,15 +433,33 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
   <div class="sec-h"><h2>Дальше работаем вместе.</h2></div>
   <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     <a class="tile" href="#zayavka" data-need="Маркетинг и заявки"><b>Маркетинг</b><span>Реклама и воронка, которые приводят покупателей. Отвечаем за заявки и продажи, а не клики.</span><i>Узнать стоимость →</i></a>
-    <a class="tile" href="smm.html"><b>СММ</b><span>Telegram, ВКонтакте и контент, который продаёт.</span><i>Подробнее →</i></a>
-    <a class="tile" href="obuchenie.html"><b>Обучение отдела продаж</b><span>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно и онлайн.</span><i>Подробнее →</i></a>
+    <a class="tile" href="#smm"><b>СММ</b><span>Telegram, ВКонтакте и контент, который продаёт.</span><i>Подробнее →</i></a>
+    <a class="tile" href="#obuchenie"><b>Обучение отдела продаж</b><span>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно и онлайн.</span><i>Подробнее →</i></a>
     <a class="tile" href="#zayavka" data-need="CRM"><b>Внедрим вашу CRM</b><span>Заявки, расчёты и договоры в одной системе.</span><i>Узнать стоимость →</i></a>
   </div>
 </div></section>
 <section id="portfolio"><div class="in">
-  <div class="sec-h"><h2>Ролики, которые мы сняли.</h2><p>Обзоры, выдачи и экспертные ролики для Атлет Авто. Так же снимаем для любого бизнеса.</p></div>
-  <div class="pf"><button class="pv" type="button" data-post="atletauto/2799" aria-label="Смотреть: Ночь. Дождь. Автовоз"><span class="tg">Атлет Авто</span><span class="du">0:56</span><span class="pl"></span><b>Ночь. Дождь. Автовоз</b><small>Эмоциональный ролик выдачи</small></button><button class="pv" type="button" data-post="atletauto/2783" aria-label="Смотреть: BYD Sealion 06: разбор салона"><span class="tg">Атлет Авто</span><span class="du">1:41</span><span class="pl"></span><b>BYD Sealion 06: разбор салона</b><small>Полноценный обзор</small></button><button class="pv" type="button" data-post="atletauto/2728" aria-label="Смотреть: Hyundai Palisade"><span class="tg">Атлет Авто</span><span class="du">1:16</span><span class="pl"></span><b>Hyundai Palisade</b><small>Обзор флагмана для семьи</small></button><button class="pv" type="button" data-post="atletauto/2725" aria-label="Смотреть: Toyota Voxy: точно хорош?"><span class="tg">Атлет Авто</span><span class="du">1:21</span><span class="pl"></span><b>Toyota Voxy: точно хорош?</b><small>Обзор с выводами</small></button><button class="pv" type="button" data-post="atletauto/2738" aria-label="Смотреть: Hyundai Casper"><span class="tg">Атлет Авто</span><span class="du">1:28</span><span class="pl"></span><b>Hyundai Casper</b><small>Обзор с характером</small></button><button class="pv" type="button" data-post="atletauto/2757" aria-label="Смотреть: Корея или Китай"><span class="tg">Атлет Авто</span><span class="du">1:02</span><span class="pl"></span><b>Корея или Китай</b><small>Сравнили по цифрам</small></button><button class="pv" type="button" data-post="atletauto/2733" aria-label="Смотреть: Как авто адаптируют под Россию"><span class="tg">Атлет Авто</span><span class="du">1:27</span><span class="pl"></span><b>Как авто адаптируют под Россию</b><small>Экспертный ролик</small></button><button class="pv" type="button" data-post="atletauto/2804" aria-label="Смотреть: Багги едет в Якутию"><span class="tg">Атлет Авто</span><span class="du">1:25</span><span class="pl"></span><b>Багги едет в Якутию</b><small>История заказа</small></button></div>
-  <p class="pf-note">Ролики из Telegram-канала клиента. Нажмите на карточку, видео откроется здесь же. <a href="https://t.me/atletauto" target="_blank" rel="noopener" style="color:var(--blue2)">Весь канал ↗</a></p>
+  <div class="sec-h"><h2>Ролики, которые мы сняли.</h2><p>Обзоры и выдачи для Атлет Авто. Так же снимаем для любого бизнеса.</p></div>
+  <div class="dvs"><div class="dv"><button class="dvb" type="button" data-id="1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1" aria-label="Смотреть: BYD Sealion 06: разбор"><img src="https://drive.google.com/thumbnail?id=1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:42</span></button><b>BYD Sealion 06: разбор</b><small>Полноценный обзор</small></div><div class="dv"><button class="dvb" type="button" data-id="1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob" aria-label="Смотреть: BYD Dolphin"><img src="https://drive.google.com/thumbnail?id=1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:37</span></button><b>BYD Dolphin</b><small>Ролик для соцсетей</small></div><div class="dv"><button class="dvb" type="button" data-id="1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1" aria-label="Смотреть: Changan Q05"><img src="https://drive.google.com/thumbnail?id=1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">Reels</span></button><b>Changan Q05</b><small>Синие акценты в субтитрах</small></div></div>
+  <p class="pf-note">Ролики Атлет Авто. <a href="https://t.me/atletauto" target="_blank" rel="noopener" style="color:var(--blue2)">Весь канал ↗</a></p>
+</div></section>
+<section id="smm"><div class="in">
+  <div class="sec-h"><h2>СММ, который продаёт.</h2><p>Ведём Telegram и ВКонтакте: оформление в одном стиле, посты с крючком, одной выгодой и понятной кнопкой.</p></div>
+  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="tile"><b>Площадки</b><span>Telegram, ВКонтакте и другие соцсети под ваш бизнес.</span></div>
+    <div class="tile"><b>Что показываем</b><span>Ваш продукт, результаты для клиентов и вашу команду.</span></div>
+    <div class="tile"><b>Результат</b><span>Контент, который приводит заявки, а не просто лайки.</span></div>
+  </div>
+  <div class="cta" style="margin-top:22px"><a class="btn b1" href="#zayavka" data-need="СММ">Узнать стоимость</a></div>
+</div></section>
+<section id="obuchenie" style="padding-top:0"><div class="in">
+  <div class="sec-h"><h2>Обучение отдела продаж.</h2><p>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно во Владивостоке с Андреем и онлайн с Георгием.</p></div>
+  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="tile"><b>Скрипты и возражения</b><span>Разбираем реальные звонки и переписки ваших менеджеров.</span></div>
+    <div class="tile"><b>Планы и воронка</b><span>Понятные цифры: сколько заявок нужно, чтобы выйти на план.</span></div>
+    <div class="tile"><b>Для РОПа</b><span>Как контролировать отдел и не быть «заменой менеджера».</span></div>
+  </div>
+  <div class="cta" style="margin-top:22px"><a class="btn b1" href="#zayavka" data-need="Обучение отдела продаж">Узнать стоимость</a></div>
 </div></section>
 <div class="band" aria-label="Подиум: первое место"><div class="in"><p><span class="h-sweep">Вторых мест</span><br>не бывает.</p></div></div>
 <section id="finessim" class="fin"><div class="in"><div class="finbox">
@@ -407,18 +480,16 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
     </ul>
   </div>
 </div></section>
-<section id="andrey" class="founder" style="padding-top:0"><div class="in" style="grid-template-columns:minmax(0,380px) minmax(0,1fr)">
-  <div class="fcol"><div class="photo" style="aspect-ratio:8/9"><img src="team.jpg" width="1000" height="1125" loading="lazy" alt="Георгий и Андрей Мироненко"></div></div>
-  <div>
-    <div class="nm">Андрей Мироненко</div>
+<section id="andrey" class="andr"><div class="in">
+  <div class="ap" aria-hidden="false"><div class="shape"></div><div class="fig"><img src="brand/andrey-cut.png" width="640" height="960" loading="lazy" alt="Андрей Мироненко в футболке «Подиума»"></div></div>
+  <div class="at">
+    <div class="k">Команда</div>
+    <h2>Привет, я Андрей.</h2>
     <div class="role">Видео и съёмки · обучение отделов продаж</div>
-    <p style="margin:0 0 18px;color:#C9D0DA;max-width:52ch">Снимает ролики и обзоры для бизнеса и проводит очное обучение отделов продаж. Опыт в съёмках более 5 лет. На фото слева Георгий, основатель «Подиума».</p>
-    <div class="cta"><a class="btn b2" href="obuchenie.html">Об обучении</a><a class="btn b1" href="#zayavka" data-need="Видео и съёмки">Заказать съёмку</a></div>
+    <p>Снимаю ролики и обзоры для бизнеса и провожу очное обучение отделов продаж. Опыт в съёмках более 5 лет. В «Подиуме» отвечаю за то, чтобы бизнес выглядел в кадре дорого и продавал.</p>
+    <ul class="facts"><li>Ролики и обзоры под ключ: от идеи до монтажа</li><li>Очное обучение менеджеров во Владивостоке</li><li>Работаю в паре с Георгием: маркетинг и продажа в одной команде</li></ul>
+    <div class="cta"><a class="btn b1" href="#zayavka" data-need="Видео и съёмки">Заказать съёмку</a><a class="btn b2" href="#obuchenie">Об обучении</a></div>
   </div>
-</div></section>
-<section id="video" style="padding-top:0"><div class="in">
-  <div class="sec-h"><h2>Андрей о «Подиуме».</h2></div>
-  <div class="photo" style="aspect-ratio:9/16;max-width:320px"><video src="brand/andrey_intro.mp4" poster="brand/andrey_poster.jpg" controls playsinline preload="none" width="540" height="960" style="width:100%;height:100%;object-fit:cover"></video></div>
 </div></section>
 <section id="faq" style="padding-top:0"><div class="in">
   <div class="sec-h"><h2>Коротко о главном.</h2></div>
@@ -462,7 +533,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 </div></section>
 </main>
 
-<footer><div class="in"><span>© 2026 Подиум</span><span class="fl"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener">YouTube</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener">VK</a><a href="https://dzen.ru/podium_pro" target="_blank" rel="noopener">Дзен</a><a href="https://max.ru/join/b-FSJPRtGxHETUlim1dFPm-iB4ddMkXYzPqcHZShN10" target="_blank" rel="noopener">MAX</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow">Instagram*</a><span style="color:#8F96A1;font-size:12px">(Meta признана экстремистской организацией и запрещена в РФ)</span><a href="https://www.threads.com/@george_podium" target="_blank" rel="noopener nofollow">Threads*</a><a href="club.html">Клуб</a><a href="https://finessimgroup.ru/" target="_blank" rel="noopener">Finessim Group</a><a href="privacy.html">Политика конфиденциальности</a></span><nav class="seo-links" aria-label="Разделы сайта" style="display:block;width:100%;margin-top:10px;font-size:13px;line-height:1.9;color:#8F96A1">Услуги: <a href="./">Маркетинговое агентство</a> · <a href="smm.html">СММ</a> · <a href="video.html">Видео и рилсы</a> · <a href="crm.html">CRM и чат-боты</a> · <a href="obuchenie.html">Обучение отдела продаж</a> · <a href="export.html">Авто из Китая, Кореи, Японии</a> · <a href="zapusk.html">Запуск автобизнеса</a><br>Отрасли: <a href="stroitelstvo.html">Строительство и ремонт</a> · <a href="mebel.html">Мебель на заказ</a> · <a href="bazy-otdyha.html">Базы отдыха</a> · <a href="onlain-shkoly.html">Онлайн-школы</a> · <a href="startapy.html">Стартапы</a><br><a href="startapy.html#stati">Статьи</a></nav><small style="display:block;width:100%;margin-top:8px;font-size:11px;color:#8F96A1">* Instagram и Threads принадлежат компании Meta, которая признана экстремистской организацией и запрещена в РФ.</small></div></footer>
+<footer><div class="in"><span>© 2026 Подиум</span><span class="fl"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener">YouTube</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener">VK</a><a href="https://dzen.ru/podium_pro" target="_blank" rel="noopener">Дзен</a><a href="https://max.ru/join/b-FSJPRtGxHETUlim1dFPm-iB4ddMkXYzPqcHZShN10" target="_blank" rel="noopener">MAX</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow">Instagram*</a><span style="color:#8F96A1;font-size:12px">(Meta признана экстремистской организацией и запрещена в РФ)</span><a href="https://www.threads.com/@george_podium" target="_blank" rel="noopener nofollow">Threads*</a><a href="club.html">Клуб</a><a href="https://finessimgroup.ru/" target="_blank" rel="noopener">Finessim Group</a><a href="privacy.html">Политика конфиденциальности</a></span><nav class="seo-links" aria-label="Разделы сайта" style="display:block;width:100%;margin-top:10px;font-size:13px;line-height:1.9;color:#8F96A1">Услуги: <a href="./">Маркетинговое агентство</a> · <a href="#smm">СММ</a> · <a href="#portfolio">Видео и рилсы</a> · <a href="#uslugi">CRM и чат-боты</a> · <a href="#obuchenie">Обучение отдела продаж</a> · <a href="export.html">Авто из Китая, Кореи, Японии</a> · <a href="zapusk.html">Запуск автобизнеса</a><br>Отрасли: <a href="stroitelstvo.html">Строительство и ремонт</a> · <a href="mebel.html">Мебель на заказ</a> · <a href="bazy-otdyha.html">Базы отдыха</a> · <a href="onlain-shkoly.html">Онлайн-школы</a> · <a href="startapy.html">Стартапы</a><br><a href="startapy.html#stati">Статьи</a></nav><small style="display:block;width:100%;margin-top:8px;font-size:11px;color:#8F96A1">* Instagram и Threads принадлежат компании Meta, которая признана экстремистской организацией и запрещена в РФ.</small></div></footer>
 <script>
 (()=>{if(!('IntersectionObserver'in window))return;const els=document.querySelectorAll('section .sec-h, .who>div, .st, #base blockquote, #base .q');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}})})();
 </script>
@@ -470,7 +541,40 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 (()=>{const t0=document.querySelector('.tabs a.on');if(t0){const r=t0.parentElement;r.scrollLeft=t0.offsetLeft-(r.clientWidth-t0.offsetWidth)/2}if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));document.querySelectorAll('.stage,.ticker,.rail,.mock').forEach(el=>io.observe(el));document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden))})();
 </script>
 <div class="sbar"><a class="btn b1" href="#zayavka" data-need="Маркетинг и заявки">Оставить заявку</a><a class="btn b2 sq" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a></div>
-<script src="funnel.js?v=20261213d" defer></script>
+
+<div class="ck" id="ck" role="dialog" aria-label="Cookie"><p>Мы используем cookie и Яндекс Метрику, чтобы сайт работал лучше. Подробнее в <a href="privacy.html">политике конфиденциальности</a>.</p><button class="btn b1" id="ckY" type="button">Принять</button><button class="btn b2" id="ckN" type="button">Только необходимые</button></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="bx"><button class="x" id="popx" type="button" aria-label="Закрыть">×</button>
+<h3 id="popt">Разбор вашего бизнеса за&nbsp;<span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span></h3><p class="promoP">Акция до 20 декабря. Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.</p>
+<a class="btn b1" href="https://t.me/podium_zayavki_bot?start=site_review" target="_blank" rel="noopener" data-g="pop_bot">Заказать в Telegram</a><a class="btn b2" href="#zayavka" data-g="pop_form" id="popf">Оставить заявку на бесплатные 15 минут</a><p class="sm">Без спама. Отвечаем в рабочее время.</p></div></div>
+<script>
+(function(){
+var L=window.localStorage,g=function(n){try{window.ym&&ym(114746719,'reachGoal',n)}catch(e){}};
+// таймер акции до 21.12 00:00 (Владивосток)
+var end=new Date('2026-12-21T00:00:00+10:00').getTime(),tv=document.getElementById('tmv'),tm=document.getElementById('tm');
+function tick(){var d=end-Date.now();if(d<=0){if(tm)tm.remove();return}var D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);if(tv)tv.textContent=D+' д '+('0'+H).slice(-2)+':'+('0'+M).slice(-2)+':'+('0'+S).slice(-2);setTimeout(tick,1000)}tick();
+// звук в hero
+var hv=document.getElementById('hv'),sn=document.getElementById('snd');if(sn&&hv)sn.onclick=function(){hv.muted=!hv.muted;hv.currentTime=hv.muted?hv.currentTime:0;hv.play();sn.textContent=hv.muted?'🔊 Со звуком':'🔇 Выключить'};
+// ролики с Диска
+document.querySelectorAll('.dvb').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;b.classList.add('on');b.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>';g('portfolio_play')}});
+// куки
+var ck=document.getElementById('ck'),c=L&&L.getItem('pp_ck');
+function done(v){try{L.setItem('pp_ck',v)}catch(e){}ck.classList.remove('show');g('cookie_'+v);setTimeout(arm,1500)}
+document.getElementById('ckY').onclick=function(){done('yes')};document.getElementById('ckN').onclick=function(){done('no')};
+if(!c)ck.classList.add('show');
+// всплывашка: через 35 с, при уходе курсора вверх, или на телефоне после 60% прокрутки; раз в сутки
+var pop=document.getElementById('pop'),shown=false;
+function can(){try{var t=+L.getItem('pp_pop')||0;return Date.now()-t>864e5}catch(e){return true}}
+function open(){if(shown||!can()||ck.classList.contains('show'))return;shown=true;pop.classList.add('show');try{L.setItem('pp_pop',Date.now())}catch(e){}g('popup_show')}
+function close(){pop.classList.remove('show')}
+document.getElementById('popx').onclick=close;pop.onclick=function(e){if(e.target===pop)close()};document.getElementById('popf').onclick=close;
+pop.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(){g(a.dataset.g)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function arm(){setTimeout(open,35000);document.addEventListener('mouseout',function(e){if(e.clientY<=0&&!e.relatedTarget)open()});window.addEventListener('scroll',function(){if(window.innerWidth<900&&(scrollY+innerHeight)/document.documentElement.scrollHeight>.6)open()},{passive:true})}
+if(c)arm();
+if(new Date()>=end){document.querySelectorAll('#pop .p500').forEach(function(e){e.innerHTML='999&nbsp;₽'});var pp=document.querySelector('.promoP');if(pp)pp.textContent='Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.'}
+})();
+</script>
+<script src="funnel.js?v=20261213e" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>
 </html>
