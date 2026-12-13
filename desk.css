@@ -14,7 +14,7 @@
       linear-gradient(90deg,#0a0c10 0%,rgba(10,12,16,.96) 30%,rgba(10,12,16,.55) 48%,rgba(10,12,16,0) 66%),
       linear-gradient(0deg,var(--bg) 0%,rgba(16,19,24,0) 22%),
       linear-gradient(180deg,rgba(10,12,16,.7) 0%,rgba(10,12,16,0) 20%),
-      url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=2400&q=75&auto=format&fit=crop") calc(100% + 60px) 70%/auto 96% no-repeat,#07090c}
+      url("brand/podium-showroom.jpg") 100% 60%/cover no-repeat,#07090c}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(40% 30% at 70% 96%,rgba(150,175,255,.18),transparent 70%)}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
