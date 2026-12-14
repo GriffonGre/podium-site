@@ -352,6 +352,40 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 .pop.show{display:grid}.pop .bx{position:relative;width:min(440px,100%);padding:28px 24px 24px;border-radius:22px;background:linear-gradient(180deg,#1C2330,#151A21);border:1px solid #33466E;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .pop h3{font:400 26px/1.05 var(--display);margin:0 0 10px}.pop p{margin:0 0 18px;color:#C9D0DA;font-size:15px}.pop .x{position:absolute;top:10px;right:12px;border:0;background:none;color:#9AA3B2;font-size:22px;cursor:pointer}
 .pop .btn{width:100%;justify-content:center;margin-bottom:10px}.pop .sm{font-size:12px;color:#8F96A1;text-align:center;margin:4px 0 0}
+
+/* ===== фикс мобильной версии ===== */
+.hvw{justify-self:end;width:min(300px,100%);display:grid;gap:10px}
+.hvw .hvid{width:100%;justify-self:auto;margin:0}
+.hvw .cap{position:static;padding:0;background:none;display:grid;gap:2px}
+.hvw .cap b{font:800 15px/1.2 var(--tight)}.hvw .cap span{font-size:13px;color:#9AA3B2}
+@media (max-width:999px){.hvw{order:0;justify-self:stretch;width:100%;max-width:420px}.hvid{width:100%!important;aspect-ratio:9/14}.hero .in{padding-top:28px}.hero .stage{display:none}}
+.andr .ap{aspect-ratio:3/4;background:#151A21;perspective:none;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.andr .ap::after{display:none}.andr .ap img{width:100%;height:100%;object-fit:cover;display:block}
+.ck{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:14px 14px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:8px 10px;font-size:12px;line-height:1.35;z-index:90}
+.ck p{flex:1 1 100%}.ck .btn{padding:10px 14px;font-size:11px;flex:1 1 0;justify-content:center}
+@media (min-width:760px){.ck{left:50%;right:auto;transform:translateX(-50%);width:min(760px,96vw);bottom:12px;border-radius:16px;font-size:13.5px}.ck p{flex:1 1 280px}.ck .btn{flex:none}}
+body.ckon .aiw-b,body.ckon .sbar{display:none!important}
+
+/* ===== спокойный дорогой вид: без анимаций и лишнего фона ===== */
+*,*::before,*::after{animation:none!important;transition:none!important}
+.hero h1 .h-sweep,.h-sweep{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit}
+.reveal,.rv,[data-reveal]{opacity:1!important;transform:none!important}
+@media (max-width:999px){
+ .hero{padding:0!important;background:linear-gradient(180deg,#141A23 0%,var(--bg) 100%)!important}
+ main>section{padding-top:0}
+ .hero::before,.hero::after,.hero .stage,.scrollhint{display:none!important}
+ .hero .in{padding-block:32px 40px!important;min-height:0!important}
+ .hero .k{font-size:11px;letter-spacing:.14em}
+ .hero h1{font-size:clamp(36px,10.5vw,52px)!important;line-height:1!important;margin:14px 0 16px!important}
+ .hero p{font-size:16px;margin:0 0 22px}
+ .hero .cta{display:grid;gap:10px}.hero .cta .btn{justify-content:center;width:100%}
+ .band{background:var(--bg2)!important;min-height:0!important}.band .in{padding-block:56px}
+ .fin .finbox{background:var(--card)!important}
+ section{padding-block:56px!important}
+ .hvid{box-shadow:none;border-radius:18px}
+}
+.timer b{background:none;border-color:#33466E}
+.hvid{box-shadow:0 20px 50px rgba(0,0,0,.45)}
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -399,7 +433,6 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 <section class="hero" style="padding:0"><div class="in">
   <div>
     <div class="k">Маркетинговое агентство · Владивосток</div>
-    <a class="duo" href="#finessim">Маркетинг <b>+</b> Finessim Group · одна команда</a>
     <h1><span class="h-sweep">Маркетинг,</span><br>который доводит до продажи.</h1>
     <p>Разберём, где вы теряете клиентов, и поможем это исправить: реклама, соцсети, обучение отдела продаж. Вторых мест не бывает.</p>
     <div class="cta">
@@ -409,7 +442,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
     <div class="timer" id="tm" aria-live="off">Разбор за 500&nbsp;₽ только до 20 декабря: <b id="tmv">…</b></div>
     <div class="mess">Также на связи: <a href="tel:+79242544359">+7 924 254-43-59</a> <a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a></div>
   </div>
-  <div class="hvid"><video id="hv" src="brand/andrey_intro.mp4" poster="brand/andrey_poster.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960"></video><button class="snd" id="snd" type="button" aria-label="Включить звук">🔊 Со звуком</button><div class="cap"><b>Андрей Мироненко</b><span>о «Подиуме» · 44 секунды</span></div></div>
+  <div class="hvw"><div class="hvid"><video id="hv" src="brand/andrey_intro.mp4" poster="brand/andrey_poster.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960"></video><button class="snd" id="snd" type="button" aria-label="Включить звук">🔊 Со звуком</button></div><div class="cap"><b>Андрей Мироненко</b><span>о «Подиуме», 44 секунды</span></div></div>
   <div class="stage" aria-hidden="true">
     <div class="beam bl"></div><div class="beam br"></div><div class="floor"></div>
     <div class="mk"><svg viewBox="0 0 100 100"><defs><clipPath id="clipone"><use href="#one"/></clipPath><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><use href="#one" fill="url(#pl)"/><g clip-path="url(#clipone)"><rect class="shine" x="0" y="-20" width="28" height="140" fill="url(#sh)" transform="skewX(-18)"/></g></svg></div>
@@ -481,7 +514,7 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
   </div>
 </div></section>
 <section id="andrey" class="andr"><div class="in">
-  <div class="ap" aria-hidden="false"><div class="shape"></div><div class="fig"><img src="brand/andrey-cut.png" width="640" height="960" loading="lazy" alt="Андрей Мироненко в футболке «Подиума»"></div></div>
+  <div class="ap"><img src="brand/andrey.jpg" width="530" height="710" loading="lazy" alt="Андрей Мироненко"></div>
   <div class="at">
     <div class="k">Команда</div>
     <h2>Привет, я Андрей.</h2>
@@ -558,9 +591,9 @@ var hv=document.getElementById('hv'),sn=document.getElementById('snd');if(sn&&hv
 document.querySelectorAll('.dvb').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;b.classList.add('on');b.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>';g('portfolio_play')}});
 // куки
 var ck=document.getElementById('ck'),c=L&&L.getItem('pp_ck');
-function done(v){try{L.setItem('pp_ck',v)}catch(e){}ck.classList.remove('show');g('cookie_'+v);setTimeout(arm,1500)}
+function done(v){try{L.setItem('pp_ck',v)}catch(e){}ck.classList.remove('show');document.body.classList.remove('ckon');g('cookie_'+v);setTimeout(arm,1500)}
 document.getElementById('ckY').onclick=function(){done('yes')};document.getElementById('ckN').onclick=function(){done('no')};
-if(!c)ck.classList.add('show');
+if(!c){ck.classList.add('show');document.body.classList.add('ckon')}
 // всплывашка: через 35 с, при уходе курсора вверх, или на телефоне после 60% прокрутки; раз в сутки
 var pop=document.getElementById('pop'),shown=false;
 function can(){try{var t=+L.getItem('pp_pop')||0;return Date.now()-t>864e5}catch(e){return true}}
@@ -569,7 +602,7 @@ function close(){pop.classList.remove('show')}
 document.getElementById('popx').onclick=close;pop.onclick=function(e){if(e.target===pop)close()};document.getElementById('popf').onclick=close;
 pop.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(){g(a.dataset.g)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-function arm(){setTimeout(open,35000);document.addEventListener('mouseout',function(e){if(e.clientY<=0&&!e.relatedTarget)open()});window.addEventListener('scroll',function(){if(window.innerWidth<900&&(scrollY+innerHeight)/document.documentElement.scrollHeight>.6)open()},{passive:true})}
+function arm(){setTimeout(open,45000);document.addEventListener('mouseout',function(e){if(e.clientY<=0&&!e.relatedTarget)open()});}
 if(c)arm();
 if(new Date()>=end){document.querySelectorAll('#pop .p500').forEach(function(e){e.innerHTML='999&nbsp;₽'});var pp=document.querySelector('.promoP');if(pp)pp.textContent='Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.'}
 })();
