@@ -436,3 +436,8 @@ body.foot .sbar,body.foot .aiw-b,body.foot .aiw{display:none!important}
 .contact{padding-top:clamp(28px,4vw,48px)}
 .ft-grid{padding-top:0}
 @media (max-width:1000px){.connect-btn{display:none!important}.contact{padding-top:26px}}
+
+/* автоперевод: без цифр над роликами, переносы в заголовках */
+.work-index{display:none!important}
+h1,h2,h3,.big-h{overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.hero-role{white-space:nowrap}

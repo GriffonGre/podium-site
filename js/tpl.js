@@ -110,7 +110,7 @@
   });
   $$('.reveal-letters').forEach(function (el) {
     var txt = el.textContent.trim();
-    el.innerHTML = txt.split(' ').map(function (w) { return '<span style="display:inline-block;white-space:nowrap">' + w.split('').map(function (c) { return '<span class="lt">' + c + '</span>'; }).join('') + '</span>'; }).join(' ');
+    el.setAttribute('translate', 'no'); el.innerHTML = txt.split(' ').map(function (w) { return '<span style="display:inline-block;white-space:nowrap">' + w.split('').map(function (c) { return '<span class="lt">' + c + '</span>'; }).join('') + '</span>'; }).join(' ');
     var l = $$('.lt', el);
     ScrollTrigger.create({ trigger: el, start: 'top 92%', end: 'top 45%', scrub: .4, onUpdate: function (s) { var c = Math.ceil(s.progress * l.length); l.forEach(function (x, i) { x.classList.toggle('on', i <= c); }); } });
   });
