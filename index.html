@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/Onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Oswald-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/tpl.css?v=6">
+<link rel="stylesheet" href="css/tpl.css?v=8">
 <link rel="stylesheet" href="funnel.css?v=20261214b">
 <meta name="theme-color" content="#0b0e13">
 <script type="text/javascript">if(localStorage.getItem("pp_ck")!=="no")(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");if(localStorage.getItem("pp_ck")!=="no")ym(114746719,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
@@ -61,7 +61,7 @@
   <div class="hero-center">
     <h1 class="sr">Маркетинг, который доводит до продажи. Агентство «Подиум», Владивосток</h1>
     <div class="hero-bg" aria-hidden="true"><i class="bm b1"></i><i class="bm b2"></i><i class="gr"></i></div>
-    <div class="hero-roles" id="heroRoles" aria-hidden="true"><div class="hero-role is-active">МАРКЕТИНГ</div><div class="hero-role">СММ И ВИДЕО</div><div class="hero-role">ОБУЧЕНИЕ ПРОДАЖ</div><div class="hero-role">CRM И БОТЫ</div></div>
+    <div class="hero-roles" id="heroRoles" aria-hidden="true"><div class="hero-role is-active">МАРКЕТИНГ</div><div class="hero-role">СММ И ВИДЕО</div><div class="hero-role">ОБУЧЕНИЕ ПРОДАЖ</div><div class="hero-role">СВОЯ CRM-СИСТЕМА</div></div>
   </div>
   <div class="hero-intro">
     <p>Покажем, где вы теряете клиентов, и поможем это исправить.</p>
@@ -163,7 +163,7 @@
   </div>
 </section>
 
-<section id="zayavka"><div class="in"><div class="lbox">
+<section id="zayavka" aria-hidden="true"><div class="in"><div class="lbox"><button class="zx" type="button" aria-label="Закрыть форму">×</button>
   <div class="lcopy"><h2>Бесплатный разбор за 15 минут.</h2><p>Расскажите, чем занимаетесь. Покажем, где вы теряете клиентов и с чего начать.</p></div>
   <div>
   <form class="lform" id="lead-form" novalidate>
@@ -183,6 +183,7 @@
 </main>
 
 <footer class="contact" id="contact">
+  <p class="final-cta"><a class="btn b1" href="#zayavka" data-need="Бесплатный разбор за 15 минут">Оставить заявку</a></p>
   <h2 class="contact-title"><a href="#home" aria-label="Подиум, наверх"><span class="ct-line">Подиум</span><span class="ct-line ct-out">№ 1</span></a></h2>
   <div class="contact-bottom">
     <div class="cb-col"><span class="menu-label">Написать</span><a class="btn b1" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram</a></div>
@@ -240,7 +241,7 @@ document.addEventListener('submit',function(e){if(e.target.id==='lead-form')g('f
 var sd={};addEventListener('scroll',function(){var p=(scrollY+innerHeight)/document.documentElement.scrollHeight*100;[25,50,75,90].forEach(function(t){if(p>=t&&!sd[t]){sd[t]=1;g('scroll_'+t)}})},{passive:true});
 var vv=document.getElementById('hv');if(vv)vv.addEventListener('play',function once(){g('hero_video_play');vv.removeEventListener('play',once)});
 })();</script>
-<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="js/tpl.js?v=3" defer></script>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="js/tpl.js?v=5" defer></script>
 <script src="funnel.js?v=20261214b" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>

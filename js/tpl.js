@@ -5,6 +5,22 @@
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   var wide = function () { return innerWidth > 1000; };
 
+  // ── форма заявки: окно по кнопке (работает без GSAP) ──
+  var zf = $('#zayavka');
+  function zoom(o) {
+    if (!zf) return;
+    zf.classList.toggle('open', o); zf.setAttribute('aria-hidden', !o);
+    doc.body.classList.toggle('zopen', o); doc.documentElement.style.overflow = o ? 'hidden' : '';
+    if (window.__lenis) o ? window.__lenis.stop() : window.__lenis.start();
+    if (o) { menu(false); var i = $('input[name=name]', zf); i && setTimeout(function () { i.focus({ preventScroll: true }); }, 350); }
+  }
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#zayavka"]');
+    if (a) { e.preventDefault(); zoom(true); return; }
+    if ((e.target.closest && e.target.closest('.zx')) || e.target === zf) zoom(false);
+  });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoom(false); });
+
   // ── меню (работает без GSAP) ──
   var menuBtn = $('#menuToggle'), lenis = null;
   function menu(o) {
@@ -16,6 +32,20 @@
   menuBtn && menuBtn.addEventListener('click', function () { menu(!doc.body.classList.contains('menu-open')); });
   $$('.menu-link,.menu-aside a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+
+  // ── подгон размера крупных слов под ширину экрана ──
+  function fit() {
+    var box = $('#heroRoles'); if (!box) return;
+    var W = box.clientWidth * .94;
+    $$('.hero-role').forEach(function (r) {
+      r.style.fontSize = ''; r.style.display = 'inline-block'; r.style.width = 'auto';
+      var fs = parseFloat(getComputedStyle(r).fontSize), w = r.scrollWidth;
+      r.style.display = ''; r.style.width = '';
+      if (w > W) r.style.fontSize = Math.floor(fs * W / w) + 'px';
+    });
+  }
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  doc.fonts && doc.fonts.ready && doc.fonts.ready.then(fit);
 
   // ── вращение ролей в герое (без GSAP) ──
   var roles = $$('.hero-role'), ri = 0;
@@ -42,10 +72,11 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
   }
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var h = a.getAttribute('href'); if (h.length < 2) return;
+      var h = a.getAttribute('href'); if (h.length < 2 || h === '#zayavka') return;
       var t = $(h); if (!t) return; e.preventDefault();
       if (lenis) lenis.scrollTo(t, { offset: h === '#zayavka' ? -20 : 0, duration: 1.3 }); else t.scrollIntoView({ behavior: 'smooth' });
     });
