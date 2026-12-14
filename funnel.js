@@ -125,7 +125,7 @@ z.addEventListener('click',function(e){var b=e.target.closest('.qz-o button');if
 /* ИИ-продавец в окошке сайта: тот же ИИ, что в боте; заявки падают в таблицу и Telegram команды */
 (function(){if(!CONFIG.formUrl||document.querySelector('.aiw'))return;
 var sid;try{sid=sessionStorage.getItem('pd_sid')}catch(x){}if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('pd_sid',sid)}catch(x){}}
-var btn=document.createElement('button');btn.className='aiw-b';btn.type='button';btn.innerHTML='<i></i>Задать вопрос 💬';
+var btn=document.createElement('button');btn.className='aiw-b';btn.type='button';btn.innerHTML='<i></i>Задать вопрос 💬';btn.setAttribute('aria-label','Задать вопрос');
 var w=document.createElement('div');w.className='aiw';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-label','Чат с ИИ-продавцом');
 w.innerHTML='<div class="aiw-h"><div><b>ИИ-продавец «Подиума»</b><small>Отвечает 24/7 · передаст заявку команде</small></div><button class="aiw-x" type="button" aria-label="Закрыть">×</button></div><div class="aiw-m"></div><form class="aiw-f"><input maxlength="1000" placeholder="Напишите вопрос…" aria-label="Сообщение"><button type="submit">→</button></form><div class="aiw-n">Это ИИ. Отправляя сообщение, вы соглашаетесь с <a href="privacy.html" target="_blank" style="color:inherit">политикой</a>.</div>';
 document.body.append(btn,w);var m=w.querySelector('.aiw-m'),f=w.querySelector('form'),inp=f.querySelector('input'),busy=false;
