@@ -393,14 +393,12 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 .lock em{width:1px;height:30px;background:linear-gradient(180deg,transparent,#7B9CF7,transparent)}
 .lock:hover span{color:#fff}
 .hero .lock{align-self:flex-start}
-.rv2{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)!important}
+.rv2{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1)!important}
 .rv2.in-view{opacity:1}
-@media (min-width:1000px){.rv2{transform:translateY(18px)}.rv2.in-view{transform:none}}
 @media (prefers-reduced-motion:reduce){.rv2{opacity:1;transform:none;transition:none!important}}
 .tile,.fincards>div,.dvb,.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,box-shadow .35s!important}
 @media (hover:hover){.tile:hover,.fincards>div:hover{transform:translateY(-4px);border-color:#4C78F0;box-shadow:0 18px 40px rgba(0,0,0,.35)}}
 .hvid video{animation:none}
-@media (min-width:1000px){.hvid{animation:vfade 1.4s .4s cubic-bezier(.2,.7,.2,1) both!important}@keyframes vfade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}}
 
 /* ===== многослойный фон ===== */
 .hero{isolation:isolate}
@@ -433,6 +431,11 @@ footer small{font-size:11px;color:#6F7A8C}
 .ck{flex-wrap:nowrap!important;align-items:center;gap:8px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}
 .ck p{flex:1 1 auto!important;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ck .btn{flex:none!important;padding:9px 14px!important;font-size:11px!important}
+
+.wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}.wd>span{display:inline-block;will-change:transform}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+html{scroll-behavior:auto}
+.mt{animation:none!important}.hero .in>div:first-child>*,.hcard,.hvw{animation:none!important}
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -450,7 +453,7 @@ footer small{font-size:11px;color:#6F7A8C}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="funnel.css?v=20261214a">
+<link rel="stylesheet" href="funnel.css?v=20261214b">
 <link rel="stylesheet" href="desk.css">
 <!-- Сюда вставить метатеги подтверждения Яндекс Вебмастера и Google Search Console -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://podium-pro.ru/#org","name":"Подиум","url":"https://podium-pro.ru/","logo":"https://podium-pro.ru/og.png","email":"info@podium-pro.ru","telephone":"+7-924-254-43-59","slogan":"Поможем продать ваш продукт","parentOrganization":{"@type":"Organization","name":"Finessim Group","url":"https://finessimgroup.ru/"},"sameAs":["https://finessimgroup.ru/","https://t.me/podium_vl","https://www.youtube.com/@podium_pro","https://vk.com/podium_pro","https://dzen.ru/podium_pro"]},{"@type":"ProfessionalService","name":"Подиум — маркетинговое агентство и IT-отдел","url":"https://podium-pro.ru/","telephone":"+7-924-254-43-59","email":"info@podium-pro.ru","areaServed":["RU"],"address":{"@type":"PostalAddress","addressLocality":"Владивосток","addressCountry":"RU"},"parentOrganization":{"@id":"https://podium-pro.ru/#org"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг для стартапов"}},{"@type":"Offer","price":"1499","priceCurrency":"RUB","itemOffered":{"@type":"Service","name":"Разбор проекта с рекомендациями"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Настройка нейросетей под бизнес"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Плагины, моды и доработки"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг и реклама"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"СММ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Видео, рилсы и нейромультики"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Автоматизация бизнеса: CRM, чат-боты, ИИ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение отдела продаж и РОПа"}}]}}]}</script>
@@ -625,19 +628,11 @@ if(c)arm();
 if(new Date()>=end){document.querySelectorAll('#pop .p500').forEach(function(e){e.innerHTML='999&nbsp;₽'});var pp=document.querySelector('.promoP');if(pp)pp.textContent='Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.'}
 })();
 </script>
-<script>(function(){var q='section .sec-h,.trust li,.how li,.fincards>div,.tile,.dv,.andr .ap,.andr .at,.fin .finbox,.founder .fcol,.founder .nm,.founder blockquote,#faq details,#zayavka .lbox,.final .in>*';
-var els=[].slice.call(document.querySelectorAll(q));els.forEach(function(e,i){e.classList.add('rv2')});
-if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in-view')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var e=en.target,sib=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(sib,5)*90+'ms';e.classList.add('in-view');io.unobserve(e)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-els.forEach(function(e){io.observe(e)})})();</script>
-<script>(function(){var h=document.querySelector('.hero'),ls=[].slice.call(h.querySelectorAll('.lay>[data-p]')),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
-var y=0,mx=0,my=0,tk=false;function up(){tk=false;var inView=scrollY<h.offsetHeight*1.2;if(!inView)return;ls.forEach(function(l){var f=+l.dataset.p;l.style.transform='translate3d('+(mx*f*-60).toFixed(1)+'px,'+(y*f*.5+my*f*-40).toFixed(1)+'px,0)'})}
-function rq(){if(!tk){tk=true;requestAnimationFrame(up)}}
-addEventListener('scroll',function(){y=scrollY;rq()},{passive:true});
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;rq()},{passive:true});
-document.querySelectorAll('.tile,.fincards>div').forEach(function(c){c.classList.add('tilt');c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-py*5).toFixed(2)+'deg) rotateY('+(px*6).toFixed(2)+'deg) translateY(-3px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
-})();</script>
-<script src="funnel.js?v=20261214a" defer></script>
+<script>(function(){var q='section .sec-h,.trust li,.how li,.fincards>div,.tile,.dv,.andr .ap,.andr .at,.fin .finbox,.founder .fcol,.founder .nm,.founder blockquote,#faq details,#zayavka .lbox,.final .cbar';[].forEach.call(document.querySelectorAll(q),function(e){e.classList.add('rv2')});if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap){setTimeout(function(){[].forEach.call(document.querySelectorAll('.rv2'),function(e){e.classList.add('in-view')})},0)}})();</script>
+
+
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="motion.js?v=1" defer></script>
+<script src="funnel.js?v=20261214b" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>
 </html>
