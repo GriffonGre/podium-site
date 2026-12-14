@@ -444,3 +444,10 @@ h1,h2,h3,.big-h{overflow-wrap:break-word;hyphens:auto;max-width:100%}
 
 /* фон героя: без вертикального текста в колонках, только линии и плюсы */
 .hc-word{display:none!important}
+
+/* телефон: «Задать вопрос» — компактный круг, не закрывает текст и кнопки */
+@media (max-width:700px){
+.aiw-b{font-size:0!important;width:46px;height:46px;padding:0!important;justify-content:center;gap:0;right:12px;bottom:88px}
+.aiw-b i{position:absolute;top:8px;right:8px;width:8px;height:8px;box-shadow:none}
+.aiw-b::after{content:"💬";font-size:21px;line-height:1}
+}
