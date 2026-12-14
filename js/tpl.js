@@ -21,6 +21,10 @@
   });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoom(false); });
 
+  // ── «Задать вопрос» только после первого экрана ──
+  var past = function () { doc.body.classList.toggle('past', scrollY > innerHeight * .9); };
+  addEventListener('scroll', past, { passive: true }); past();
+
   // ── меню (работает без GSAP) ──
   var menuBtn = $('#menuToggle'), lenis = null;
   function menu(o) {
@@ -73,6 +77,8 @@
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
     window.__lenis = lenis;
+    var ckEl = $('#ck');
+    if (ckEl) { var sync = function () { ckEl.classList.contains('show') ? lenis.stop() : lenis.start(); }; sync(); new MutationObserver(sync).observe(ckEl, { attributes: true, attributeFilter: ['class'] }); }
   }
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
