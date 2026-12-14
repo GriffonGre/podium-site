@@ -367,7 +367,6 @@ nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4
 body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 
 /* ===== спокойный дорогой вид: без анимаций и лишнего фона ===== */
-*,*::before,*::after{animation:none!important;transition:none!important}
 .hero h1 .h-sweep,.h-sweep{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit}
 .reveal,.rv,[data-reveal]{opacity:1!important;transform:none!important}
 @media (max-width:999px){
@@ -386,6 +385,22 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 }
 .timer b{background:none;border-color:#33466E}
 .hvid{box-shadow:0 20px 50px rgba(0,0,0,.45)}
+
+/* ===== плавные анимации (появление при прокрутке) ===== */
+.lock{display:inline-flex;align-items:center;gap:16px;margin:26px 0 0;padding:12px 18px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);order:10}
+.lock span{display:grid;gap:3px;font:400 17px/1 var(--display);color:var(--plat);letter-spacing:.01em}
+.lock i{font:600 10px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#8FA6E8;font-style:normal}
+.lock em{width:1px;height:30px;background:linear-gradient(180deg,transparent,#7B9CF7,transparent)}
+.lock:hover span{color:#fff}
+.hero .lock{align-self:flex-start}
+.rv2{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)!important}
+.rv2.in-view{opacity:1}
+@media (min-width:1000px){.rv2{transform:translateY(18px)}.rv2.in-view{transform:none}}
+@media (prefers-reduced-motion:reduce){.rv2{opacity:1;transform:none;transition:none!important}}
+.tile,.fincards>div,.dvb,.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,box-shadow .35s!important}
+@media (hover:hover){.tile:hover,.fincards>div:hover{transform:translateY(-4px);border-color:#4C78F0;box-shadow:0 18px 40px rgba(0,0,0,.35)}}
+.hvid video{animation:none}
+@media (min-width:1000px){.hvid{animation:vfade 1.4s .4s cubic-bezier(.2,.7,.2,1) both!important}@keyframes vfade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}}
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -403,7 +418,7 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="funnel.css?v=20261213e">
+<link rel="stylesheet" href="funnel.css?v=20261214a">
 <link rel="stylesheet" href="desk.css">
 <!-- Сюда вставить метатеги подтверждения Яндекс Вебмастера и Google Search Console -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://podium-pro.ru/#org","name":"Подиум","url":"https://podium-pro.ru/","logo":"https://podium-pro.ru/og.png","email":"info@podium-pro.ru","telephone":"+7-924-254-43-59","slogan":"Поможем продать ваш продукт","parentOrganization":{"@type":"Organization","name":"Finessim Group","url":"https://finessimgroup.ru/"},"sameAs":["https://finessimgroup.ru/","https://t.me/podium_vl","https://www.youtube.com/@podium_pro","https://vk.com/podium_pro","https://dzen.ru/podium_pro"]},{"@type":"ProfessionalService","name":"Подиум — маркетинговое агентство и IT-отдел","url":"https://podium-pro.ru/","telephone":"+7-924-254-43-59","email":"info@podium-pro.ru","areaServed":["RU"],"address":{"@type":"PostalAddress","addressLocality":"Владивосток","addressCountry":"RU"},"parentOrganization":{"@id":"https://podium-pro.ru/#org"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг для стартапов"}},{"@type":"Offer","price":"1499","priceCurrency":"RUB","itemOffered":{"@type":"Service","name":"Разбор проекта с рекомендациями"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Настройка нейросетей под бизнес"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Плагины, моды и доработки"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг и реклама"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"СММ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Видео, рилсы и нейромультики"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Автоматизация бизнеса: CRM, чат-боты, ИИ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение отдела продаж и РОПа"}}]}}]}</script>
@@ -418,12 +433,12 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 
 <header><div class="in hd">
   <a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a>
-  <nav class="mnav" aria-label="Разделы"><div class="dd"><a href="#razbor">Разборы</a></div><div class="dd"><a href="#uslugi">Маркетинг</a></div><div class="dd"><a href="#smm">СММ</a></div><div class="dd"><a href="#obuchenie">Обучение</a></div><div class="dd"><a href="#andrey">Команда</a></div></nav>
+  <nav class="mnav" aria-label="Разделы"><div class="dd"><a href="#razbor">Разборы</a></div><div class="dd"><a href="#uslugi">Маркетинг</a></div><div class="dd"><a href="#uslugi">СММ</a></div><div class="dd"><a href="#uslugi">Обучение</a></div><div class="dd"><a href="#andrey">Команда</a></div></nav>
   <div class="hdr-r"><a class="btn b1 hz" href="#zayavka">Оставить заявку</a><button class="burger" type="button" aria-controls="menu" aria-expanded="false"><i><b></b><b></b><b></b></i>Меню</button></div>
 </div></header>
 <div class="ovl" id="menu" hidden><div class="in">
   <div class="ovl-top"><a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a><button class="ovl-x" type="button">Закрыть ✕</button></div>
-  <div class="big"><div class="bt"><a class="bn" href="#razbor">Разборы</a><p class="bs">от 500 ₽: живой человек смотрит ваш бизнес.</p></div><div class="bt"><a class="bn" href="#uslugi">Маркетинг</a><p class="bs">Реклама и воронка, которые приводят покупателей.</p></div><div class="bt"><a class="bn" href="#smm">СММ</a><p class="bs">Telegram, ВКонтакте и контент, который продаёт.</p></div><div class="bt"><a class="bn" href="#obuchenie">Обучение</a><p class="bs">Менеджеры и РОП: скрипты, возражения, планы, воронка.</p></div><div class="bt"><a class="bn" href="#andrey">Команда</a><p class="bs">Георгий и Андрей Мироненко.</p></div><div class="bt"><a class="bn" href="#zayavka">Узнать стоимость</a><p class="bs">Посчитаем под вашу задачу и пришлём в личные сообщения.</p></div></div>
+  <div class="big"><div class="bt"><a class="bn" href="#razbor">Разборы</a><p class="bs">от 500 ₽: живой человек смотрит ваш бизнес.</p></div><div class="bt"><a class="bn" href="#uslugi">Маркетинг</a><p class="bs">Реклама и воронка, которые приводят покупателей.</p></div><div class="bt"><a class="bn" href="#uslugi">СММ</a><p class="bs">Telegram, ВКонтакте и контент, который продаёт.</p></div><div class="bt"><a class="bn" href="#uslugi">Обучение</a><p class="bs">Менеджеры и РОП: скрипты, возражения, планы, воронка.</p></div><div class="bt"><a class="bn" href="#andrey">Команда</a><p class="bs">Георгий и Андрей Мироненко.</p></div><div class="bt"><a class="bn" href="#zayavka">Узнать стоимость</a><p class="bs">Посчитаем под вашу задачу и пришлём в личные сообщения.</p></div></div>
   <div class="ovl-cta"><a class="btn b1" href="#zayavka">Оставить заявку</a><a class="btn b2" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener">Написать в Telegram</a></div>
   <div class="ovl-foot"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал «Подиум»</a><a href="club.html">Подиум Клуб</a></div>
 </div></div>
@@ -439,6 +454,7 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
       <a class="btn b1" href="#razbor"><span class="p500h" style="color:inherit;font:inherit">Разбор от 500&nbsp;₽</span></a>
       <a class="btn b2" href="#zayavka" data-need="Бесплатный разбор за 15 минут">Бесплатно 15 минут</a>
     </div>
+    <a class="lock" href="#finessim" aria-label="Подиум и Finessim Group"><span><i>Маркетинг</i>Подиум</span><em></em><span><i>IT и технологии</i>Finessim Group</span></a>
     <div class="timer" id="tm" aria-live="off">Разбор за 500&nbsp;₽ только до 20 декабря: <b id="tmv">…</b></div>
     <div class="mess">Также на связи: <a href="tel:+79242544359">+7 924 254-43-59</a> <a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a></div>
   </div>
@@ -466,8 +482,8 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
   <div class="sec-h"><h2>Дальше работаем вместе.</h2></div>
   <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     <a class="tile" href="#zayavka" data-need="Маркетинг и заявки"><b>Маркетинг</b><span>Реклама и воронка, которые приводят покупателей. Отвечаем за заявки и продажи, а не клики.</span><i>Узнать стоимость →</i></a>
-    <a class="tile" href="#smm"><b>СММ</b><span>Telegram, ВКонтакте и контент, который продаёт.</span><i>Подробнее →</i></a>
-    <a class="tile" href="#obuchenie"><b>Обучение отдела продаж</b><span>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно и онлайн.</span><i>Подробнее →</i></a>
+    <a class="tile" id="smm" href="#zayavka" data-need="СММ"><b>СММ</b><span>Ведём Telegram и ВКонтакте: единый стиль, посты с крючком, одной выгодой и понятной кнопкой.</span><i>Узнать стоимость →</i></a>
+    <a class="tile" id="obuchenie" href="#zayavka" data-need="Обучение отдела продаж"><b>Обучение отдела продаж</b><span>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно с Андреем и онлайн с Георгием.</span><i>Узнать стоимость →</i></a>
     <a class="tile" href="#zayavka" data-need="CRM"><b>Внедрим вашу CRM</b><span>Заявки, расчёты и договоры в одной системе.</span><i>Узнать стоимость →</i></a>
   </div>
 </div></section>
@@ -476,27 +492,8 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
   <div class="dvs"><div class="dv"><button class="dvb" type="button" data-id="1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1" aria-label="Смотреть: BYD Sealion 06: разбор"><img src="https://drive.google.com/thumbnail?id=1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:42</span></button><b>BYD Sealion 06: разбор</b><small>Полноценный обзор</small></div><div class="dv"><button class="dvb" type="button" data-id="1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob" aria-label="Смотреть: BYD Dolphin"><img src="https://drive.google.com/thumbnail?id=1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:37</span></button><b>BYD Dolphin</b><small>Ролик для соцсетей</small></div><div class="dv"><button class="dvb" type="button" data-id="1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1" aria-label="Смотреть: Changan Q05"><img src="https://drive.google.com/thumbnail?id=1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">Reels</span></button><b>Changan Q05</b><small>Синие акценты в субтитрах</small></div></div>
   <p class="pf-note">Ролики Атлет Авто. <a href="https://t.me/atletauto" target="_blank" rel="noopener" style="color:var(--blue2)">Весь канал ↗</a></p>
 </div></section>
-<section id="smm"><div class="in">
-  <div class="sec-h"><h2>СММ, который продаёт.</h2><p>Ведём Telegram и ВКонтакте: оформление в одном стиле, посты с крючком, одной выгодой и понятной кнопкой.</p></div>
-  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <div class="tile"><b>Площадки</b><span>Telegram, ВКонтакте и другие соцсети под ваш бизнес.</span></div>
-    <div class="tile"><b>Что показываем</b><span>Ваш продукт, результаты для клиентов и вашу команду.</span></div>
-    <div class="tile"><b>Результат</b><span>Контент, который приводит заявки, а не просто лайки.</span></div>
-  </div>
-  <div class="cta" style="margin-top:22px"><a class="btn b1" href="#zayavka" data-need="СММ">Узнать стоимость</a></div>
-</div></section>
-<section id="obuchenie" style="padding-top:0"><div class="in">
-  <div class="sec-h"><h2>Обучение отдела продаж.</h2><p>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно во Владивостоке с Андреем и онлайн с Георгием.</p></div>
-  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <div class="tile"><b>Скрипты и возражения</b><span>Разбираем реальные звонки и переписки ваших менеджеров.</span></div>
-    <div class="tile"><b>Планы и воронка</b><span>Понятные цифры: сколько заявок нужно, чтобы выйти на план.</span></div>
-    <div class="tile"><b>Для РОПа</b><span>Как контролировать отдел и не быть «заменой менеджера».</span></div>
-  </div>
-  <div class="cta" style="margin-top:22px"><a class="btn b1" href="#zayavka" data-need="Обучение отдела продаж">Узнать стоимость</a></div>
-</div></section>
-<div class="band" aria-label="Подиум: первое место"><div class="in"><p><span class="h-sweep">Вторых мест</span><br>не бывает.</p></div></div>
 <section id="finessim" class="fin"><div class="in"><div class="finbox">
-  <div class="sec-h"><h2>Подиум — часть Finessim Group.</h2><p>Маркетинг делаем мы, технологии и IT-отдел — команда группы. Подробнее о группе на её сайте.</p></div>
+  <div class="sec-h"><h2>Маркетинг + Finessim Group.</h2><p>Маркетинг, реклама и продажи — Подиум. CRM, боты, автоматизация и IT-отдел — команда Finessim Group. Одна команда на весь путь от заявки до сделки.</p></div>
   <div class="cta"><a class="btn b1" href="https://finessimgroup.ru/" target="_blank" rel="noopener">Сайт Finessim Group ↗</a></div>
 </div></div></section>
 <section id="founder" aria-label="Основатель" class="founder"><div class="in">
@@ -520,8 +517,8 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
     <h2>Привет, я Андрей.</h2>
     <div class="role">Видео и съёмки · обучение отделов продаж</div>
     <p>Снимаю ролики и обзоры для бизнеса и провожу очное обучение отделов продаж. Опыт в съёмках более 5 лет. В «Подиуме» отвечаю за то, чтобы бизнес выглядел в кадре дорого и продавал.</p>
-    <ul class="facts"><li>Ролики и обзоры под ключ: от идеи до монтажа</li><li>Очное обучение менеджеров во Владивостоке</li><li>Работаю в паре с Георгием: маркетинг и продажа в одной команде</li></ul>
-    <div class="cta"><a class="btn b1" href="#zayavka" data-need="Видео и съёмки">Заказать съёмку</a><a class="btn b2" href="#obuchenie">Об обучении</a></div>
+    
+    <div class="cta"><a class="btn b1" href="#zayavka" data-need="Видео и съёмки">Заказать съёмку</a><a class="btn b2" href="#uslugi">Об обучении</a></div>
   </div>
 </div></section>
 <section id="faq" style="padding-top:0"><div class="in">
@@ -566,7 +563,7 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 </div></section>
 </main>
 
-<footer><div class="in"><span>© 2026 Подиум</span><span class="fl"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener">YouTube</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener">VK</a><a href="https://dzen.ru/podium_pro" target="_blank" rel="noopener">Дзен</a><a href="https://max.ru/join/b-FSJPRtGxHETUlim1dFPm-iB4ddMkXYzPqcHZShN10" target="_blank" rel="noopener">MAX</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow">Instagram*</a><span style="color:#8F96A1;font-size:12px">(Meta признана экстремистской организацией и запрещена в РФ)</span><a href="https://www.threads.com/@george_podium" target="_blank" rel="noopener nofollow">Threads*</a><a href="club.html">Клуб</a><a href="https://finessimgroup.ru/" target="_blank" rel="noopener">Finessim Group</a><a href="privacy.html">Политика конфиденциальности</a></span><nav class="seo-links" aria-label="Разделы сайта" style="display:block;width:100%;margin-top:10px;font-size:13px;line-height:1.9;color:#8F96A1">Услуги: <a href="./">Маркетинговое агентство</a> · <a href="#smm">СММ</a> · <a href="#portfolio">Видео и рилсы</a> · <a href="#uslugi">CRM и чат-боты</a> · <a href="#obuchenie">Обучение отдела продаж</a> · <a href="export.html">Авто из Китая, Кореи, Японии</a> · <a href="zapusk.html">Запуск автобизнеса</a><br>Отрасли: <a href="stroitelstvo.html">Строительство и ремонт</a> · <a href="mebel.html">Мебель на заказ</a> · <a href="bazy-otdyha.html">Базы отдыха</a> · <a href="onlain-shkoly.html">Онлайн-школы</a> · <a href="startapy.html">Стартапы</a><br><a href="startapy.html#stati">Статьи</a></nav><small style="display:block;width:100%;margin-top:8px;font-size:11px;color:#8F96A1">* Instagram и Threads принадлежат компании Meta, которая признана экстремистской организацией и запрещена в РФ.</small></div></footer>
+<footer><div class="in"><span>© 2026 Подиум</span><span class="fl"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener">YouTube</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener">VK</a><a href="https://dzen.ru/podium_pro" target="_blank" rel="noopener">Дзен</a><a href="https://max.ru/join/b-FSJPRtGxHETUlim1dFPm-iB4ddMkXYzPqcHZShN10" target="_blank" rel="noopener">MAX</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow">Instagram*</a><span style="color:#8F96A1;font-size:12px">(Meta признана экстремистской организацией и запрещена в РФ)</span><a href="https://www.threads.com/@george_podium" target="_blank" rel="noopener nofollow">Threads*</a><a href="club.html">Клуб</a><a href="https://finessimgroup.ru/" target="_blank" rel="noopener">Finessim Group</a><a href="privacy.html">Политика конфиденциальности</a></span><nav class="seo-links" aria-label="Разделы сайта" style="display:block;width:100%;margin-top:10px;font-size:13px;line-height:1.9;color:#8F96A1">Услуги: <a href="./">Маркетинговое агентство</a> · <a href="#uslugi">СММ</a> · <a href="#portfolio">Видео и рилсы</a> · <a href="#uslugi">CRM и чат-боты</a> · <a href="#uslugi">Обучение отдела продаж</a> · <a href="export.html">Авто из Китая, Кореи, Японии</a> · <a href="zapusk.html">Запуск автобизнеса</a><br>Отрасли: <a href="stroitelstvo.html">Строительство и ремонт</a> · <a href="mebel.html">Мебель на заказ</a> · <a href="bazy-otdyha.html">Базы отдыха</a> · <a href="onlain-shkoly.html">Онлайн-школы</a> · <a href="startapy.html">Стартапы</a><br><a href="startapy.html#stati">Статьи</a></nav><small style="display:block;width:100%;margin-top:8px;font-size:11px;color:#8F96A1">* Instagram и Threads принадлежат компании Meta, которая признана экстремистской организацией и запрещена в РФ.</small></div></footer>
 <script>
 (()=>{if(!('IntersectionObserver'in window))return;const els=document.querySelectorAll('section .sec-h, .who>div, .st, #base blockquote, #base .q');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}})})();
 </script>
@@ -607,7 +604,12 @@ if(c)arm();
 if(new Date()>=end){document.querySelectorAll('#pop .p500').forEach(function(e){e.innerHTML='999&nbsp;₽'});var pp=document.querySelector('.promoP');if(pp)pp.textContent='Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.'}
 })();
 </script>
-<script src="funnel.js?v=20261213e" defer></script>
+<script>(function(){var q='section .sec-h,.trust li,.how li,.fincards>div,.tile,.dv,.andr .ap,.andr .at,.fin .finbox,.founder .fcol,.founder .nm,.founder blockquote,#faq details,#zayavka .lbox,.final .in>*';
+var els=[].slice.call(document.querySelectorAll(q));els.forEach(function(e,i){e.classList.add('rv2')});
+if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in-view')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var e=en.target,sib=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(sib,5)*90+'ms';e.classList.add('in-view');io.unobserve(e)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)})})();</script>
+<script src="funnel.js?v=20261214a" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>
 </html>
