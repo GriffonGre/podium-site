@@ -52,6 +52,7 @@
       if (w > W) r.style.fontSize = Math.floor(fs * W / w) + 'px';
     });
   }
+  var hr = $('#heroRoles'); if (hr && window.MutationObserver) new MutationObserver(function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 60); }).observe(hr, { childList: true, subtree: true, characterData: true });
   fit(); addEventListener('resize', fit); addEventListener('load', fit);
   doc.fonts && doc.fonts.ready && doc.fonts.ready.then(fit);
 
