@@ -410,3 +410,29 @@ html:has(.ck.show){overflow:hidden}
 .aiw-b{opacity:0;pointer-events:none;transition:opacity .35s}
 body.past .aiw-b{opacity:1;pointer-events:auto}
 body.ckon .aiw-b,body.zopen .aiw-b,body.menu-open .aiw-b{opacity:0!important;pointer-events:none!important}
+
+/* подвал на телефоне */
+.ft-cta .btn{white-space:nowrap}
+body.foot .sbar,body.foot .aiw-b,body.foot .aiw{display:none!important}
+@media (max-width:1000px){.ft-cta .btn{padding:16px 10px;font-size:12px;letter-spacing:.01em}.contact{padding-top:22px}#faq{padding-bottom:16px}.ft-top{padding-bottom:22px}}
+
+/* кнопки: тонкие, как в шаблоне — пилюля, одна высота, без пухлых градиентов */
+.btn{height:48px;padding:0 24px!important;border-radius:999px;font:700 12px/1 var(--tight)!important;letter-spacing:.12em!important;text-transform:uppercase;gap:10px;justify-content:center;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .35s cubic-bezier(.6,0,.2,1)}
+.btn::after{display:none!important}
+.btn:hover{transform:none}.btn:hover::before{transform:none}
+.btn.b1{background:var(--blue)!important;color:#fff;border:1px solid var(--blue);box-shadow:none!important}
+.btn.b1::before{background:#fff}.btn.b1:hover{color:#0b0e13;border-color:#fff}
+.btn.b2,.btn.bp{background:transparent!important;color:var(--fg);border:1px solid rgba(255,255,255,.28);box-shadow:none!important}
+.btn.b2::before,.btn.bp::before{background:var(--blue)}.btn.b2:hover,.btn.bp:hover{color:#fff;border-color:var(--blue)}
+.bp svg,.btn svg{color:currentColor;fill:currentColor}
+.ft-cta .btn,.ckbtns .btn,.pop .btn,.final-cta .btn{height:48px;padding:0 24px!important;font-size:12px!important}
+.ckbtns .btn{width:100%}
+@media (max-width:1000px){.ft-cta .btn{padding:0 10px!important;font-size:11.5px!important;letter-spacing:.06em!important}}
+.connect-btn{height:46px;display:inline-flex;align-items:center}
+
+/* подвал: без верхнего блока (пустота + крупный логотип + кнопки), сразу колонки */
+.ft-top{display:none!important}
+.contact{padding-top:clamp(28px,4vw,48px)}
+.ft-grid{padding-top:0}
+@media (max-width:1000px){.connect-btn{display:none!important}.contact{padding-top:26px}}

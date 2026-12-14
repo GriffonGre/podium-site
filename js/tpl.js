@@ -25,6 +25,10 @@
   var past = function () { doc.body.classList.toggle('past', scrollY > innerHeight * .9); };
   addEventListener('scroll', past, { passive: true }); past();
 
+  // ── в подвале прячем нижнюю панель и «Задать вопрос» ──
+  var ft = $('#contact');
+  if (ft && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { doc.body.classList.toggle('foot', e.isIntersecting); }); }, { threshold: .08 }).observe(ft);
+
   // ── меню (работает без GSAP) ──
   var menuBtn = $('#menuToggle'), lenis = null;
   function menu(o) {
