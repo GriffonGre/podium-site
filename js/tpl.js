@@ -54,10 +54,9 @@
 
   // ── вход героя ──
   gsap.to('.hc-word span', { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .05, delay: .2 });
-  gsap.from('.hero-video', { yPercent: 14, opacity: 0, duration: 1.2, ease: 'power3.out', delay: .1 });
   gsap.from('.hero-intro > *', { y: 24, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', delay: .5 });
   if (wide()) {
-    gsap.to('.hero-video', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+    gsap.to('.hero-bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
     gsap.to('.hero-roles', { yPercent: -40, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
   }
 
@@ -72,7 +71,7 @@
     var txt = el.textContent.trim();
     el.innerHTML = txt.split(' ').map(function (w) { return '<span style="display:inline-block;white-space:nowrap">' + w.split('').map(function (c) { return '<span class="lt">' + c + '</span>'; }).join('') + '</span>'; }).join(' ');
     var l = $$('.lt', el);
-    ScrollTrigger.create({ trigger: el, start: 'top 88%', end: 'bottom 55%', scrub: .4, onUpdate: function (s) { var c = Math.floor(s.progress * l.length); l.forEach(function (x, i) { x.classList.toggle('on', i <= c); }); } });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', end: 'top 45%', scrub: .4, onUpdate: function (s) { var c = Math.ceil(s.progress * l.length); l.forEach(function (x, i) { x.classList.toggle('on', i <= c); }); } });
   });
 
   // ── цифры ──
@@ -99,6 +98,13 @@
     gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '.work', start: 'top top', end: function () { return '+=' + dist(); }, pin: '.work-pin', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
   });
 
+  // точки под лентой роликов (телефон)
+  var wt = $('#workTrack'), wd = $('#wdots');
+  if (wt && wd) {
+    var cs = $$('.work-card', wt); wd.innerHTML = cs.map(function () { return '<i></i>'; }).join(''); var ds = $$('i', wd);
+    var upd = function () { var c = wt.scrollLeft + wt.clientWidth / 2, b = 0, bd = 1e9; cs.forEach(function (x, i) { var d = Math.abs(x.offsetLeft + x.offsetWidth / 2 - c); if (d < bd) { bd = d; b = i; } }); ds.forEach(function (d, i) { d.classList.toggle('on', i === b); }); };
+    wt.addEventListener('scroll', upd, { passive: true }); upd();
+  }
   // страховка: если что-то не успело проявиться
   setTimeout(function () { $$('.rv2').forEach(function (e) { e.classList.add('in-view'); }); }, 4500);
   addEventListener('load', function () { ScrollTrigger.refresh(); });

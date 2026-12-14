@@ -264,3 +264,45 @@ html.mo .rv2:not(.in-view){opacity:0;transform:translateY(26px)}
   .steps{grid-template-columns:1fr}.step{border-right:0}
 }
 @media (prefers-reduced-motion:reduce){.ticker-track,.ring-text,.hc-plus{animation:none}.rv2{opacity:1!important;transform:none!important;transition:none}.menu-link{opacity:1;transform:none}}
+
+/* v2: правки по мобильной версии */
+.fin-img img{height:auto;aspect-ratio:2/1;object-fit:cover}
+.crew{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center;margin-top:18px;padding:clamp(20px,3vw,34px);border:1px solid #33466e;border-radius:22px;background:linear-gradient(135deg,#1c2a4d,var(--card) 70%)}
+.crew .cn{font:700 clamp(84px,12vw,150px)/.85 var(--display);color:var(--fg)}.crew .cn i{font-style:normal;color:var(--acc)}
+.crew .cl{display:grid;gap:4px}.crew .cl b{font:700 clamp(22px,3vw,32px)/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase}.crew .cl span{color:var(--muted);font-size:14px}
+.crew ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.crew li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;line-height:1.25;color:#e3e7ed}
+.crew li svg{flex:none;width:22px;height:22px;color:var(--blue2)}
+.dots{display:none}
+@media (max-width:1000px){
+  .site-header{background:rgba(11,14,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .menu-toggle{width:44px;height:44px}
+  .crew{grid-template-columns:1fr}.crew ul{grid-template-columns:1fr 1fr}
+  .work-index{display:none}
+  .work-head{padding-bottom:22px}
+  .work-track{padding:0 20px;gap:14px;scroll-padding-left:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .work-card,.work-card.last{width:calc(100vw - 64px);max-width:340px;scroll-snap-align:center}
+  .dvb{max-height:none}
+  .work-card.last{min-height:0;align-content:center;padding:26px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s,transform .25s}
+  .dots i.on{background:var(--acc);transform:scale(1.35)}
+  .contact{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  #zayavka{padding-bottom:36px}
+  .ending{padding-block:56px 36px}
+}
+
+/* v3: видео Андрея — отдельный блок, герой без видео */
+.hero{min-height:88vh;min-height:88svh}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(11,14,19,.55) 55%,rgba(11,14,19,.85) 100%),url(brand/podium-showroom.jpg) center/cover;opacity:.9}
+.hero-center{place-items:center;padding-top:90px}
+.hero-roles{margin-bottom:0;height:clamp(110px,17vw,250px)}
+.hero-role{font-size:clamp(64px,14.5vw,230px)}
+.vid-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center;max-width:1120px;margin:0 auto}
+.vid-video{position:relative;width:100%;aspect-ratio:9/16;max-height:640px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
+.vid-video video{width:100%;height:100%;object-fit:cover}
+.vid-txt p{color:#c9d0da;font-size:clamp(15px,1.5vw,19px);max-width:46ch}
+@media (max-width:1000px){.vid-grid{grid-template-columns:1fr;justify-items:start}.vid-video{width:min(100%,300px)}.crew li{font-size:14px}.crew ul{grid-template-columns:1fr}}
+@media (max-width:700px){.hero{min-height:0}.hero-center{padding-top:96px}.hero-roles{height:clamp(56px,16vw,90px)}.hero-role{font-size:clamp(40px,12.4vw,70px)}.hero-intro{padding-bottom:34px}}
+
+.hero-bg{background:radial-gradient(60% 55% at 50% 40%,rgba(43,92,230,.22),transparent 70%),radial-gradient(40% 40% at 80% 90%,rgba(76,120,240,.12),transparent 70%)}
