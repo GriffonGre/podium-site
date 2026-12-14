@@ -294,7 +294,7 @@ html.mo .rv2:not(.in-view){opacity:0;transform:translateY(26px)}
 
 /* v3: видео Андрея — отдельный блок, герой без видео */
 .hero{min-height:88vh;min-height:88svh}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(11,14,19,.55) 55%,rgba(11,14,19,.85) 100%),url(brand/podium-showroom.jpg) center/cover;opacity:.9}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(11,14,19,.55) 55%,rgba(11,14,19,.85) 100%),url(brand/podium-showroom.jpg?v=2) center/cover;opacity:.9}
 .hero-center{place-items:center;padding-top:90px}
 .hero-roles{margin-bottom:0;height:clamp(110px,17vw,250px)}
 .hero-role{font-size:clamp(64px,14.5vw,230px)}
@@ -458,5 +458,5 @@ h1,h2,h3,.big-h{overflow-wrap:break-word;hyphens:auto;max-width:100%}
 .tc{display:flex;gap:8px}
 .tc span{display:grid;justify-items:center;gap:4px;min-width:62px;padding:10px 6px 8px;border-radius:12px;background:linear-gradient(180deg,rgba(43,92,230,.22),rgba(43,92,230,.08));border:1px solid rgba(123,156,247,.28)}
 .tc b{margin:0;padding:0;border:0;background:none;border-radius:0;font:700 26px/1 var(--display);letter-spacing:.04em;color:#fff;font-variant-numeric:tabular-nums}
-.tc small{font:600 9.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.tc small{font:600 9px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 @media (max-width:420px){.tc{gap:6px}.tc span{min-width:56px}.tc b{font-size:24px}}
