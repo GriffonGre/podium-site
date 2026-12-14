@@ -11,11 +11,10 @@
 <link rel="preload" href="fonts/Onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Oswald-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/tpl.css?v=14">
+<link rel="stylesheet" href="css/tpl.css?v=17">
 <link rel="stylesheet" href="funnel.css?v=20261214b">
 <meta name="theme-color" content="#0b0e13">
-<script type="text/javascript">if(localStorage.getItem("pp_ck")!=="no")(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");if(localStorage.getItem("pp_ck")!=="no")ym(114746719,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114746719" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
+<script type="text/javascript">window.loadYm=function(){if(window.__ymOn)return;window.__ymOn=1;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114746719,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})};try{if(localStorage.getItem("pp_ck")==="yes")loadYm()}catch(e){}</script>
 <!-- /Yandex.Metrika counter -->
 <link rel="canonical" href="https://podium-pro.ru/">
 <meta property="og:type" content="website">
@@ -196,7 +195,7 @@
   <div class="ft-bot"><small>© 2026 Подиум · * Meta признана экстремистской организацией и запрещена в РФ.</small><button class="cb-top" id="backToTop" type="button">Наверх ↑</button></div>
 </footer>
 <div class="sbar"><a class="btn b1" href="#zayavka" data-need="Маркетинг и заявки">Оставить заявку</a><a class="btn b2 sq" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a></div>
-<div class="ck" id="ck" role="dialog" aria-label="Cookie"><p>Cookie и Метрика. <a href="privacy.html">Подробнее</a></p><button class="btn b1" id="ckY" type="button">Ок</button><button class="btn b2" id="ckN" type="button">Нет</button></div>
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckt"><div class="ckb"><h3 id="ckt">Cookie и Метрика</h3><p>Мы используем cookie и Яндекс Метрику, чтобы сайт работал и мы понимали, что в нём улучшать. Подробнее в <a href="/privacy.html">политике</a>.</p><div class="ckbtns"><button class="btn b1" id="ckY" type="button">Принять</button><button class="btn bp" id="ckN" type="button">Только необходимые</button></div></div></div>
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="bx"><button class="x" id="popx" type="button" aria-label="Закрыть">×</button>
 <h3 id="popt">Разбор вашего бизнеса за&nbsp;<span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span></h3><p class="promoP">Акция до 20 декабря. Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.</p>
@@ -215,7 +214,7 @@ var hv=document.getElementById('hv'),sn=document.getElementById('snd');if(sn&&hv
 document.querySelectorAll('.dvb').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;b.classList.add('on');b.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe>';g('portfolio_play')}});
 // куки
 var ck=document.getElementById('ck'),c=L&&L.getItem('pp_ck');
-function done(v){try{L.setItem('pp_ck',v)}catch(e){}ck.classList.remove('show');document.body.classList.remove('ckon');g('cookie_'+v);setTimeout(arm,1500)}
+function done(v){try{L.setItem('pp_ck',v)}catch(e){}ck.classList.remove('show');document.body.classList.remove('ckon');if(v==='yes'&&window.loadYm)loadYm();g('cookie_'+v);setTimeout(arm,1500)}
 document.getElementById('ckY').onclick=function(){done('yes')};document.getElementById('ckN').onclick=function(){done('no')};
 if(!c){ck.classList.add('show');document.body.classList.add('ckon')}
 // всплывашка: через 35 с, при уходе курсора вверх, или на телефоне после 60% прокрутки; раз в сутки
@@ -242,7 +241,7 @@ document.addEventListener('submit',function(e){if(e.target.id==='lead-form')g('f
 var sd={};addEventListener('scroll',function(){var p=(scrollY+innerHeight)/document.documentElement.scrollHeight*100;[25,50,75,90].forEach(function(t){if(p>=t&&!sd[t]){sd[t]=1;g('scroll_'+t)}})},{passive:true});
 var vv=document.getElementById('hv');if(vv)vv.addEventListener('play',function once(){g('hero_video_play');vv.removeEventListener('play',once)});
 })();</script>
-<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="js/tpl.js?v=6" defer></script>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="js/tpl.js?v=9" defer></script>
 <script src="funnel.js?v=20261214b" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>
