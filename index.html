@@ -8,437 +8,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Маркетинговое агентство во Владивостоке: разбор от 500 ₽, СММ, обучение продаж — Подиум</title>
 <meta name="description" content="Маркетинг, который доводит до продажи: разбор бизнеса от 500 ₽, СММ, обучение отдела продаж, внедрение CRM. Владивосток, работаем по всей России.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" href="fonts/Onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Oswald-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<style>
-/* Layout: одностраничник «сцена» — графит, платиновые заголовки, синие кнопки в мессенджеры; блоки идут в порядке приоритета услуг */
-:root{
-  --bg:#101318; --bg2:#151A21; --card:#1A1F27; --line:#29303B;
-  --plat:#E3E7ED; --fg:#F2F4F7; --muted:#9AA3B2; --blue:#2B5CE6; --blue2:#7B9CF7;
-  --display:"Dela Gothic One","Onest",Impact,sans-serif;
-  --tight:"Onest",system-ui,sans-serif;
-  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.k{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
-h1,h2,h3{margin:0;text-wrap:balance}
-h2{font:400 clamp(28px,4.4vw,44px)/1.02 var(--display);letter-spacing:-.01em}
-.plat{color:var(--plat)}
-.btn{display:inline-flex;align-items:center;gap:10px;font:800 14px/1 var(--tight);letter-spacing:.03em;text-transform:uppercase;padding:16px 22px;border-radius:12px;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible{outline:2px solid var(--plat);outline-offset:3px}
-.b1{background:var(--blue);color:#fff}.b1:hover{background:#2B5CE6}
-.b2{border:1.5px solid var(--line);color:var(--fg)}.b2:hover{border-color:var(--plat)}
-.btn svg{width:18px;height:18px;flex:none}
-/* header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(16,19,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.logo{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--display);color:var(--plat)}
-.logo svg{width:28px;height:28px}
-nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
-nav a:hover{color:var(--fg)}
-.hd .btn{padding:11px 14px;font-size:12px}
-/* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 80% 110%,#22324F 0%,#141A23 55%,var(--bg) 100%)}
-.hero .in{display:grid;grid-template-columns:minmax(0,620px);gap:32px;align-items:center;padding-block:72px 84px}
-.hero h1{font:400 clamp(40px,7.4vw,84px)/.94 var(--display);letter-spacing:-.015em;margin:18px 0 22px}
-.hero p{color:#C9D0DA;font-size:18px;max-width:46ch;margin:0 0 30px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.mess{display:flex;gap:18px;margin-top:22px;color:var(--muted);font-size:14px;flex-wrap:wrap}
-.mess a{border-bottom:1px solid var(--line)}
-.mess a:hover{color:var(--fg)}
-.stage{position:relative;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:center;display:grid;place-items:center}
-.stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(76,120,240,.28),transparent)}
-.stage svg{position:relative;width:64%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-/* services */
-section{padding-block:88px}
-.sec-h{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
-.sec-h p{color:var(--muted);margin:0}
-.srv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:10px;align-content:start;min-width:0}
-.s .n{font:800 13px/1 var(--tight);color:var(--blue2);font-variant-numeric:tabular-nums}
-.s h3{font:800 21px/1.2 var(--tight);letter-spacing:-.01em}
-.s p{margin:0;color:var(--muted);font-size:15px}
-.s.main{grid-column:span 2;background:linear-gradient(135deg,#1E2A44 0%,#1A1F27 60%);border-color:#33466E}
-.s.main h3{font-size:26px}
-.badge{justify-self:start;font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);padding:6px 10px;border-radius:999px}
-/* export strip */
-.strip{background:var(--bg2);border-block:1px solid var(--line)}
-.strip .in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:36px}
-.strip p{margin:0;font:800 clamp(19px,2.4vw,26px)/1.25 var(--tight);max-width:40ch;letter-spacing:-.01em}
-.strip p span{color:var(--muted);font-weight:600}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:st}
-.st{padding-top:18px;display:grid;gap:8px}
-.st b{font:800 18px/1.25 var(--tight)}
-.st p{margin:0;color:var(--muted);font-size:15px}
-/* founder */
-.founder .in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center}
-.photo{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#1E2A44,#141A23);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;max-width:100%}
-.photo svg{width:38%;opacity:.9}
-.photo img{width:100%;height:100%;object-fit:cover}
-.founder blockquote{margin:0 0 24px;font:800 clamp(22px,3vw,30px)/1.2 var(--tight);letter-spacing:-.015em}
-.founder .nm{font:400 26px/1.1 var(--display);color:var(--plat)}
-.founder .role{color:var(--blue2);font-weight:600;margin:6px 0 18px}
-.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.facts li{padding-left:22px;position:relative;color:#C9D0DA}
-.facts li::before{content:"";position:absolute;left:0;top:.65em;width:10px;height:2px;background:var(--blue2)}
-/* final cta */
-.final{padding-block:0 96px}
-.box{background:radial-gradient(80% 120% at 100% 100%,#22324F,#1A1F27 60%);border:1px solid #33466E;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;gap:22px}
-.box h2{max-width:18ch}
-.box p{color:#C9D0DA;margin:0;max-width:52ch}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px}
-/* added blocks */
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.who div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:700 16px/1.3 var(--tight);min-width:0}
-.who div small{display:block;font:400 14px/1.45 var(--body);color:var(--muted);margin-top:6px}
-.pain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.pain div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line)}
-.pain div i{font-style:normal;font:800 15px/1.5 var(--tight);color:#FF6B57}
-.pain div b{display:block;font:800 17px/1.3 var(--tight);margin-bottom:4px}
-.pain div span{color:var(--muted);font-size:15px}
-.crm{background:var(--bg2);border-block:1px solid var(--line)}
-.crm .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.path{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-.path span{font:700 13px/1 var(--tight);padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.path span:not(:last-child)::after{content:" →";color:var(--blue2)}
-.feat{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.feat li{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:4px}
-.feat li b{font:800 17px/1.3 var(--tight)}
-.feat li span{color:var(--muted);font-size:15px}
-.exp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.es{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:8px;align-content:start;min-width:0}
-.es i{font:800 13px/1 var(--tight);font-style:normal;color:var(--blue2)}
-.es b{font:800 18px/1.25 var(--tight)}
-.es p{margin:0;color:var(--muted);font-size:14.5px}
-.guar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.guar div{border:1.5px solid var(--blue);border-radius:16px;padding:20px 22px;font:800 17px/1.3 var(--tight);background:linear-gradient(160deg,#1C2840,var(--card))}
-.guar small{display:block;margin-top:6px;font:400 14px/1.5 var(--body);color:var(--muted)}
-.extra{margin-top:28px;display:grid;gap:12px}
-.extra h3{font:800 19px/1.2 var(--tight)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14.5px;background:var(--bg2)}
-.extra p{margin:0;color:var(--muted);font-size:14px}
-.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start;min-width:0}
-.pc.big{padding:28px;background:linear-gradient(160deg,#1E2737,var(--card) 60%)}
-.pc .t{font:800 12px/1 var(--tight);text-transform:uppercase;letter-spacing:.08em;color:var(--blue2)}
-.pc b{font:800 18px/1.2 var(--tight);letter-spacing:-.01em}
-.pc.big b{font:400 clamp(22px,2.6vw,28px)/1.1 var(--display);color:var(--plat)}
-.pc small{color:var(--muted);font-size:14px;line-height:1.5}
-.pc a{font:800 12.5px/1 var(--tight);text-transform:uppercase;letter-spacing:.04em;color:var(--blue2);margin-top:6px}
-.pc a:hover{color:var(--fg)}
-.price-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.price-cta span{color:var(--muted);font-size:14px}
-.club .box{background:radial-gradient(90% 120% at 0% 0%,#2A3550,#1A1F27 60%)}
-.faq{display:grid;gap:0;max-width:820px}
-.faq details{border-top:1px solid var(--line);padding:18px 0}
-.faq summary{cursor:pointer;font:800 18px/1.3 var(--tight);list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::after{content:"+";color:var(--blue2);font-size:22px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{color:var(--muted);margin:10px 0 0;max-width:68ch}
-/* motion & visuals */
-.stage{overflow:visible}
-.stage::before{display:none}
-.stage .beam{position:absolute;top:-30%;width:46%;height:120%;background:conic-gradient(from 180deg at 50% 0%,transparent 158deg,rgba(186,205,255,.30) 172deg,rgba(255,255,255,.55) 180deg,rgba(186,205,255,.30) 188deg,transparent 202deg);filter:blur(3px);transform-origin:50% 0;mix-blend-mode:screen;pointer-events:none}
-.stage .bl{left:0;transform:rotate(-14deg);animation:swingL 7s ease-in-out infinite}
-.stage .br{right:0;transform:rotate(14deg);animation:swingR 8s ease-in-out infinite}
-@keyframes swingL{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-6deg)}}
-@keyframes swingR{0%,100%{transform:rotate(16deg)}50%{transform:rotate(7deg)}}
-.stage .floor{position:absolute;left:-10%;right:-10%;bottom:2%;height:34%;background:radial-gradient(50% 60% at 50% 30%,rgba(76,120,240,.45),transparent 70%) 0 1px,transparent 1px 34px) 0 1px,transparent 1px 22px);transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(60% 80% at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(60% 80% at 50% 40%,#000,transparent 75%)}
-.stage .mk{position:relative;width:62%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(120,150,255,.18))}
-.stage .mk svg{width:100%;display:block;filter:none}
-.stage .shine{animation:shine 4.5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes shine{0%,55%{transform:translateX(-140px)}85%,100%{transform:translateX(160px)}}
-.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden}
-.ticker .tr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;padding-block:16px;animation:none}.ticker span:last-child::after{display:none}
-.ticker span{font:400 18px/1 var(--display);color:var(--plat);padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
-.ticker span::after{content:"";width:8px;height:8px;background:var(--blue2);border-radius:2px;transform:rotate(45deg)}
-@media (max-width:700px){.ticker .tr{padding:14px 12px;gap:10px 16px}.ticker span{font-size:13px;padding-inline:0;gap:0}.ticker span::after{display:none}}
-
-.mock{margin-top:30px;background:#0E1218;border:1px solid #33466E;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);max-width:100%}
-.mock .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
-.mock .bar i{width:9px;height:9px;border-radius:50%;background:#2A313C}
-.mock .bar em{font-style:normal;margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
-.mock .body{padding:16px;display:grid;gap:12px}
-.mock .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:8px}
-.mock .row span{color:var(--muted)}
-.mock .row b{font-weight:600;text-align:right}
-.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.pipe div{height:6px;border-radius:3px;background:#232A35;position:relative;overflow:hidden}
-.pipe div::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;animation:fill 6s ease-in-out infinite}
-.pipe div:nth-child(2)::after{animation-delay:.6s}.pipe div:nth-child(3)::after{animation-delay:1.2s}.pipe div:nth-child(4)::after{animation-delay:1.8s}.pipe div:nth-child(5)::after{animation-delay:2.4s}
-@keyframes fill{0%{transform:scaleX(0)}15%,80%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-.pipe-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:10.5px;color:var(--muted)}
-.toast{display:flex;align-items:center;gap:10px;background:#16203A;border:1px solid #33466E;border-radius:10px;padding:10px 12px;font-size:13px;animation:pop 6s ease-in-out infinite}
-.toast b{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.15);flex:none}
-@keyframes pop{0%,10%{transform:translateY(6px);opacity:.6}20%,90%{transform:none;opacity:1}100%{opacity:.6}}
-.h-sweep{color:var(--fg)}
-@keyframes sweep{to{background-position:-250% 0}}
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-/* photos */
-.hero{background:linear-gradient(90deg,var(--bg) 0%,rgba(16,19,24,.85) 30%,rgba(16,19,24,0) 58%),linear-gradient(0deg,var(--bg) 0%,transparent 25%),url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=1920&q=70&auto=format&fit=crop") 70% 75%/cover no-repeat,#0c0f14}
-.hero .in{min-height:640px}
-.hero .stage .floor,.hero .stage .mk{display:none}
-.hero .stage{position:absolute;inset:0;max-width:none;aspect-ratio:auto;pointer-events:none}
-.hero .stage .beam{top:-20%;height:110%;width:30%}
-.hero .stage .bl{left:48%}.hero .stage .br{right:4%}
-.hero .in{position:relative;z-index:1}
-.band{position:relative;min-height:440px;display:grid;align-items:end;background:linear-gradient(0deg,var(--bg) 0%,rgba(16,19,24,.2) 45%,var(--bg) 100%),url("brand/podium-first.jpg") center 55%/cover no-repeat,#0c0f14;border-block:1px solid var(--line)}
-.fin .finbox{background:linear-gradient(180deg,rgba(16,19,24,.88) 0%,rgba(16,19,24,.72) 60%,rgba(16,19,24,.92) 100%),url("brand/podium-group.jpg") center bottom/cover no-repeat}
-.band .in{padding-block:64px}
-@media (max-width:700px){.band{min-height:520px;align-items:start;background-position:70% 100%}.band .in{padding-block:40px}.band p{font-size:clamp(30px,9vw,44px)}}
-.band p{margin:0;font:400 clamp(30px,5vw,58px)/1 var(--display);max-width:16ch}
-.club .box{background:linear-gradient(90deg,rgba(16,19,24,.94) 0%,rgba(16,19,24,.75) 55%,rgba(16,19,24,.35) 100%),url("https://images.unsplash.com/photo-1626621394541-b9a48e35a95d?w=1600&q=70&auto=format&fit=crop") center/cover no-repeat,#1A1F27}
-#contact .box{background:linear-gradient(90deg,rgba(16,19,24,.95) 0%,rgba(16,19,24,.7) 60%,rgba(16,19,24,.3) 100%),url("https://images.unsplash.com/photo-1645400379459-f6fd3d963fd4?w=1600&q=70&auto=format&fit=crop") right center/cover no-repeat,#1A1F27}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.vs>div{border-radius:18px;padding:28px;border:1px solid var(--line);min-width:0}
-.vs .them{background:var(--card)}
-.vs .us{background:linear-gradient(135deg,#1E2A44,#1A1F27 70%);border-color:#33466E}
-.vs h3{font:800 20px/1.2 var(--tight);margin:0 0 16px}
-.vs .them h3{color:var(--muted)}
-.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.vs li{padding-left:28px;position:relative;font-size:15.5px}
-.vs .them li{color:var(--muted)}
-.vs .them li::before{content:"×";position:absolute;left:4px;top:-1px;color:#FF6B57;font-weight:800}
-.vs .us li::before{content:"✓";position:absolute;left:2px;top:-1px;color:var(--blue2);font-weight:800}
-.vs-lead{font:800 clamp(20px,2.6vw,26px)/1.3 var(--tight);max-width:40ch;margin:0 0 28px;letter-spacing:-.01em}
-.hot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
-.hot blockquote{margin:0;padding:26px 28px;border-radius:18px;background:linear-gradient(135deg,#2A1418,#1A1F27 70%);border:1px solid #5A2A30;font:800 clamp(19px,2.2vw,24px)/1.3 var(--tight);letter-spacing:-.01em}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
-.rules div{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:6px;align-content:start;min-width:0}
-.rules i{font:800 13px/1 var(--tight);font-style:normal;color:var(--blue2)}
-.rules b{font:800 18px/1.25 var(--tight)}
-.rules span{color:var(--muted);font-size:15px}
-@media (max-width:900px){.hot,.rules{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.vs{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.hero{background:linear-gradient(0deg,var(--bg) 8%,rgba(16,19,24,.75) 55%,rgba(16,19,24,.35) 100%),url("brand/podium-showroom.jpg") 60% 30%/cover no-repeat,#0c0f14}.hero .in{min-height:0;padding-top:260px}.hero .stage{display:none}.band{min-height:320px}}
-@media (max-width:900px){.vids{grid-template-columns:minmax(0,1fr)}.stage .mk{width:58%}}
-@media (prefers-reduced-motion:reduce){.stage .beam,.stage .mk,.stage .shine,.ticker .tr,.pipe div::after,.toast,.h-sweep{animation:none}.pipe div::after{transform:scaleX(1)}}
-@media (max-width:900px){
-  .who,.pain{grid-template-columns:minmax(0,1fr)}
-  .price{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .pc{padding:18px}.pc.big{padding:22px;grid-column:span 2}
-  .pc b{font-size:16px}
-  .crm .in{grid-template-columns:minmax(0,1fr);gap:28px}
-}
-@media (max-width:900px){
-  .s[style]{grid-column:auto!important}
-  nav{display:none}
-  .hero .in{grid-template-columns:minmax(0,1fr);padding-block:48px 56px}
-  .stage{max-width:240px;order:-1;justify-self:start}
-  .srv,.steps,.exp-steps,.guar{grid-template-columns:minmax(0,1fr)}
-  .s.main{grid-column:auto}
-  .founder .in{grid-template-columns:minmax(0,1fr);gap:28px}
-  .photo{max-width:280px}
-  section{padding-block:64px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-/* polish v11 */
-.rail{overflow:hidden;padding-block:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.rt{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;animation:none}
-
-.car{width:360px;aspect-ratio:3/2;border-radius:18px;background:#1A1F27 center/cover no-repeat;border:1px solid var(--line);flex:none}
-h2{color:var(--fg)}
-.sec-h .k{color:var(--blue2)}
-a[class*="btn"]{transition:transform .2s,box-shadow .2s}
-a[class*="btn"]:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.who>div,.svc>*,.st,.q,blockquote{transition:transform .25s,border-color .25s,box-shadow .25s}
-.who>div:hover,.svc>*:hover,.st:hover{transform:translateY(-3px);border-color:rgba(76,120,240,.55);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.rv.on{opacity:1;transform:none}
-@media (max-width:900px){.car{width:250px}}
-@media (prefers-reduced-motion:reduce){.rt{animation:none}.rv{opacity:1;transform:none;transition:none}}
-/* perf */
-.stage .mk,.stage .beam,.ticker .tr,.rt{will-change:transform}
-.h-sweep{animation-iteration-count:2!important}
-.paused,.paused *,.paused *::after{animation-play-state:paused!important}
-main>section:not(.hero):not(.phero),main>.band{content-visibility:auto;contain-intrinsic-size:auto 700px}
-@media (max-width:900px){header{backdrop-filter:none;background:rgba(16,19,24,.97)}.stage .beam{animation:none}}
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:170px;padding:24px 24px 52px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
-.tile.wide{grid-column:span 2;background:radial-gradient(ellipse 80% 120% at 100% 0%,rgba(43,92,230,.28),transparent 60%),var(--card);border-color:#33466E}
-.tile b{font:800 20px/1.15 var(--tight)}
-.tile span{color:var(--muted);font-size:14.5px;line-height:1.5}
-.tile i{position:absolute;left:24px;bottom:20px;font-style:normal;font:800 18px/1 var(--tight);color:var(--blue2);transition:transform .25s}
-.tile:hover{transform:translateY(-3px);border-color:rgba(76,120,240,.6);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.tile:hover i{transform:translateX(6px)}
-@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:0;padding:18px 16px 44px}.tile.wide{grid-column:1/-1}.tile b{font-size:17px}.tile span{font-size:13.5px}.tile i{left:16px;bottom:16px}}
-/* subpages */
-.phero{position:relative;overflow:hidden}
-.phero .wm{position:absolute;right:max(20px,calc(50% - 560px));top:50%;width:min(320px,30vw);transform:translateY(-50%);opacity:.07;pointer-events:none}
-.ask{padding-block:8px 56px}
-.askbox{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:18px;border:1px solid #33466E;background:linear-gradient(90deg,rgba(43,92,230,.16),transparent 70%),var(--card)}
-.askbox b{display:block;font:800 20px/1.2 var(--tight);margin-bottom:4px}
-.askbox span{color:var(--muted)}
-.strip+#contact{padding-top:64px}
-@media (max-width:900px){.phero .wm{display:none}.askbox{padding:20px}.askbox .btn{width:100%;justify-content:center}.strip+#contact{padding-top:40px}}
-/* multipage tabs */
-nav a.on{color:var(--fg);box-shadow:inset 0 -2px 0 var(--blue2);padding-bottom:4px}
-.tabs{display:none}
-@media (max-width:900px){.tabs{display:block;border-top:1px solid var(--line)}.tabs .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:8px}.tabs .in::-webkit-scrollbar{display:none}.tabs a{flex:none;font-size:13.5px;padding:7px 12px;border-radius:999px;color:#C9D0DA;background:var(--card);border:1px solid var(--line)}.tabs a.on{background:var(--blue);border-color:var(--blue);color:#fff}}
-.phero{padding-block:72px 24px;background:radial-gradient(ellipse 60% 80% at 85% 0%,rgba(43,92,230,.22),transparent 70%)}
-.phero .k{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--blue2);margin-bottom:14px}
-.phero h1{font:400 clamp(34px,6vw,64px)/1 var(--display);margin:0 0 18px;max-width:18ch}
-.phero p{max-width:60ch;color:#E6EAF0;margin:0 0 24px;font-size:17px}
-.phero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.more{display:inline-flex;gap:6px;margin-top:14px;font:700 13px/1 var(--tight);text-transform:uppercase;letter-spacing:.05em;color:var(--blue2)}
-.srv a.s{display:block;color:inherit}
-.srv a.s:hover{border-color:rgba(76,120,240,.55)}
-.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cards2 .c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.cards2 .c h3,.cards2 .c h2{font:800 22px/1.15 var(--tight);margin:0 0 12px}
-.cards2 .c ul{margin:0;padding-left:18px;color:#C9D0DA}
-.cards2 .c li{margin-bottom:6px}
-@media (max-width:900px){.cards2{grid-template-columns:minmax(0,1fr)}.phero{padding-block:44px 8px}}
-.duo{display:inline-flex;align-items:center;gap:6px;margin:4px 0 14px;padding:6px 12px;border:1px solid var(--blue2);border-radius:999px;color:var(--blue2);font-size:13px;font-weight:600;text-decoration:none}.duo b{color:#fff}.duo:hover{background:rgba(255,255,255,.06)}
-
-/* ===== v13.12: одностраничник ===== */
-.hvid{position:relative;justify-self:end;width:min(300px,100%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03);background:#0c0f14}
-.hvid video{width:100%;height:100%;object-fit:cover;display:block}
-.hvid .snd{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:8px 12px;font:700 12px/1 var(--tight);color:#fff;background:rgba(16,19,24,.7);backdrop-filter:blur(8px);cursor:pointer}
-.hvid .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);display:grid;gap:2px}
-.hvid .cap b{font:800 16px/1.2 var(--tight)}.hvid .cap span{font-size:12.5px;color:#C9D0DA}
-.hero .in{grid-template-columns:minmax(0,1fr)}
-@media (min-width:1000px){.hero .in{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.hvid{align-self:center;margin-right:2vw}}
-@media (max-width:999px){.hvid{order:-1;justify-self:start;width:min(190px,50vw)}.hero .in{padding-top:28px}}
-.timer{margin-top:16px;font-size:14px;color:#C9D0DA}.timer b{display:inline-block;margin-left:4px;padding:4px 10px;border-radius:8px;background:rgba(43,92,230,.2);border:1px solid rgba(123,156,247,.4);color:#fff;font:800 14px/1.2 var(--tight);font-variant-numeric:tabular-nums}
-.trust{padding:0}.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-bottom:1px solid var(--line)}
-.trust li{display:grid;gap:2px}.trust b{font:400 22px/1.1 var(--display);color:var(--plat)}.trust span{font-size:13.5px;color:var(--muted);line-height:1.4}
-@media (max-width:760px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust b{font-size:18px}}
-.how{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.how li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px dashed #33466E;color:#C9D0DA;font-size:14px;line-height:1.35}
-.how b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--blue);color:#fff;font:800 14px/1 var(--tight)}
-@media (max-width:760px){.how{grid-template-columns:1fr}}
-.dvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
-.dv{display:grid;gap:4px;align-content:start}.dv b{font:800 16px/1.25 var(--tight);margin-top:8px}.dv small{color:var(--muted);font-size:13px}
-.dvb{position:relative;aspect-ratio:9/16;max-height:500px;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;background:radial-gradient(120% 80% at 30% 0%,#223259,#151A21);transition:transform .2s,border-color .2s}
-.dvb:hover{transform:translateY(-4px);border-color:#4C78F0}
-.dvb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dvb .pl{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#2B5CE6;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.dvb .pl::after{content:"";position:absolute;left:25px;top:19px;border-left:17px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
-.dvb .du{position:absolute;top:12px;right:12px;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
-.dvb.on{cursor:default}.dvb.on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:760px){.dvs{grid-template-columns:minmax(0,1fr);max-width:340px}}
-.andr{padding-top:0}.andr .in{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center}
-.andr .ap{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;perspective:1100px;background:#E9EBEE;background-image:linear-gradient(rgba(60,70,90,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(60,70,90,.12) 1px,transparent 1px);background-size:34px 34px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.andr .ap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(0deg,#101318 0,#101318 24%,transparent);clip-path:polygon(0 38%,6% 20%,14% 44%,24% 18%,33% 40%,45% 14%,55% 38%,66% 18%,77% 42%,88% 20%,100% 36%,100% 100%,0 100%)}
-.andr .shape{position:absolute;left:50%;top:50%;width:74%;aspect-ratio:1;transform:translate(-50%,-44%);background:#E5322D;clip-path:polygon(50% 0,62% 8%,78% 4%,86% 18%,100% 26%,96% 42%,100% 58%,90% 70%,88% 86%,72% 90%,58% 100%,44% 92%,26% 94%,16% 80%,2% 70%,6% 52%,0 36%,12% 24%,18% 8%,36% 10%)}
-.andr .fig{position:absolute;inset:4% 6% 0;display:grid;place-items:end center;transform-style:preserve-3d;animation:spin 9s ease-in-out infinite}
-.andr .fig img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
-@keyframes spin{0%,100%{transform:rotateY(-34deg)}50%{transform:rotateY(34deg)}}
-.andr .at h2{margin:10px 0 8px}.andr .role{color:var(--blue2);font-weight:600;margin:0 0 16px}
-.andr .at p{color:#C9D0DA;max-width:54ch;margin:0 0 16px}
-.andr .facts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;color:#C9D0DA}
-.andr .facts li{padding-left:22px;position:relative}.andr .facts li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--blue)}
-@media (max-width:900px){.andr .in{grid-template-columns:minmax(0,1fr);gap:28px}.andr .ap{max-width:380px}}
-@media (prefers-reduced-motion:reduce){.andr .fig{animation:none}}
-/* cookies + popup */
-.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:760px;margin:0 auto;display:none;gap:12px 18px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(21,26,33,.97);border:1px solid #33466E;box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:13.5px;color:#C9D0DA}
-.ck.show{display:flex}.ck p{margin:0;flex:1 1 280px}.ck a{color:var(--blue2);text-decoration:underline}.ck .btn{padding:11px 16px;font-size:12px}
-.pop{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:rgba(6,8,12,.72);backdrop-filter:blur(4px)}
-.pop.show{display:grid}.pop .bx{position:relative;width:min(440px,100%);padding:28px 24px 24px;border-radius:22px;background:linear-gradient(180deg,#1C2330,#151A21);border:1px solid #33466E;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.pop h3{font:400 26px/1.05 var(--display);margin:0 0 10px}.pop p{margin:0 0 18px;color:#C9D0DA;font-size:15px}.pop .x{position:absolute;top:10px;right:12px;border:0;background:none;color:#9AA3B2;font-size:22px;cursor:pointer}
-.pop .btn{width:100%;justify-content:center;margin-bottom:10px}.pop .sm{font-size:12px;color:#8F96A1;text-align:center;margin:4px 0 0}
-
-/* ===== фикс мобильной версии ===== */
-.hvw{justify-self:end;width:min(300px,100%);display:grid;gap:10px}
-.hvw .hvid{width:100%;justify-self:auto;margin:0}
-.hvw .cap{position:static;padding:0;background:none;display:grid;gap:2px}
-.hvw .cap b{font:800 15px/1.2 var(--tight)}.hvw .cap span{font-size:13px;color:#9AA3B2}
-@media (max-width:999px){.hvw{order:0;justify-self:stretch;width:100%;max-width:420px}.hvid{width:100%!important;aspect-ratio:9/14}.hero .in{padding-top:28px}.hero .stage{display:none}}
-.andr .ap{aspect-ratio:3/4;background:#151A21;perspective:none;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.andr .ap::after{display:none}.andr .ap img{width:100%;height:100%;object-fit:cover;display:block}
-.ck{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:14px 14px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:8px 10px;font-size:12px;line-height:1.35;z-index:90}
-.ck p{flex:1 1 100%}.ck .btn{padding:10px 14px;font-size:11px;flex:1 1 0;justify-content:center}
-@media (min-width:760px){.ck{left:50%;right:auto;transform:translateX(-50%);width:min(760px,96vw);bottom:12px;border-radius:16px;font-size:13.5px}.ck p{flex:1 1 280px}.ck .btn{flex:none}}
-body.ckon .aiw-b,body.ckon .sbar{display:none!important}
-
-/* ===== спокойный дорогой вид: без анимаций и лишнего фона ===== */
-.hero h1 .h-sweep,.h-sweep{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit}
-.reveal,.rv,[data-reveal]{opacity:1!important;transform:none!important}
-@media (max-width:999px){
- .hero{padding:0!important;background:linear-gradient(180deg,#141A23 0%,var(--bg) 100%)!important}
- main>section{padding-top:0}
- .hero::before,.hero::after,.hero .stage,.scrollhint{display:none!important}
- .hero .in{padding-block:32px 40px!important;min-height:0!important}
- .hero .k{font-size:11px;letter-spacing:.14em}
- .hero h1{font-size:clamp(36px,10.5vw,52px)!important;line-height:1!important;margin:14px 0 16px!important}
- .hero p{font-size:16px;margin:0 0 22px}
- .hero .cta{display:grid;gap:10px}.hero .cta .btn{justify-content:center;width:100%}
- .band{background:var(--bg2)!important;min-height:0!important}.band .in{padding-block:56px}
- .fin .finbox{background:var(--card)!important}
- section{padding-block:56px!important}
- .hvid{box-shadow:none;border-radius:18px}
-}
-.timer b{background:none;border-color:#33466E}
-.hvid{box-shadow:0 20px 50px rgba(0,0,0,.45)}
-
-/* ===== плавные анимации (появление при прокрутке) ===== */
-.lock{display:inline-flex;align-items:center;gap:16px;margin:26px 0 0;padding:12px 18px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);order:10}
-.lock span{display:grid;gap:3px;font:400 17px/1 var(--display);color:var(--plat);letter-spacing:.01em}
-.lock i{font:600 10px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#8FA6E8;font-style:normal}
-.lock em{width:1px;height:30px;background:linear-gradient(180deg,transparent,#7B9CF7,transparent)}
-.lock:hover span{color:#fff}
-.hero .lock{align-self:flex-start}
-.rv2{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1)!important}
-.rv2.in-view{opacity:1}
-@media (prefers-reduced-motion:reduce){.rv2{opacity:1;transform:none;transition:none!important}}
-.tile,.fincards>div,.dvb,.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,box-shadow .35s!important}
-@media (hover:hover){.tile:hover,.fincards>div:hover{transform:translateY(-4px);border-color:#4C78F0;box-shadow:0 18px 40px rgba(0,0,0,.35)}}
-.hvid video{animation:none}
-
-/* ===== многослойный фон ===== */
-.hero{isolation:isolate}
-.lay{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.lay>*{position:absolute;will-change:transform;transform:translate3d(0,0,0)}
-.l0{inset:-4%;background:url("brand/podium-showroom.jpg") 70% 40%/cover no-repeat;opacity:.55}
-.l1{inset:0;background:radial-gradient(60% 55% at 78% 62%,rgba(60,110,255,.38),transparent 70%),radial-gradient(40% 40% at 12% 10%,rgba(60,110,255,.12),transparent 70%)}
-.l2{right:max(27vw,330px);bottom:-1%;width:min(30vw,420px);height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));opacity:.95}
-.l3{left:0;right:0;bottom:0;height:34%;background:linear-gradient(0deg,var(--bg),transparent)}
-.grain{inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-@media (min-width:1000px){.hero{background:var(--bg)!important}.hero::before{display:none!important}.hvid{box-shadow:0 30px 80px rgba(0,0,0,.6)}}
-@media (max-width:999px){.l0{opacity:.4;background-position:60% 20%}.l2{width:46vw;right:-8vw;top:44px;bottom:auto;opacity:.26;filter:none}.l3{height:50%}
- .hero{background:var(--bg)!important}}
-.mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:14px 0}
-.mt{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite!important;will-change:transform}
-.mt span{font:400 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#6F7A8C;white-space:nowrap}
-.mt span:nth-child(7n+6){color:#7B9CF7}
-@keyframes mq{to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.mt{animation:none!important}}
-.tilt{transform-style:preserve-3d;will-change:transform}
-
-/* ===== минимализм ===== */
-.cbar{display:grid;gap:18px;justify-items:start;padding:36px 0}
-.cbar h2{font-size:clamp(26px,5vw,40px)}
-.ics{display:flex;gap:10px}.ics a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);transition:color .2s,border-color .2s}.ics a:hover{color:#fff;border-color:#4C78F0}
-footer .fcol2{display:grid;gap:12px;padding-block:28px;font-size:13px;color:#8F96A1}
-footer .fcol2 a{color:#B6BDC9}.footer .soc{display:flex}
-.soc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soc a{padding:7px 12px;border:1px solid var(--line);border-radius:99px;font:700 12px/1 var(--tight)}
-footer small{font-size:11px;color:#6F7A8C}
-.ck{flex-wrap:nowrap!important;align-items:center;gap:8px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}
-.ck p{flex:1 1 auto!important;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck .btn{flex:none!important;padding:9px 14px!important;font-size:11px!important}
-
-.wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}.wd>span{display:inline-block;will-change:transform}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
-html{scroll-behavior:auto}
-.mt{animation:none!important}.hero .in>div:first-child>*,.hcard,.hvw{animation:none!important}
-</style>
-
-<!-- Yandex.Metrika counter -->
+<link rel="stylesheet" href="css/tpl.css?v=1">
+<link rel="stylesheet" href="funnel.css?v=20261214b">
+<meta name="theme-color" content="#0b0e13">
 <script type="text/javascript">if(localStorage.getItem("pp_ck")!=="no")(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");if(localStorage.getItem("pp_ck")!=="no")ym(114746719,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114746719" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -457,111 +32,129 @@ html{scroll-behavior:auto}
 <link rel="stylesheet" href="desk.css">
 <!-- Сюда вставить метатеги подтверждения Яндекс Вебмастера и Google Search Console -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://podium-pro.ru/#org","name":"Подиум","url":"https://podium-pro.ru/","logo":"https://podium-pro.ru/og.png","email":"info@podium-pro.ru","telephone":"+7-924-254-43-59","slogan":"Поможем продать ваш продукт","parentOrganization":{"@type":"Organization","name":"Finessim Group","url":"https://finessimgroup.ru/"},"sameAs":["https://finessimgroup.ru/","https://t.me/podium_vl","https://www.youtube.com/@podium_pro","https://vk.com/podium_pro","https://dzen.ru/podium_pro"]},{"@type":"ProfessionalService","name":"Подиум — маркетинговое агентство и IT-отдел","url":"https://podium-pro.ru/","telephone":"+7-924-254-43-59","email":"info@podium-pro.ru","areaServed":["RU"],"address":{"@type":"PostalAddress","addressLocality":"Владивосток","addressCountry":"RU"},"parentOrganization":{"@id":"https://podium-pro.ru/#org"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг для стартапов"}},{"@type":"Offer","price":"1499","priceCurrency":"RUB","itemOffered":{"@type":"Service","name":"Разбор проекта с рекомендациями"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Настройка нейросетей под бизнес"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Плагины, моды и доработки"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Маркетинг и реклама"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"СММ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Видео, рилсы и нейромультики"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Автоматизация бизнеса: CRM, чат-боты, ИИ"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение отдела продаж и РОПа"}}]}}]}</script>
-<script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Работаете со стартапами и вайбкодерами?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это наш главный фокус. Вы сделали продукт, хоть на нейросетях за выходные, а мы помогаем найти покупателей, упаковать предложение и начать продавать."}}, {"@type": "Question", "name": "С какими городами работаете?", "acceptedAnswer": {"@type": "Answer", "text": "С бизнесом по всей России и СНГ. Всё, кроме съёмок, делаем онлайн."}}, {"@type": "Question", "name": "Вы работаете только с автобизнесом?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Маркетинг, видео и автоматизацию делаем для любого бизнеса. Автобизнес — наша специализация: там у нас больше всего опыта и свои кейсы."}}, {"@type": "Question", "name": "Можно взять только одну услугу?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Можно начать с маркетинга, CRM или обучения, а остальное подключить позже."}}, {"@type": "Question", "name": "Что такое автоматизация и зачем она мне?", "acceptedAnswer": {"@type": "Answer", "text": "Это когда рутину делает компьютер: заявки сами собираются в одном месте, бот отвечает клиенту ночью, ИИ находит новых клиентов и собирает базу для продаж. Сотрудники тратят время на продажи, а не на переписку и таблицы."}}, {"@type": "Question", "name": "Чем ваша CRM для автобизнеса отличается от Битрикс24 или amoCRM?", "acceptedAnswer": {"@type": "Answer", "text": "Её создавали с нуля под автобизнес: расчёт авто, договор, доставка и выдача уже заложены в систему. Не нужно месяцами настраивать универсальную CRM через интегратора."}}, {"@type": "Question", "name": "Что значит «доступ к экспортным компаниям»?", "acceptedAnswer": {"@type": "Answer", "text": "Если мы ведём ваш маркетинг, вы получаете доступ к экспортным компаниям с выгодными условиями. Подробности расскажем в личке."}}, {"@type": "Question", "name": "Делаете анимацию и нейромультики?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Делаем продающие ИИ-мультики на 15–60 секунд в любом стиле: для Reels, Shorts, VK Клипов, сайта и рекламы, без съёмок и актёров. Заказать ИИ-мультик в боте"}}, {"@type": "Question", "name": "Делаете сайты?", "acceptedAnswer": {"@type": "Answer", "text": "Да 🙂 Сайт для продаж от 30 000 ₽: понятная воронка, анимации, квиз, чат и интеграции, чтобы заявки сразу падали вам в Telegram и CRM. Обсудить сайт"}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость считаем под вашу задачу: направления, объём и сроки. Оставьте заявку или напишите в Telegram, и мы пришлём расчёт в личные сообщения. Экспорт и брокер — только для бизнеса."}}]}]}</script>
+<script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Разборы стоят 500 ₽ (акция до 20 декабря, потом 999 ₽), 1 499 ₽ и 4 999 ₽. Остальное считаем под вашу задачу: оставьте заявку или напишите в Telegram, и мы пришлём расчёт в личные сообщения."}}, {"@type": "Question", "name": "Можно взять только одну услугу?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Можно начать с разбора, маркетинга, СММ или обучения, а остальное подключить позже."}}, {"@type": "Question", "name": "С какими городами работаете?", "acceptedAnswer": {"@type": "Answer", "text": "По всей России. Всё, кроме съёмок, делаем онлайн."}}]}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D9DEE6"/><stop offset="1" stop-color="#8E97A6"/></linearGradient>
   <path id="one" fill-rule="evenodd" d="M6 100V22C6 12 12 6 22 6H78C88 6 94 12 94 22V100H62V30H47L30 41V55L42 47V100Z"/>
-  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></symbol>
 </defs></svg>
-
-<header><div class="in hd">
-  <a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a>
-  <nav class="mnav" aria-label="Разделы"><div class="dd"><a href="#razbor">Разборы</a></div><div class="dd"><a href="#uslugi">Маркетинг</a></div><div class="dd"><a href="#uslugi">СММ</a></div><div class="dd"><a href="#uslugi">Обучение</a></div><div class="dd"><a href="#andrey">Команда</a></div></nav>
-  <div class="hdr-r"><a class="btn b1 hz" href="#zayavka">Оставить заявку</a><button class="burger" type="button" aria-controls="menu" aria-expanded="false"><i><b></b><b></b><b></b></i>Меню</button></div>
-</div></header>
-<div class="ovl" id="menu" hidden><div class="in">
-  <div class="ovl-top"><a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a><button class="ovl-x" type="button">Закрыть ✕</button></div>
-  <div class="big"><div class="bt"><a class="bn" href="#razbor">Разборы</a><p class="bs">от 500 ₽: живой человек смотрит ваш бизнес.</p></div><div class="bt"><a class="bn" href="#uslugi">Маркетинг</a><p class="bs">Реклама и воронка, которые приводят покупателей.</p></div><div class="bt"><a class="bn" href="#uslugi">СММ</a><p class="bs">Telegram, ВКонтакте и контент, который продаёт.</p></div><div class="bt"><a class="bn" href="#uslugi">Обучение</a><p class="bs">Менеджеры и РОП: скрипты, возражения, планы, воронка.</p></div><div class="bt"><a class="bn" href="#andrey">Команда</a><p class="bs">Георгий и Андрей Мироненко.</p></div><div class="bt"><a class="bn" href="#zayavka">Узнать стоимость</a><p class="bs">Посчитаем под вашу задачу и пришлём в личные сообщения.</p></div></div>
-  <div class="ovl-cta"><a class="btn b1" href="#zayavka">Оставить заявку</a><a class="btn b2" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener">Написать в Telegram</a></div>
-  <div class="ovl-foot"><a href="tel:+79242544359">+7 924 254-43-59</a><a href="https://t.me/podium_vl" target="_blank" rel="noopener">Канал «Подиум»</a><a href="club.html">Подиум Клуб</a></div>
-</div></div>
-</div>
+<header class="site-header">
+  <div style="display:flex;align-items:center"><a class="logo" href="./" aria-label="Подиум"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#one" fill="url(#pl)"/></svg>ПОДИУМ</a><span class="online-pill"><span class="online-dot"></span>на связи</span></div>
+  <div class="header-right"><a class="connect-btn" href="#zayavka" data-need="Бесплатный разбор за 15 минут"><span>Бесплатный разбор</span></a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menuOverlay"><span class="mt-line"></span><span class="mt-line"></span></button></div>
+</header>
+<nav class="menu-overlay" id="menuOverlay" aria-label="Разделы">
+  <div class="menu-bg-word" aria-hidden="true">П</div>
+  <div class="menu-inner">
+    <ul class="menu-links"><li><a class="menu-link" href="#razbor">Разборы</a></li><li><a class="menu-link" href="#uslugi">Услуги</a></li><li><a class="menu-link" href="#portfolio">Ролики</a></li><li><a class="menu-link" href="#finessim">Finessim</a></li><li><a class="menu-link" href="#andrey">Команда</a></li><li><a class="menu-link" href="#zayavka">Заявка</a></li></ul>
+    <div class="menu-aside"><div><span class="menu-label">Написать</span><a class="btn b1" href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener" data-tg><svg><use href="#tg"/></svg>Telegram</a></div>
+    <div><span class="menu-label">Связаться</span><a class="tx" href="tel:+79242544359">+7 924 254-43-59</a><a class="tx" href="mailto:info@podium-pro.ru">info@podium-pro.ru</a></div>
+    <div><div class="soc"><a class="br b-telegram" href="https://t.me/podium_vl" target="_blank" rel="noopener" aria-label="Telegram-канал"><svg viewBox="0 0 24 24"><use href="#i-telegram"/></svg></a><a class="br b-vk" href="https://vk.com/podium_pro" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><use href="#i-vk"/></svg></a><a class="br b-youtube" href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg></a><a class="br b-instagram" href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow" aria-label="Instagram*"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg></a></div></div></div>
+  </div>
+</nav>
 
 <main id="top">
-<section class="hero" style="padding:0"><div class="lay" aria-hidden="true"><div class="l0" data-p=".06"></div><div class="l1" data-p=".12"></div><img class="l2" data-p=".2" src="brand/layer-one.png" alt="" width="654" height="672" fetchpriority="low"><div class="l3" data-p=".32"></div><div class="grain"></div></div>
-<div class="in">
-  <div>
-    <div class="k">Маркетинговое агентство · Владивосток</div>
-    <h1><span class="h-sweep">Маркетинг,</span><br>который доводит до продажи.</h1>
+<section class="hero" id="home">
+  <div class="hero-cols" aria-hidden="true"><div class="hero-col"><svg class="hc-plus" width="21" height="22" viewBox="0 0 21 22" fill="none" aria-hidden="true"><path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/></svg><div class="hc-word" aria-hidden="true"><span>М</span><span>А</span><span>Р</span><span>К</span><span>Е</span><span>Т</span><span>И</span><span>Н</span><span>Г</span></div></div><div class="hero-col"><svg class="hc-plus" width="21" height="22" viewBox="0 0 21 22" fill="none" aria-hidden="true"><path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/></svg><div class="hc-word" aria-hidden="true"><span>П</span><span>Р</span><span>О</span><span>Д</span><span>А</span><span>Ж</span><span>И</span></div></div><div class="hero-col"><svg class="hc-plus" width="21" height="22" viewBox="0 0 21 22" fill="none" aria-hidden="true"><path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/></svg><div class="hc-word" aria-hidden="true"><span>Р</span><span>Е</span><span>З</span><span>У</span><span>Л</span><span>Ь</span><span>Т</span><span>А</span><span>Т</span></div></div><div class="hero-col"></div></div>
+  <div class="hero-center">
+    <h1 class="sr">Маркетинг, который доводит до продажи. Агентство «Подиум», Владивосток</h1>
+    <div class="hero-video"><video id="hv" src="brand/andrey_intro.mp4" poster="brand/andrey_poster.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960" aria-label="Андрей Мироненко о «Подиуме»"></video><button class="snd" id="snd" type="button" aria-label="Включить звук">🔊 Со звуком</button></div>
+    <div class="hero-roles" id="heroRoles" aria-hidden="true"><div class="hero-role is-active">МАРКЕТИНГ</div><div class="hero-role">СММ И ВИДЕО</div><div class="hero-role">ОБУЧЕНИЕ ПРОДАЖ</div><div class="hero-role">CRM И БОТЫ</div></div>
+  </div>
+  <div class="hero-intro">
     <p>Покажем, где вы теряете клиентов, и поможем это исправить.</p>
-    <div class="cta">
-      <a class="btn b1" href="#razbor"><span class="p500h" style="color:inherit;font:inherit">Разбор от 500&nbsp;₽</span></a>
-      <a class="btn b2" href="#zayavka" data-need="Бесплатный разбор за 15 минут">Бесплатно 15 минут</a>
-    </div>
+    <div class="cta"><a class="btn b1" href="#zayavka" data-need="Бесплатный разбор за 15 минут">Бесплатный разбор</a><a class="btn b2" href="#razbor"><span class="p500h" style="color:inherit;font:inherit">Разбор от 500&nbsp;₽</span></a></div>
     <a class="lock" href="#finessim" aria-label="Подиум и Finessim Group"><span><i>Маркетинг</i>Подиум</span><em></em><span><i>IT и технологии</i>Finessim Group</span></a>
     <div class="timer" id="tm" aria-live="off">Разбор за 500&nbsp;₽ только до 20 декабря: <b id="tmv">…</b></div>
-    
   </div>
-  <div class="hvw"><div class="hvid"><video id="hv" src="brand/andrey_intro.mp4" poster="brand/andrey_poster.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960"></video><button class="snd" id="snd" type="button" aria-label="Включить звук">🔊 Со звуком</button></div><div class="cap"><b>Андрей Мироненко</b><span>о «Подиуме», 44 секунды</span></div></div>
-  <div class="stage" aria-hidden="true">
-    <div class="beam bl"></div><div class="beam br"></div><div class="floor"></div>
-    <div class="mk"><svg viewBox="0 0 100 100"><defs><clipPath id="clipone"><use href="#one"/></clipPath><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><use href="#one" fill="url(#pl)"/><g clip-path="url(#clipone)"><rect class="shine" x="0" y="-20" width="28" height="140" fill="url(#sh)" transform="skewX(-18)"/></g></svg></div>
+  <div class="hero-scrolldown" aria-hidden="true"><span></span></div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Маркетинг</span><span>СММ</span><span>Обучение продаж</span><span>Видео</span><span>CRM</span><span>Finessim Group</span><span>Вторых мест не бывает</span><span>Маркетинг</span><span>СММ</span><span>Обучение продаж</span><span>Видео</span><span>CRM</span><span>Finessim Group</span><span>Вторых мест не бывает</span></div></div>
+
+<section class="sec" id="about">
+  <h2 class="big-h">Доводим<br>до <em>продажи</em></h2>
+  <p class="manifest reveal-words" style="margin-top:28px">Мы не рисуем красивые отчёты. Находим, где вы теряете клиентов, настраиваем рекламу, СММ, ролики и отдел продаж, и отвечаем за заявки, а не за клики.</p>
+</section>
+<section class="stats" aria-label="Цифры">
+  <div class="stat rv2"><h2 class="stat-num" data-count="8" data-plus>0<i>+</i></h2><p>лет в автоимпорте и продажах у основателя</p></div>
+  <div class="stat rv2"><h2 class="stat-num" data-count="10" data-plus>0<i>+</i></h2><p>человек в команде: съёмка, монтаж, СММ, IT</p></div>
+  <div class="stat rv2"><h2 class="stat-num" data-count="3">0</h2><p>формата разбора. Делает живой человек, не нейросеть</p></div>
+</section>
+
+<section class="sec" id="razbor">
+  <div class="sec-h rv2"><span class="k">Первый шаг</span><h2 class="big-h" style="font-size:clamp(40px,6.4vw,92px)">Начните с <em>разбора</em></h2><p>Живой человек смотрит ваш бизнес и пишет, где теряются деньги и что делать.</p></div>
+  <ol class="how rv2"><li><b>1</b><span>Нажимаете кнопку, откроется бот в Telegram</span></li><li><b>2</b><span>Отвечаете на пару вопросов и оплачиваете</span></li><li><b>3</b><span>Получаете разбор: что поправить, чтобы шли заявки</span></li></ol>
+  <div class="prices">
+    <div class="pcard rv2"><h3>Быстрый разбор</h3><div class="pr"><span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span></div><em class="promo" style="font-style:normal;font-size:13px;color:#8fb0ff">Акция до 20 декабря, дальше <s>999&nbsp;₽</s></em><p>Объявление или профиль: что поправить, чтобы писали чаще. Ответ за 2–3 часа.</p><a class="btn b1" href="https://t.me/podium_zayavki_bot?start=site_review" target="_blank" rel="noopener">Заказать за&nbsp;<span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span></a></div>
+    <div class="pcard top rv2"><h3>Оценка проекта</h3><div class="pr">1&nbsp;499&nbsp;₽</div><p>Смотрим проект целиком и даём рекомендации: что исправить первым, чтобы пошли продажи.</p><a class="btn b1" href="https://t.me/podium_zayavki_bot?start=site_projectdeep" target="_blank" rel="noopener">Заказать за 1&nbsp;499&nbsp;₽</a></div>
+    <div class="pcard rv2"><h3>Экспресс-разбор</h3><div class="pr">4&nbsp;999&nbsp;₽</div><p>«Тайный покупатель», созвон 60 минут и план на 1–2 страницы. Засчитывается в договор.</p><a class="btn b1" href="https://t.me/podium_zayavki_bot?start=site_pay_express" target="_blank" rel="noopener">Заказать за 4&nbsp;999&nbsp;₽</a></div>
   </div>
-</div><a class="scrollhint" href="#razbor" aria-label="Листать вниз"></a></section>
-<div class="mq" aria-hidden="true"><div class="mt"><span>Маркетинг</span><span>СММ</span><span>Обучение продаж</span><span>Видео</span><span>CRM</span><span>Finessim Group</span><span>Вторых мест не бывает</span><span>Маркетинг</span><span>СММ</span><span>Обучение продаж</span><span>Видео</span><span>CRM</span><span>Finessim Group</span><span>Вторых мест не бывает</span></div></div>
-<section class="trust" aria-label="Почему нам доверяют"><div class="in"><ul>
-<li><b>8+ лет</b><span>в автоимпорте и продажах у основателя</span></li>
-<li><b>2 компании</b><span>Владивостока, где Георгий руководил продажами</span></li>
-<li><b>Живой человек</b><span>делает разбор, не нейросеть</span></li>
-<li><b>За 2–3 часа</b><span>ответ по быстрому разбору, иногда сразу</span></li></ul></div></section>
-<section id="razbor"><div class="in">
-  <div class="sec-h"><h2>Начните с разбора.</h2><p>Живой человек смотрит ваш бизнес и пишет, где теряются деньги и что делать.</p></div>
-    <ol class="how"><li><b>1</b><span>Нажимаете кнопку, откроется бот в Telegram</span></li><li><b>2</b><span>Отвечаете на пару вопросов и оплачиваете</span></li><li><b>3</b><span>Получаете разбор: что поправить, чтобы шли заявки</span></li></ol>
-  <div class="fincards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <div><b><span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span> · Быстрый разбор</b><em class="promo" style="display:block;margin:6px 0 0;font-style:normal;font-size:13px;color:#8FB0FF">Акция до 20 декабря, дальше <s>999&nbsp;₽</s></em><span>Объявление или профиль: что поправить, чтобы писали чаще. Ответ за 2–3 часа.</span><a class="btn b1" style="margin-top:14px" href="https://t.me/podium_zayavki_bot?start=site_review" target="_blank" rel="noopener"><span class="p500" style="color:inherit;font:inherit">Заказать за 500&nbsp;₽</span></a></div>
-    <div><b>1&nbsp;499&nbsp;₽ · Оценка проекта</b><span>Смотрим проект целиком и даём рекомендации: что исправить первым, чтобы пошли продажи.</span><a class="btn b1" style="margin-top:14px" href="https://t.me/podium_zayavki_bot?start=site_projectdeep" target="_blank" rel="noopener">Заказать за 1&nbsp;499&nbsp;₽</a></div>
-    <div><b>4&nbsp;999&nbsp;₽ · Экспресс-разбор</b><span>«Тайный покупатель», созвон 60 минут и план на 1–2 страницы. Засчитывается в договор.</span><a class="btn b1" style="margin-top:14px" href="https://t.me/podium_zayavki_bot?start=site_pay_express" target="_blank" rel="noopener">Заказать за 4&nbsp;999&nbsp;₽</a></div>
+</section>
+
+<section class="sec" id="uslugi" style="padding-top:0">
+  <div class="sec-h rv2"><span class="k">Дальше работаем вместе</span><h2 class="big-h" style="font-size:clamp(40px,6.4vw,92px)">Что <em>делаем</em></h2></div>
+  <ul class="svc">
+    <li><a class="rv2" href="#zayavka" data-need="Маркетинг и заявки"><span class="n">01</span><h3>Маркетинг</h3><p>Реклама и воронка, которые приводят покупателей. Отвечаем за заявки и продажи, а не клики.</p><span class="go">Узнать стоимость →</span></a></li>
+    <li><a class="rv2" id="smm" href="#zayavka" data-need="СММ"><span class="n">02</span><h3>СММ</h3><p>Ведём Telegram и ВКонтакте: единый стиль, посты с крючком, одной выгодой и понятной кнопкой.</p><span class="go">Узнать стоимость →</span></a></li>
+    <li><a class="rv2" id="obuchenie" href="#zayavka" data-need="Обучение отдела продаж"><span class="n">03</span><h3>Обучение продаж</h3><p>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно с Андреем и онлайн с Георгием.</p><span class="go">Узнать стоимость →</span></a></li>
+    <li><a class="rv2" href="#zayavka" data-need="CRM"><span class="n">04</span><h3>Внедрим вашу CRM</h3><p>Заявки, расчёты и договоры в одной системе. Делает IT-отдел Finessim Group.</p><span class="go">Узнать стоимость →</span></a></li>
+  </ul>
+</section>
+
+<section class="work" id="portfolio">
+  <div class="work-pin">
+    <div class="work-head"><div><span class="k">Ролики</span><h2 class="big-h" style="font-size:clamp(40px,6.4vw,92px);margin-top:12px">Что мы <em>сняли</em></h2></div><span class="work-hint">Листайте →</span></div>
+    <div class="work-track" id="workTrack">
+<article class="work-card"><span class="work-index">01</span><button class="dvb" type="button" data-id="1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1" aria-label="Смотреть: BYD Sealion 06: разбор"><img src="https://drive.google.com/thumbnail?id=1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1&amp;sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:42</span></button><b>BYD Sealion 06: разбор</b><small>Полноценный обзор</small></article>
+<article class="work-card"><span class="work-index">02</span><button class="dvb" type="button" data-id="1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob" aria-label="Смотреть: BYD Dolphin"><img src="https://drive.google.com/thumbnail?id=1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob&amp;sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:37</span></button><b>BYD Dolphin</b><small>Ролик для соцсетей</small></article>
+<article class="work-card"><span class="work-index">03</span><button class="dvb" type="button" data-id="1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1" aria-label="Смотреть: Changan Q05"><img src="https://drive.google.com/thumbnail?id=1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1&amp;sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">Reels</span></button><b>Changan Q05</b><small>Синие акценты в субтитрах</small></article>
+<article class="work-card last"><span class="work-index">04</span><b>Так же снимем для вас</b><small>Обзоры, выдачи, рилсы и ролики для соцсетей. Ролики Атлет Авто — наш пример.</small><a class="btn b2" href="https://t.me/atletauto" target="_blank" rel="noopener">Весь канал ↗</a><a class="btn b1" href="#zayavka" data-need="Видео">Заказать ролик</a></article>
+    </div>
   </div>
-</div></section>
-<section id="uslugi" style="padding-top:0"><div class="in">
-  <div class="sec-h"><h2>Дальше работаем вместе.</h2></div>
-  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <a class="tile" href="#zayavka" data-need="Маркетинг и заявки"><b>Маркетинг</b><span>Реклама и воронка, которые приводят покупателей. Отвечаем за заявки и продажи, а не клики.</span><i>Узнать стоимость →</i></a>
-    <a class="tile" id="smm" href="#zayavka" data-need="СММ"><b>СММ</b><span>Ведём Telegram и ВКонтакте: единый стиль, посты с крючком, одной выгодой и понятной кнопкой.</span><i>Узнать стоимость →</i></a>
-    <a class="tile" id="obuchenie" href="#zayavka" data-need="Обучение отдела продаж"><b>Обучение отдела продаж</b><span>Скрипты, возражения, планы и воронка для менеджеров и РОПа. Очно с Андреем и онлайн с Георгием.</span><i>Узнать стоимость →</i></a>
-    <a class="tile" href="#zayavka" data-need="CRM"><b>Внедрим вашу CRM</b><span>Заявки, расчёты и договоры в одной системе.</span><i>Узнать стоимость →</i></a>
-  </div>
-</div></section>
-<section id="portfolio"><div class="in">
-  <div class="sec-h"><h2>Ролики, которые мы сняли.</h2><p>Обзоры и выдачи для Атлет Авто. Так же снимаем для любого бизнеса.</p></div>
-  <div class="dvs"><div class="dv"><button class="dvb" type="button" data-id="1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1" aria-label="Смотреть: BYD Sealion 06: разбор"><img src="https://drive.google.com/thumbnail?id=1aAhmEyyUlcj6InIl7fspqxsCifzG4QY1&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:42</span></button><b>BYD Sealion 06: разбор</b><small>Полноценный обзор</small></div><div class="dv"><button class="dvb" type="button" data-id="1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob" aria-label="Смотреть: BYD Dolphin"><img src="https://drive.google.com/thumbnail?id=1RLECwtQTPfz3Of-aSrINnMdqfY6rzhob&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">1:37</span></button><b>BYD Dolphin</b><small>Ролик для соцсетей</small></div><div class="dv"><button class="dvb" type="button" data-id="1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1" aria-label="Смотреть: Changan Q05"><img src="https://drive.google.com/thumbnail?id=1bHhZfW3uQIeFbld5wAvYtGdwBqitJaq1&sz=w640" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span><span class="du">Reels</span></button><b>Changan Q05</b><small>Синие акценты в субтитрах</small></div></div>
-  <p class="pf-note">Ролики Атлет Авто. <a href="https://t.me/atletauto" target="_blank" rel="noopener" style="color:var(--blue2)">Весь канал ↗</a></p>
-</div></section>
-<section id="finessim" class="fin"><div class="in"><div class="finbox">
-  <div class="sec-h"><h2>Маркетинг + Finessim Group.</h2><p>Маркетинг, реклама и продажи — Подиум. CRM, боты, автоматизация и IT-отдел — команда Finessim Group. Одна команда на весь путь от заявки до сделки.</p></div>
-  <div class="cta"><a class="btn b1" href="https://finessimgroup.ru/" target="_blank" rel="noopener">Сайт Finessim Group ↗</a></div>
-</div></div></section>
-<section id="founder" aria-label="Основатель" class="founder"><div class="in">
-  <div class="fcol"><div class="photo" id="photo"><img src="founder.jpg" width="640" height="800" loading="lazy" alt="Георгий Подиум, основатель проекта «Подиум»"></div><a class="btn b1 fme" data-tg data-start="founder" href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Написать мне</a></div>
+</section>
+
+<section class="sec fin" id="finessim">
   <div>
-    <blockquote>«Я сам руководил продажами и знаю, где бизнес теряет деньги. Мы собрали команду маркетинга и IT, чтобы закрыть эти дыры».</blockquote>
-    <div class="nm">Георгий Подиум</div>
-    <div class="role">Основатель проекта «Подиум» · 8+ лет в автоимпорте и продажах</div>
-    
-    
+    <div class="fin-img rv2"><img src="brand/podium-group.jpg" width="1600" height="790" loading="lazy" alt="Подиум и Finessim Group: одна команда"></div>
+    <span class="k">Одна команда</span>
+    <h2 class="big-h" style="font-size:clamp(40px,6vw,88px);margin-top:12px">Маркетинг <em>+</em> Finessim Group</h2>
+    <p>Маркетинг, реклама и продажи — Подиум. CRM, боты, автоматизация и IT-отдел — команда Finessim Group. Одна команда на весь путь от заявки до сделки.</p>
+    <p style="margin-top:20px"><a class="btn b1" href="https://finessimgroup.ru/" target="_blank" rel="noopener">Сайт Finessim Group ↗</a></p>
   </div>
-</div></section>
-<section id="andrey" class="andr"><div class="in">
-  <div class="ap"><img src="brand/andrey.jpg" width="530" height="710" loading="lazy" alt="Андрей Мироненко"></div>
-  <div class="at">
-    <div class="k">Команда</div>
-    <h2>Привет, я Андрей.</h2>
-    <div class="role">Видео и съёмки · обучение отделов продаж</div>
-    <p>Снимаю ролики и обзоры для бизнеса и провожу очное обучение отделов продаж. Опыт в съёмках более 5 лет. В «Подиуме» отвечаю за то, чтобы бизнес выглядел в кадре дорого и продавал.</p>
-    
-    <div class="cta"><a class="btn b1" href="#zayavka" data-need="Видео и съёмки">Заказать съёмку</a><a class="btn b2" href="#uslugi">Об обучении</a></div>
+  <a class="ring" href="https://finessimgroup.ru/" target="_blank" rel="noopener" aria-label="Сайт Finessim Group"><svg class="ring-text" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#cp">FINESSIM GROUP ✦ ПОДИУМ ✦ ОДНА КОМАНДА ✦ FINESSIM GROUP ✦ ПОДИУМ ✦ ОДНА КОМАНДА ✦ </textPath></text></svg><span class="ring-c">Finessim<br>Group</span></a>
+</section>
+
+<section class="sec" id="process" style="padding-top:0">
+  <div class="sec-h rv2"><span class="k">Как работаем</span><h2 class="big-h" style="font-size:clamp(40px,6.4vw,92px)">Четыре <em>шага</em></h2></div>
+  <div class="steps">
+    <div class="step rv2"><span class="num">01</span><h3>Разбор</h3><p>Смотрим, где вы теряете клиентов и деньги.</p></div>
+    <div class="step rv2"><span class="num">02</span><h3>План</h3><p>Выбираем, что исправить первым, и считаем бюджет.</p></div>
+    <div class="step rv2"><span class="num">03</span><h3>Запуск</h3><p>Реклама, СММ, ролики и скрипты для отдела продаж.</p></div>
+    <div class="step rv2"><span class="num">04</span><h3>Рост</h3><p>Смотрим цифры, правим, подключаем CRM и автоматизацию.</p></div>
   </div>
-</div></section>
-<section id="faq" style="padding-top:0"><div class="in">
-  <div class="sec-h"><h2>Коротко о главном.</h2></div>
+</section>
+
+<section class="sec" id="founder" style="padding-top:0">
+  <div class="sec-h rv2"><span class="k">Команда</span><h2 class="big-h" style="font-size:clamp(40px,6.4vw,92px)">Мы <em>команда</em></h2><p>«Я сам руководил продажами и знаю, где бизнес теряет деньги. Мы собрали команду маркетинга и IT, чтобы закрыть эти дыры». Георгий Подиум</p></div>
+  <div class="team">
+    <article class="pm rv2"><img src="founder.jpg" width="640" height="800" loading="lazy" alt="Георгий Подиум, основатель"><div class="pt"><b>Георгий Подиум</b><span>Основатель · 8+ лет в автоимпорте и продажах</span><a class="btn b2" data-tg data-start="founder" href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Написать</a></div></article>
+    <article class="pm rv2" id="andrey"><img src="brand/andrey.jpg" width="530" height="710" loading="lazy" alt="Андрей Мироненко, заместитель основателя"><div class="pt"><b>Андрей Мироненко</b><span>Заместитель основателя · видео, съёмки, обучение отделов продаж</span><a class="btn b2" href="#zayavka" data-need="Видео и съёмки">Заказать съёмку</a></div></article>
+  </div>
+  <div class="crew rv2"><b>Команда 10+ человек</b><ul><li>Видеооператоры и видеомонтажёры</li><li>СММ-специалисты</li><li>Маркетологи</li><li>IT-отдел Finessim Group</li></ul></div>
+</section>
+
+<section class="ending" aria-label="Девиз"><h2 class="ending-title reveal-letters">Вторых мест не бывает. Забираем первое вместе.</h2></section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="sec-h rv2"><h2 class="big-h" style="font-size:clamp(36px,5vw,72px)">Коротко о <em>главном</em></h2></div>
   <div class="faq">
     <details><summary>Сколько стоит?</summary><p>Разборы стоят 500 ₽ (акция до 20 декабря, потом 999 ₽), 1 499 ₽ и 4 999 ₽. Остальное считаем под вашу задачу: оставьте заявку или напишите в Telegram, и мы пришлём расчёт в личные сообщения.</p></details>
     <details><summary>Можно взять только одну услугу?</summary><p>Да. Можно начать с разбора, маркетинга, СММ или обучения, а остальное подключить позже.</p></details>
     <details><summary>С какими городами работаете?</summary><p>По всей России. Всё, кроме съёмок, делаем онлайн.</p></details>
   </div>
-</div></section>
+</section>
 
 <section id="zayavka"><div class="in"><div class="lbox">
   <div class="lcopy"><h2>Бесплатный разбор за 15 минут.</h2><p>Расскажите, чем занимаетесь. Покажем, где вы теряете клиентов и с чего начать.</p></div>
@@ -580,26 +173,27 @@ html{scroll-behavior:auto}
   <div class="done" role="status"><b>Заявка у нас.</b><p>Ответим в рабочее время Владивостока. Если срочно, позвоните: <a href="tel:+79242544359">+7 924 254-43-59</a>.</p></div>
   </div>
 </div></div></section>
-<section id="contact" class="final"><div class="in"><div class="cbar">
-  <h2>Забираем первое место вместе.</h2>
-  <div class="cta"><a class="btn b1" href="#zayavka" data-need="Бесплатный разбор за 15 минут">Бесплатный разбор</a><a class="btn b2" data-tg hidden href="#"><svg><use href="#tg"/></svg>Telegram</a></div>
-  <div class="ics"><a href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5.5 5.5l1.5-1.5-2-1-1 .7c-1-.5-1.7-1.200-2.200-2.200l.7-1-1-2L9 9.500z"/></svg></a><a href="tel:+79242544359" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="mailto:info@podium-pro.ru" aria-label="Почта"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
-</div></div></section>
 </main>
 
-<footer><div class="in fcol2"><span>© 2026 Подиум · <a href="tel:+79242544359">+7 924 254-43-59</a> · <a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a></span><span class="soc"><a href="https://t.me/podium_vl" target="_blank" rel="noopener" aria-label="Telegram-канал">TG</a><a href="https://vk.com/podium_pro" target="_blank" rel="noopener" aria-label="ВКонтакте">VK</a><a href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener" aria-label="YouTube">YT</a><a href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow" aria-label="Instagram">IG*</a><a href="privacy.html">Политика</a></span><small>* Meta признана экстремистской организацией и запрещена в РФ.</small></div></footer>
-<script>
-(()=>{if(!('IntersectionObserver'in window))return;const els=document.querySelectorAll('section .sec-h, .who>div, .st, #base blockquote, #base .q');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}})})();
-</script>
-<script>
-(()=>{const t0=document.querySelector('.tabs a.on');if(t0){const r=t0.parentElement;r.scrollLeft=t0.offsetLeft-(r.clientWidth-t0.offsetWidth)/2}if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));document.querySelectorAll('.stage,.ticker,.rail,.mock').forEach(el=>io.observe(el));document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden))})();
-</script>
+<footer class="contact" id="contact">
+  <h2 class="contact-title"><a href="#zayavka" data-need="Бесплатный разбор за 15 минут"><span class="ct-line">Оставить</span><span class="ct-line ct-out">заявку</span></a></h2>
+  <div class="contact-bottom">
+    <div class="cb-col"><span class="menu-label">Написать</span><a class="btn b1" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram</a></div>
+    <div class="cb-col"><span class="menu-label">Связаться</span><div class="ics"><a class="br b-whatsapp" href="https://wa.me/79242544359?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></a><a class="br" href="tel:+79242544359" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a class="br" href="mailto:info@podium-pro.ru" aria-label="Почта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
+    <div class="cb-col"><span class="menu-label">Мы в сети</span><div class="soc"><a class="br b-telegram" href="https://t.me/podium_vl" target="_blank" rel="noopener" aria-label="Telegram-канал"><svg viewBox="0 0 24 24"><use href="#i-telegram"/></svg></a><a class="br b-vk" href="https://vk.com/podium_pro" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><use href="#i-vk"/></svg></a><a class="br b-youtube" href="https://www.youtube.com/@podium_pro" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg></a><a class="br b-instagram" href="https://www.instagram.com/george_podium/" target="_blank" rel="noopener nofollow" aria-label="Instagram*"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg></a></div></div>
+    <div class="cb-col"><span class="menu-label">Владивосток</span><span id="localTime">--:--</span><a class="tx pol" href="privacy.html">Политика конфиденциальности</a></div>
+    <button class="cb-top" id="backToTop" type="button">Наверх ↑</button>
+  </div>
+  <small>© 2026 Подиум · <a href="tel:+79242544359">+7 924 254-43-59</a> · <a href="mailto:info@podium-pro.ru">info@podium-pro.ru</a> · * Meta признана экстремистской организацией и запрещена в РФ.</small>
+</footer>
 <div class="sbar"><a class="btn b1" href="#zayavka" data-need="Маркетинг и заявки">Оставить заявку</a><a class="btn b2 sq" data-tg href="https://t.me/podium_zayavki_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a></div>
-
 <div class="ck" id="ck" role="dialog" aria-label="Cookie"><p>Cookie и Метрика. <a href="privacy.html">Подробнее</a></p><button class="btn b1" id="ckY" type="button">Ок</button><button class="btn b2" id="ckN" type="button">Нет</button></div>
+
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="bx"><button class="x" id="popx" type="button" aria-label="Закрыть">×</button>
 <h3 id="popt">Разбор вашего бизнеса за&nbsp;<span class="p500" style="color:inherit;font:inherit">500&nbsp;₽</span></h3><p class="promoP">Акция до 20 декабря. Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.</p>
 <a class="btn b1" href="https://t.me/podium_zayavki_bot?start=site_review" target="_blank" rel="noopener" data-g="pop_bot">Заказать в Telegram</a><a class="btn b2" href="#zayavka" data-g="pop_form" id="popf">Оставить заявку на бесплатные 15 минут</a><p class="sm">Без спама. Отвечаем в рабочее время.</p></div></div>
+
+
 <script>
 (function(){
 var L=window.localStorage,g=function(n){try{window.ym&&ym(114746719,'reachGoal',n)}catch(e){}};
@@ -628,10 +222,18 @@ if(c)arm();
 if(new Date()>=end){document.querySelectorAll('#pop .p500').forEach(function(e){e.innerHTML='999&nbsp;₽'});var pp=document.querySelector('.promoP');if(pp)pp.textContent='Живой человек посмотрит объявление или профиль и скажет, что поправить, чтобы писали чаще. Ответ за 2–3 часа.'}
 })();
 </script>
-<script>(function(){var q='section .sec-h,.trust li,.how li,.fincards>div,.tile,.dv,.andr .ap,.andr .at,.fin .finbox,.founder .fcol,.founder .nm,.founder blockquote,#faq details,#zayavka .lbox,.final .cbar';[].forEach.call(document.querySelectorAll(q),function(e){e.classList.add('rv2')});if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap){setTimeout(function(){[].forEach.call(document.querySelectorAll('.rv2'),function(e){e.classList.add('in-view')})},0)}})();</script>
 
-
-<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="motion.js?v=1" defer></script>
+<script>(function(){var g=function(n,p){try{window.ym&&ym(114746719,'reachGoal',n,p)}catch(e){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('t.me/podium_zayavki_bot')>-1){var m=h.match(/start=([^&]*)/);g('bot_click',{start:m?m[1]:''});if(/site_review/.test(h))g('buy_500');else if(/projectdeep/.test(h))g('buy_1499');else if(/express/.test(h))g('buy_4999')}
+else if(h.indexOf('tel:')==0)g('phone_click');else if(h.indexOf('mailto:')==0)g('mail_click');else if(h.indexOf('wa.me')>-1)g('whatsapp_click');
+else if(h.indexOf('t.me/')>-1)g('telegram_click');else if(h.indexOf('vk.com')>-1)g('vk_click');else if(h.indexOf('youtube')>-1)g('youtube_click');
+else if(h==='#zayavka')g('cta_form_open');if(a.id==='snd')g('video_sound')},true);
+document.addEventListener('submit',function(e){if(e.target.id==='lead-form')g('form_submit')},true);
+var sd={};addEventListener('scroll',function(){var p=(scrollY+innerHeight)/document.documentElement.scrollHeight*100;[25,50,75,90].forEach(function(t){if(p>=t&&!sd[t]){sd[t]=1;g('scroll_'+t)}})},{passive:true});
+var vv=document.getElementById('hv');if(vv)vv.addEventListener('play',function once(){g('hero_video_play');vv.removeEventListener('play',once)});
+})();</script>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="js/tpl.js?v=1" defer></script>
 <script src="funnel.js?v=20261214b" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>
