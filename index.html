@@ -401,6 +401,26 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 @media (hover:hover){.tile:hover,.fincards>div:hover{transform:translateY(-4px);border-color:#4C78F0;box-shadow:0 18px 40px rgba(0,0,0,.35)}}
 .hvid video{animation:none}
 @media (min-width:1000px){.hvid{animation:vfade 1.4s .4s cubic-bezier(.2,.7,.2,1) both!important}@keyframes vfade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}}
+
+/* ===== многослойный фон ===== */
+.hero{isolation:isolate}
+.lay{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.lay>*{position:absolute;will-change:transform;transform:translate3d(0,0,0)}
+.l0{inset:-4%;background:url("brand/podium-showroom.jpg") 70% 40%/cover no-repeat;opacity:.55}
+.l1{inset:0;background:radial-gradient(60% 55% at 78% 62%,rgba(60,110,255,.38),transparent 70%),radial-gradient(40% 40% at 12% 10%,rgba(60,110,255,.12),transparent 70%)}
+.l2{right:max(27vw,330px);bottom:-1%;width:min(30vw,420px);height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));opacity:.95}
+.l3{left:0;right:0;bottom:0;height:34%;background:linear-gradient(0deg,var(--bg),transparent)}
+.grain{inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (min-width:1000px){.hero{background:var(--bg)!important}.hero::before{display:none!important}.hvid{box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+@media (max-width:999px){.l0{opacity:.4;background-position:60% 20%}.l2{width:46vw;right:-8vw;top:44px;bottom:auto;opacity:.26;filter:none}.l3{height:50%}
+ .hero{background:var(--bg)!important}}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:14px 0}
+.mt{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite!important;will-change:transform}
+.mt span{font:400 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#6F7A8C;white-space:nowrap}
+.mt span:nth-child(7n+6){color:#7B9CF7}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.mt{animation:none!important}}
+.tilt{transform-style:preserve-3d;will-change:transform}
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -445,7 +465,8 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
 </div>
 
 <main id="top">
-<section class="hero" style="padding:0"><div class="in">
+<section class="hero" style="padding:0"><div class="lay" aria-hidden="true"><div class="l0" data-p=".06"></div><div class="l1" data-p=".12"></div><img class="l2" data-p=".2" src="brand/layer-one.png" alt="" width="654" height="672" fetchpriority="low"><div class="l3" data-p=".32"></div><div class="grain"></div></div>
+<div class="in">
   <div>
     <div class="k">Маркетинговое агентство · Владивосток</div>
     <h1><span class="h-sweep">Маркетинг,</span><br>который доводит до продажи.</h1>
@@ -464,6 +485,7 @@ body.ckon .aiw-b,body.ckon .sbar{display:none!important}
     <div class="mk"><svg viewBox="0 0 100 100"><defs><clipPath id="clipone"><use href="#one"/></clipPath><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><use href="#one" fill="url(#pl)"/><g clip-path="url(#clipone)"><rect class="shine" x="0" y="-20" width="28" height="140" fill="url(#sh)" transform="skewX(-18)"/></g></svg></div>
   </div>
 </div><a class="scrollhint" href="#razbor" aria-label="Листать вниз"></a></section>
+<div class="mq" aria-hidden="true"><div class="mt"><span>Маркетинг</span><span>СММ</span><span>Обучение продаж</span><span>Видео</span><span>CRM</span><span>Finessim Group</span><span>Вторых мест не бывает</span><span>Маркетинг</span><span>СММ</span><span>Обучение продаж</span><span>Видео</span><span>CRM</span><span>Finessim Group</span><span>Вторых мест не бывает</span></div></div>
 <section class="trust" aria-label="Почему нам доверяют"><div class="in"><ul>
 <li><b>8+ лет</b><span>в автоимпорте и продажах у основателя</span></li>
 <li><b>2 компании</b><span>Владивостока, где Георгий руководил продажами</span></li>
@@ -609,6 +631,13 @@ var els=[].slice.call(document.querySelectorAll(q));els.forEach(function(e,i){e.
 if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in-view')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var e=en.target,sib=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(sib,5)*90+'ms';e.classList.add('in-view');io.unobserve(e)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(function(e){io.observe(e)})})();</script>
+<script>(function(){var h=document.querySelector('.hero'),ls=[].slice.call(h.querySelectorAll('.lay>[data-p]')),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
+var y=0,mx=0,my=0,tk=false;function up(){tk=false;var inView=scrollY<h.offsetHeight*1.2;if(!inView)return;ls.forEach(function(l){var f=+l.dataset.p;l.style.transform='translate3d('+(mx*f*-60).toFixed(1)+'px,'+(y*f*.5+my*f*-40).toFixed(1)+'px,0)'})}
+function rq(){if(!tk){tk=true;requestAnimationFrame(up)}}
+addEventListener('scroll',function(){y=scrollY;rq()},{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;rq()},{passive:true});
+document.querySelectorAll('.tile,.fincards>div').forEach(function(c){c.classList.add('tilt');c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-py*5).toFixed(2)+'deg) rotateY('+(px*6).toFixed(2)+'deg) translateY(-3px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+})();</script>
 <script src="funnel.js?v=20261214a" defer></script>
 <script>(function(){var d=new Date();if(d>=new Date('2026-12-21T00:00:00+10:00')){document.querySelectorAll('.p500').forEach(function(e){e.innerHTML=e.innerHTML.replace('500','999')});document.querySelectorAll('.p500h').forEach(function(e){e.innerHTML='Разбор от 999&nbsp;₽'});document.querySelectorAll('.promo').forEach(function(e){e.remove()})}})()</script>
 </body>
