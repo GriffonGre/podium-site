@@ -441,3 +441,6 @@ body.foot .sbar,body.foot .aiw-b,body.foot .aiw{display:none!important}
 .work-index{display:none!important}
 h1,h2,h3,.big-h{overflow-wrap:break-word;hyphens:auto;max-width:100%}
 .hero-role{white-space:nowrap}
+
+/* фон героя: без вертикального текста в колонках, только линии и плюсы */
+.hc-word{display:none!important}
